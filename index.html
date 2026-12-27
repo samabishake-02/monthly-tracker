@@ -1,0 +1,2821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#111418" media="(prefers-color-scheme: dark)" />
+  <meta name="description" content="Track your daily habits, monthly expenses, budgets, and goals privately and offline." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Monthly" />
+  <title>Monthly Tracker — Habits, Expenses &amp; Goals</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232563eb' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='18' rx='3'/%3E%3Cline x1='16' y1='2' x2='16' y2='6'/%3E%3Cline x1='8' y1='2' x2='8' y2='6'/%3E%3Cline x1='3' y1='10' x2='21' y2='10'/%3E%3Cpath d='M8 15l2 2 5-5'/%3E%3C/svg%3E" />
+  <script src="./vendor/tailwindcss.min.js"></script>
+  <style>
+    :root {
+      --background: #f6f7f9;
+      --content: #ffffff;
+      --card: #ffffff;
+      --sidebar: #f0f2f5;
+      --border: #dfe3e8;
+      --card-border: #eceff3;
+      --foreground: #14181f;
+      --muted-foreground: #5c6675;
+      --placeholder: #8a94a3;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --secondary: #e9edf3;
+      --secondary-foreground: #1e2430;
+      --accent: #dbeafe;
+      --link: #2563eb;
+      --success: #16a34a;
+      --warning: #d97706;
+      --error: #dc2626;
+      --chart-1: #2563eb;
+      --chart-2: #0d9488;
+      --chart-3: #d97706;
+      --chart-4: #64748b;
+      --chart-5: #e11d48;
+      --chart-6: #0284c7;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #111418;
+        --content: #171b22;
+        --card: #191e26;
+        --sidebar: #14181f;
+        --border: #2c3440;
+        --card-border: #232a35;
+        --foreground: #eef2f6;
+        --muted-foreground: #96a1b0;
+        --placeholder: #6b7687;
+        --primary: #60a5fa;
+        --primary-foreground: #0b1220;
+        --secondary: #242b36;
+        --secondary-foreground: #e5eaf1;
+        --accent: #1e3a5f;
+        --link: #60a5fa;
+        --success: #4ade80;
+        --warning: #fbbf24;
+        --error: #f87171;
+        --chart-1: #60a5fa;
+        --chart-2: #2dd4bf;
+        --chart-3: #fbbf24;
+        --chart-4: #94a3b8;
+        --chart-5: #fb7185;
+        --chart-6: #38bdf8;
+      }
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      background-color: var(--background);
+      color: var(--foreground);
+      font-size: 14px;
+      line-height: 1.5;
+      padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    }
+
+    /* Hide scrollbar cleanly on horizontal tab strips */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Subtle custom scrollbar for habit matrix */
+    .thin-scroll::-webkit-scrollbar { height: 7px; width: 7px; }
+    .thin-scroll::-webkit-scrollbar-track { background: transparent; }
+    .thin-scroll::-webkit-scrollbar-thumb {
+      background: color-mix(in srgb, var(--muted-foreground) 32%, transparent);
+      border-radius: 999px;
+    }
+    .thin-scroll::-webkit-scrollbar-thumb:hover {
+      background: color-mix(in srgb, var(--muted-foreground) 52%, transparent);
+    }
+
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+
+    /* Micro-interactions */
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .panel-enter {
+      animation: fadeSlideUp 0.2s ease-out both;
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.75); }
+      60% { transform: scale(1.12); }
+      100% { transform: scale(1); }
+    }
+    .cell-pop {
+      animation: popIn 0.22s ease-out;
+    }
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .modal-card {
+      animation: modalIn 0.18s ease-out both;
+    }
+    .modal-backdrop {
+      background: color-mix(in srgb, var(--background) 62%, rgba(0, 0, 0, 0.55));
+      backdrop-filter: blur(4px);
+    }
+
+    /* Sticky left column in habit grid */
+    .sticky-col {
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      background-color: var(--card);
+    }
+    .sticky-col-header {
+      position: sticky;
+      left: 0;
+      z-index: 3;
+      background-color: var(--card);
+    }
+
+    /* Tinted semantic helpers */
+    .surface-muted {
+      background-color: color-mix(in srgb, var(--muted-foreground) 9%, transparent);
+    }
+    .surface-hover:hover {
+      background-color: color-mix(in srgb, var(--muted-foreground) 11%, transparent);
+    }
+    .today-tint {
+      background-color: color-mix(in srgb, var(--primary) 10%, transparent);
+    }
+    .weekend-tint {
+      background-color: color-mix(in srgb, var(--muted-foreground) 5%, transparent);
+    }
+
+    input, select, textarea {
+      background-color: var(--background);
+      color: var(--foreground);
+      border-color: var(--border);
+    }
+    input::placeholder, textarea::placeholder {
+      color: var(--placeholder);
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 24%, transparent);
+    }
+
+    /* SVG tooltips */
+    .chart-tooltip {
+      position: fixed;
+      pointer-events: none;
+      z-index: 100;
+      background-color: var(--card);
+      color: var(--foreground);
+      border: 1px solid var(--border);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 12px;
+      line-height: 1.35;
+      white-space: nowrap;
+      opacity: 0;
+      transform: translate(-50%, -115%);
+      transition: opacity 0.12s ease;
+    }
+    .chart-tooltip.visible { opacity: 1; }
+
+    /* Custom range slider */
+    input[type="range"].goal-slider {
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased">
+  <div id="app" class="max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-5 min-w-0">
+
+    <!-- Header -->
+    <header class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between pb-4 border-b border-[var(--border)]">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 border border-[var(--border)]"
+             style="background: color-mix(in srgb, var(--primary) 14%, transparent); color: var(--primary);">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="18" rx="3" />
+            <line x1="16" y1="2" x2="16" y2="6" />
+            <line x1="8" y1="2" x2="8" y2="6" />
+            <line x1="3" y1="10" x2="21" y2="10" />
+            <path d="M8 15l2 2 5-5" />
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-lg sm:text-xl font-semibold tracking-tight leading-tight truncate">Monthly Tracker</h1>
+          <p id="header-subtitle" class="text-xs text-[var(--muted-foreground)] truncate">Habits, expenses &amp; goals in one calm workspace</p>
+        </div>
+      </div>
+
+      <!-- Month Selector + Quick Actions -->
+      <div class="flex items-center justify-between sm:justify-end gap-2 flex-wrap">
+        <div class="inline-flex items-center rounded-xl border border-[var(--border)] bg-[var(--card)] p-0.5 shadow-sm">
+          <button id="btn-prev-month" type="button" aria-label="Previous month"
+                  class="p-2 rounded-lg text-[var(--muted-foreground)] hover:text-[var(--foreground)] surface-hover transition-colors cursor-pointer">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <span id="current-month-label" class="px-3 text-sm font-semibold tabular-nums min-w-[126px] text-center select-none"></span>
+          <button id="btn-next-month" type="button" aria-label="Next month"
+                  class="p-2 rounded-lg text-[var(--muted-foreground)] hover:text-[var(--foreground)] surface-hover transition-colors cursor-pointer">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
+
+        <button id="btn-today-month" type="button"
+                class="hidden px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--card)] text-xs font-medium text-[var(--foreground)] surface-hover transition-colors cursor-pointer">
+          Today
+        </button>
+
+        <button id="btn-quick-add" type="button"
+                class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold transition-opacity hover:opacity-90 cursor-pointer"
+                style="background-color: var(--primary); color: var(--primary-foreground);">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          <span>Quick Add</span>
+        </button>
+
+        <button id="btn-install-app" type="button" aria-label="Install app"
+                class="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl border border-[var(--border)] bg-[var(--card)] text-xs font-medium text-[var(--foreground)] surface-hover transition-colors cursor-pointer">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          <span class="hidden sm:inline">Install</span>
+        </button>
+
+        <button id="btn-settings" type="button" aria-label="Settings and backup"
+                class="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl border border-[var(--border)] bg-[var(--card)] text-xs font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] surface-hover transition-colors cursor-pointer">
+          <span id="currency-badge" class="font-semibold text-[var(--foreground)]">₹</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav aria-label="Tracker sections" class="flex items-center justify-between gap-3">
+      <div id="tab-strip" class="flex items-center gap-1 p-1 rounded-xl bg-[var(--card)] border border-[var(--border)] overflow-x-auto no-scrollbar whitespace-nowrap w-full sm:w-auto">
+        <button data-tab="overview" type="button" class="tab-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+          Overview
+        </button>
+        <button data-tab="habits" type="button" class="tab-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          Habits
+          <span id="nav-badge-habits" class="px-1.5 py-0.5 rounded-full text-xs tabular-nums surface-muted text-[var(--muted-foreground)]">0</span>
+        </button>
+        <button data-tab="expenses" type="button" class="tab-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg>
+          Expenses
+          <span id="nav-badge-expenses" class="px-1.5 py-0.5 rounded-full text-xs tabular-nums surface-muted text-[var(--muted-foreground)]">0</span>
+        </button>
+        <button data-tab="goals" type="button" class="tab-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+          Goals
+          <span id="nav-badge-goals" class="px-1.5 py-0.5 rounded-full text-xs tabular-nums surface-muted text-[var(--muted-foreground)]">0</span>
+        </button>
+      </div>
+
+      <span id="save-indicator" class="hidden sm:inline-flex items-center gap-1.5 text-xs text-[var(--muted-foreground)] shrink-0">
+        <span class="w-1.5 h-1.5 rounded-full" style="background-color: var(--success);"></span>
+        Saved locally
+      </span>
+    </nav>
+
+    <!-- Main Content Views -->
+    <main id="main-content" class="min-w-0"></main>
+
+    <!-- Subtle footer -->
+    <footer class="pt-4 border-t border-[var(--card-border)] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
+      <span>All data stays privately in your browser storage. Use Settings to export JSON/CSV backups anytime.</span>
+      <span id="footer-stats" class="tabular-nums"></span>
+    </footer>
+  </div>
+
+  <!-- Tooltip container -->
+  <div id="chart-tooltip" class="chart-tooltip" role="tooltip"></div>
+
+  <!-- Modal Root -->
+  <div id="modal-root" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 modal-backdrop" role="dialog" aria-modal="true">
+    <div id="modal-card" class="modal-card w-full max-w-lg max-h-[90vh] overflow-y-auto thin-scroll rounded-2xl bg-[var(--card)] border border-[var(--border)] shadow-2xl"></div>
+  </div>
+
+  <!-- Toast Root -->
+  <div id="toast-root" class="fixed bottom-4 right-4 z-[60] flex flex-col gap-2 max-w-[calc(100vw-2rem)]" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      // ============================================================
+      // Constants & Configuration
+      // ============================================================
+      const STORAGE_KEY = 'monthly_tracker_app_v1';
+      const CHART_COLORS = [
+        'var(--chart-1)',
+        'var(--chart-2)',
+        'var(--chart-3)',
+        'var(--chart-4)',
+        'var(--chart-5)',
+        'var(--chart-6)'
+      ];
+
+      const CURRENCIES = {
+        INR: { symbol: '₹', locale: 'en-IN', label: 'INR (₹)' },
+        USD: { symbol: '$', locale: 'en-US', label: 'USD ($)' },
+        EUR: { symbol: '€', locale: 'de-DE', label: 'EUR (€)' },
+        GBP: { symbol: '£', locale: 'en-GB', label: 'GBP (£)' },
+        JPY: { symbol: '¥', locale: 'ja-JP', label: 'JPY (¥)' }
+      };
+
+      const EXPENSE_CATEGORIES = [
+        { name: 'Housing', color: 'var(--chart-1)' },
+        { name: 'Groceries', color: 'var(--chart-2)' },
+        { name: 'Dining', color: 'var(--chart-3)' },
+        { name: 'Transport', color: 'var(--chart-4)' },
+        { name: 'Utilities', color: 'var(--chart-5)' },
+        { name: 'Health', color: 'var(--chart-6)' },
+        { name: 'Subscriptions', color: 'var(--chart-1)' },
+        { name: 'Other', color: 'var(--chart-4)' }
+      ];
+
+      const INCOME_CATEGORIES = [
+        { name: 'Salary', color: 'var(--success)' },
+        { name: 'Freelance', color: 'var(--chart-2)' },
+        { name: 'Bonus', color: 'var(--chart-3)' },
+        { name: 'Other Income', color: 'var(--chart-5)' }
+      ];
+
+      const HABIT_CATEGORIES = ['Health', 'Focus', 'Mindfulness', 'Learning', 'Lifestyle'];
+      const GOAL_CATEGORIES = ['Career', 'Health', 'Finance', 'Personal', 'Learning'];
+      const MONTH_NAMES = [
+        'January', 'February', 'March', 'April', 'May', 'June',
+        'July', 'August', 'September', 'October', 'November', 'December'
+      ];
+      const SHORT_MONTH_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      const DAY_LETTERS = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
+
+      // ============================================================
+      // Date & Formatting Utilities
+      // ============================================================
+      const TODAY = new Date();
+      const TODAY_KEY = `${TODAY.getFullYear()}-${String(TODAY.getMonth() + 1).padStart(2, '0')}`;
+      const TODAY_DAY = TODAY.getDate();
+
+      function monthKey(year, monthIdx) {
+        return `${year}-${String(monthIdx + 1).padStart(2, '0')}`;
+      }
+
+      function parseMonthKey(key) {
+        const [y, m] = key.split('-').map(Number);
+        return { year: y, monthIdx: m - 1 };
+      }
+
+      function shiftMonth(key, delta) {
+        const { year, monthIdx } = parseMonthKey(key);
+        const d = new Date(year, monthIdx + delta, 1);
+        return monthKey(d.getFullYear(), d.getMonth());
+      }
+
+      function daysInMonth(key) {
+        const { year, monthIdx } = parseMonthKey(key);
+        return new Date(year, monthIdx + 1, 0).getDate();
+      }
+
+      function formatMonthLabel(key) {
+        const { year, monthIdx } = parseMonthKey(key);
+        return `${MONTH_NAMES[monthIdx]} ${year}`;
+      }
+
+      function formatShortDate(isoDate) {
+        if (!isoDate) return '';
+        const parts = isoDate.split('-').map(Number);
+        if (parts.length !== 3) return isoDate;
+        return `${SHORT_MONTH_NAMES[parts[1] - 1]} ${parts[2]}`;
+      }
+
+      function uid(prefix = 'id') {
+        return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
+      }
+
+      function escapeHtml(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function formatMoney(amount, showDecimals = false) {
+        const cfg = CURRENCIES[state.settings.currency] || CURRENCIES.INR;
+        const absVal = Math.abs(Number(amount) || 0);
+        const maxDec = state.settings.currency === 'JPY' ? 0 : (showDecimals ? 2 : 0);
+        const formatted = absVal.toLocaleString(cfg.locale, {
+          minimumFractionDigits: maxDec,
+          maximumFractionDigits: maxDec
+        });
+        return `${amount < 0 ? '-' : ''}${cfg.symbol}${formatted}`;
+      }
+
+      function getCategoryColor(name, type = 'expense') {
+        const list = type === 'income' ? INCOME_CATEGORIES : EXPENSE_CATEGORIES;
+        const found = list.find(c => c.name === name);
+        return found ? found.color : 'var(--chart-4)';
+      }
+
+      function clamp(val, min, max) {
+        return Math.min(max, Math.max(min, val));
+      }
+
+      // ============================================================
+      // Seed Sample Data
+      // ============================================================
+      function createSeedData() {
+        const curKey = TODAY_KEY;
+        const prevKey = shiftMonth(curKey, -1);
+        const curDays = daysInMonth(curKey);
+        const prevDays = daysInMonth(prevKey);
+        const activeLimit = Math.min(TODAY_DAY, curDays);
+
+        function seededDays(patternSeed, limit, rate) {
+          const days = {};
+          let s = patternSeed;
+          for (let d = 1; d <= limit; d++) {
+            s = (s * 1103515245 + 12345) & 0x7fffffff;
+            if ((s % 100) < rate * 100) {
+              days[d] = true;
+            }
+          }
+          return days;
+        }
+
+        const makeDate = (mKey, day) => `${mKey}-${String(Math.min(day, daysInMonth(mKey))).padStart(2, '0')}`;
+
+        // Ensure today has a satisfying partial completion so users can tap more!
+        const curHabits = [
+          { id: 'h1', name: 'Morning walk (30 min)', category: 'Health', target: 26, color: 'var(--chart-2)', days: seededDays(11, activeLimit, 0.85) },
+          { id: 'h2', name: 'Deep focus block (90 min)', category: 'Focus', target: 22, color: 'var(--chart-1)', days: seededDays(29, activeLimit, 0.78) },
+          { id: 'h3', name: 'Read 20 pages', category: 'Learning', target: 24, color: 'var(--chart-3)', days: seededDays(47, activeLimit, 0.72) },
+          { id: 'h4', name: 'Drink 2.5L water', category: 'Health', target: 28, color: 'var(--chart-4)', days: seededDays(73, activeLimit, 0.9) },
+          { id: 'h5', name: 'Strength training', category: 'Health', target: 16, color: 'var(--chart-5)', days: seededDays(91, activeLimit, 0.56) },
+          { id: 'h6', name: 'No screens after 10:30 PM', category: 'Mindfulness', target: 20, color: 'var(--chart-6)', days: seededDays(123, activeLimit, 0.64) }
+        ];
+        // Make today clearly interactive (half checked)
+        curHabits[0].days[activeLimit] = true;
+        curHabits[3].days[activeLimit] = true;
+        delete curHabits[2].days[activeLimit];
+        delete curHabits[5].days[activeLimit];
+
+        const prevHabits = [
+          { id: 'ph1', name: 'Morning walk (30 min)', category: 'Health', target: 26, color: 'var(--chart-2)', days: seededDays(19, prevDays, 0.78) },
+          { id: 'ph2', name: 'Deep focus block (90 min)', category: 'Focus', target: 22, color: 'var(--chart-1)', days: seededDays(37, prevDays, 0.72) },
+          { id: 'ph3', name: 'Read 20 pages', category: 'Learning', target: 24, color: 'var(--chart-3)', days: seededDays(53, prevDays, 0.65) },
+          { id: 'ph4', name: 'Drink 2.5L water', category: 'Health', target: 28, color: 'var(--chart-4)', days: seededDays(83, prevDays, 0.88) }
+        ];
+
+        const curTx = [
+          { id: 't1', type: 'income', amount: 85000, description: 'Monthly salary', category: 'Salary', date: makeDate(curKey, 1), notes: 'Direct deposit' },
+          { id: 't2', type: 'expense', amount: 22000, description: 'Apartment rent', category: 'Housing', date: makeDate(curKey, 2), notes: '' },
+          { id: 't3', type: 'expense', amount: 3450, description: 'Fresh produce & pantry', category: 'Groceries', date: makeDate(curKey, 4), notes: 'Weekly haul' },
+          { id: 't4', type: 'expense', amount: 1850, description: 'Electricity & fiber internet', category: 'Utilities', date: makeDate(curKey, 6), notes: '' },
+          { id: 't5', type: 'expense', amount: 1290, description: 'Streaming & cloud tools', category: 'Subscriptions', date: makeDate(curKey, 8), notes: '' },
+          { id: 't6', type: 'income', amount: 14500, description: 'UI consulting sprint', category: 'Freelance', date: makeDate(curKey, 10), notes: 'Milestone 1' },
+          { id: 't7', type: 'expense', amount: 2680, description: 'Weekend dinner with friends', category: 'Dining', date: makeDate(curKey, 12), notes: '' },
+          { id: 't8', type: 'expense', amount: 1540, description: 'Metro card & cab rides', category: 'Transport', date: makeDate(curKey, 14), notes: '' },
+          { id: 't9', type: 'expense', amount: 3120, description: 'Monthly groceries restock', category: 'Groceries', date: makeDate(curKey, 17), notes: '' },
+          { id: 't10', type: 'expense', amount: 2400, description: 'Gym membership renewal', category: 'Health', date: makeDate(curKey, 19), notes: '' },
+          { id: 't11', type: 'expense', amount: 980, description: 'Coffee & bakery', category: 'Dining', date: makeDate(curKey, Math.max(1, activeLimit - 2)), notes: '' },
+          { id: 't12', type: 'expense', amount: 1490, description: 'Pharmacy & vitamins', category: 'Health', date: makeDate(curKey, Math.max(1, activeLimit - 1)), notes: '' }
+        ];
+
+        const prevTx = [
+          { id: 'pt1', type: 'income', amount: 85000, description: 'Monthly salary', category: 'Salary', date: makeDate(prevKey, 1), notes: '' },
+          { id: 'pt2', type: 'expense', amount: 22000, description: 'Apartment rent', category: 'Housing', date: makeDate(prevKey, 2), notes: '' },
+          { id: 'pt3', type: 'expense', amount: 6420, description: 'Groceries & staples', category: 'Groceries', date: makeDate(prevKey, 11), notes: '' },
+          { id: 'pt4', type: 'expense', amount: 3250, description: 'Dining & outings', category: 'Dining', date: makeDate(prevKey, 18), notes: '' },
+          { id: 'pt5', type: 'expense', amount: 2150, description: 'Utilities & internet', category: 'Utilities', date: makeDate(prevKey, 20), notes: '' },
+          { id: 'pt6', type: 'expense', amount: 1750, description: 'Transport', category: 'Transport', date: makeDate(prevKey, 24), notes: '' }
+        ];
+
+        const curGoals = [
+          {
+            id: 'g1',
+            title: 'Save ₹25,000 into emergency fund',
+            description: 'Automate transfers early in the month and cut impulse dining.',
+            category: 'Finance',
+            priority: 'High',
+            dueDate: makeDate(curKey, curDays),
+            progress: 75,
+            milestones: [
+              { id: 'm1', text: 'Auto-transfer ₹15,000 on payday', done: true },
+              { id: 'm2', text: 'Review recurring subscriptions', done: true },
+              { id: 'm3', text: 'Move freelance payout surplus', done: true },
+              { id: 'm4', text: 'Top up final ₹5,000 at month-end', done: false }
+            ]
+          },
+          {
+            id: 'g2',
+            title: 'Finish 2 non-fiction books',
+            description: 'Read consistently before bed instead of scrolling.',
+            category: 'Learning',
+            priority: 'Medium',
+            dueDate: makeDate(curKey, curDays - 1),
+            progress: 50,
+            milestones: [
+              { id: 'm5', text: 'Complete book 1 chapters 1–6', done: true },
+              { id: 'm6', text: 'Finish book 1 & write summary', done: true },
+              { id: 'm7', text: 'Read first half of book 2', done: false },
+              { id: 'm8', text: 'Finish book 2 & capture takeaways', done: false }
+            ]
+          },
+          {
+            id: 'g3',
+            title: 'Run 50 km across the month',
+            description: 'Easy outdoor runs and treadmill intervals 3x per week.',
+            category: 'Health',
+            priority: 'High',
+            dueDate: makeDate(curKey, curDays),
+            progress: 80,
+            milestones: []
+          },
+          {
+            id: 'g4',
+            title: 'Declutter desk & digital workspace',
+            description: 'Organize cloud folders, archive finished tasks, and clear inbox.',
+            category: 'Personal',
+            priority: 'Low',
+            dueDate: makeDate(curKey, Math.max(10, curDays - 5)),
+            progress: 100,
+            milestones: [
+              { id: 'm9', text: 'Sort cables and clear physical desk', done: true },
+              { id: 'm10', text: 'Archive completed project files', done: true },
+              { id: 'm11', text: 'Reach inbox zero before month end', done: true }
+            ]
+          }
+        ];
+
+        const prevGoals = [
+          {
+            id: 'pg1',
+            title: 'Establish morning routine',
+            description: 'Wake up consistently and avoid checking phone for first 20 mins.',
+            category: 'Personal',
+            priority: 'High',
+            dueDate: makeDate(prevKey, prevDays),
+            progress: 100,
+            milestones: [
+              { id: 'pm1', text: 'Set fixed alarm for 21 days', done: true },
+              { id: 'pm2', text: 'Charge phone outside bedroom', done: true }
+            ]
+          }
+        ];
+
+        return {
+          version: 1,
+          settings: {
+            currency: 'INR',
+            monthlyBudget: 55000,
+            categoryBudgets: {
+              Housing: 22000,
+              Groceries: 9000,
+              Dining: 5000,
+              Transport: 3500,
+              Utilities: 3000,
+              Health: 4500,
+              Subscriptions: 2000,
+              Other: 3000
+            }
+          },
+          months: {
+            [curKey]: { habits: curHabits, transactions: curTx, goals: curGoals },
+            [prevKey]: { habits: prevHabits, transactions: prevTx, goals: prevGoals }
+          }
+        };
+      }
+
+      // ============================================================
+      // Storage Layer (localStorage + safe in-memory fallback)
+      // ============================================================
+      function loadState() {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && parsed.months && parsed.settings) {
+              return parsed;
+            }
+          }
+        } catch (err) {
+          // Storage blocked or unavailable; fall through to seed
+        }
+        const seed = createSeedData();
+        saveState(seed);
+        return seed;
+      }
+
+      function saveState(next = state) {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+        } catch (err) {
+          // Silently continue in memory
+        }
+        const ind = document.getElementById('save-indicator');
+        if (ind) {
+          ind.innerHTML = `<span class="w-1.5 h-1.5 rounded-full" style="background-color: var(--success);"></span>Saved locally`;
+        }
+      }
+
+      function getMonthData(key = ui.currentMonth) {
+        if (!state.months[key]) {
+          state.months[key] = { habits: [], transactions: [], goals: [] };
+        }
+        return state.months[key];
+      }
+
+      // ============================================================
+      // Application State
+      // ============================================================
+      let state = loadState();
+      const ui = {
+        currentMonth: TODAY_KEY,
+        activeTab: (['overview', 'habits', 'expenses', 'goals'].includes(new URLSearchParams(window.location.search).get('tab'))
+          ? new URLSearchParams(window.location.search).get('tab')
+          : 'overview'),
+        habitCategoryFilter: 'All',
+        habitViewMode: window.innerWidth < 640 ? 'cards' : 'grid',
+        txTypeFilter: 'all',
+        txCategoryFilter: 'All',
+        txSearch: '',
+        txSort: 'date-desc',
+        goalFilter: 'all',
+        undoStack: null
+      };
+
+      // ============================================================
+      // Derived Analytics
+      // ============================================================
+      function computeHabitStreak(habit, key = ui.currentMonth) {
+        const totalDays = daysInMonth(key);
+        const endDay = key === TODAY_KEY ? Math.min(TODAY_DAY, totalDays) : totalDays;
+        let current = 0;
+        let d = endDay;
+        // If today isn't checked yet, allow streak ending yesterday to count
+        if (key === TODAY_KEY && !habit.days[d] && d > 1) {
+          d--;
+        }
+        while (d >= 1 && habit.days[d]) {
+          current++;
+          d--;
+        }
+        let best = 0;
+        let run = 0;
+        for (let i = 1; i <= totalDays; i++) {
+          if (habit.days[i]) {
+            run++;
+            if (run > best) best = run;
+          } else {
+            run = 0;
+          }
+        }
+        return { current, best };
+      }
+
+      function getHabitCompletedCount(habit, key = ui.currentMonth) {
+        const maxDay = daysInMonth(key);
+        let count = 0;
+        for (let d = 1; d <= maxDay; d++) {
+          if (habit.days[d]) count++;
+        }
+        return count;
+      }
+
+      function computeMonthStats(key = ui.currentMonth) {
+        const md = getMonthData(key);
+        const numDays = daysInMonth(key);
+        const elapsedDays = key === TODAY_KEY ? Math.min(TODAY_DAY, numDays) : (key > TODAY_KEY ? 0 : numDays);
+
+        // Habits
+        const totalHabits = md.habits.length;
+        let totalChecks = 0;
+        let bestStreak = 0;
+        let expectedChecks = 0;
+        const dailyCounts = Array(numDays).fill(0);
+
+        md.habits.forEach(h => {
+          for (let d = 1; d <= numDays; d++) {
+            if (h.days[d]) {
+              totalChecks++;
+              dailyCounts[d - 1]++;
+            }
+          }
+          expectedChecks += Math.min(elapsedDays, h.target || numDays);
+          const s = computeHabitStreak(h, key);
+          if (s.current > bestStreak) bestStreak = s.current;
+        });
+
+        const possibleSoFar = totalHabits * Math.max(1, elapsedDays);
+        const habitRate = totalHabits === 0 || elapsedDays === 0 ? 0 : clamp(Math.round((totalChecks / possibleSoFar) * 100), 0, 100);
+
+        // Expenses & Income
+        let income = 0;
+        let expense = 0;
+        const byCategory = {};
+        const dailyExpense = Array(numDays).fill(0);
+
+        md.transactions.forEach(t => {
+          const amt = Number(t.amount) || 0;
+          if (t.type === 'income') {
+            income += amt;
+          } else {
+            expense += amt;
+            byCategory[t.category] = (byCategory[t.category] || 0) + amt;
+            const dayNum = parseInt((t.date || '').split('-')[2], 10);
+            if (dayNum >= 1 && dayNum <= numDays) {
+              dailyExpense[dayNum - 1] += amt;
+            }
+          }
+        });
+
+        const cumulativeExpense = [];
+        let runExp = 0;
+        for (let i = 0; i < numDays; i++) {
+          runExp += dailyExpense[i];
+          cumulativeExpense.push(runExp);
+        }
+
+        const budget = Number(state.settings.monthlyBudget) || 0;
+        const budgetPct = budget > 0 ? Math.round((expense / budget) * 100) : 0;
+
+        // Goals
+        const totalGoals = md.goals.length;
+        let completedGoals = 0;
+        let progressSum = 0;
+        md.goals.forEach(g => {
+          const p = getGoalProgress(g);
+          progressSum += p;
+          if (p >= 100) completedGoals++;
+        });
+        const avgGoalProgress = totalGoals ? Math.round(progressSum / totalGoals) : 0;
+
+        return {
+          numDays,
+          elapsedDays,
+          totalHabits,
+          totalChecks,
+          bestStreak,
+          habitRate,
+          dailyCounts,
+          income,
+          expense,
+          net: income - expense,
+          budget,
+          budgetPct,
+          remainingBudget: budget - expense,
+          byCategory,
+          cumulativeExpense,
+          totalGoals,
+          completedGoals,
+          avgGoalProgress
+        };
+      }
+
+      function getGoalProgress(goal) {
+        if (Array.isArray(goal.milestones) && goal.milestones.length > 0) {
+          const done = goal.milestones.filter(m => m.done).length;
+          return Math.round((done / goal.milestones.length) * 100);
+        }
+        return clamp(Number(goal.progress) || 0, 0, 100);
+      }
+
+      // ============================================================
+      // Toast & Tooltip
+      // ============================================================
+      const tooltipEl = document.getElementById('chart-tooltip');
+      function showTooltip(evt, html) {
+        tooltipEl.innerHTML = html;
+        tooltipEl.style.left = `${evt.clientX}px`;
+        tooltipEl.style.top = `${evt.clientY}px`;
+        tooltipEl.classList.add('visible');
+      }
+      function hideTooltip() {
+        tooltipEl.classList.remove('visible');
+      }
+
+      function showToast(message, options = {}) {
+        const root = document.getElementById('toast-root');
+        const el = document.createElement('div');
+        el.className = 'flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-[var(--card)] border border-[var(--border)] shadow-xl text-xs font-medium text-[var(--foreground)] panel-enter';
+        const dotColor = options.tone === 'error' ? 'var(--error)' : (options.tone === 'warning' ? 'var(--warning)' : 'var(--success)');
+        el.innerHTML = `
+          <span class="w-2 h-2 rounded-full shrink-0" style="background-color: ${dotColor};"></span>
+          <span class="min-w-0">${escapeHtml(message)}</span>
+        `;
+        if (options.undo) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.textContent = 'Undo';
+          btn.className = 'ml-1 px-2 py-0.5 rounded-md font-semibold cursor-pointer shrink-0';
+          btn.style.cssText = 'background: color-mix(in srgb, var(--primary) 15%, transparent); color: var(--primary);';
+          btn.addEventListener('click', () => {
+            options.undo();
+            el.remove();
+          });
+          el.appendChild(btn);
+        }
+        root.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transition = 'opacity 0.2s ease';
+          setTimeout(() => el.remove(), 220);
+        }, options.undo ? 4800 : 2600);
+      }
+
+      // ============================================================
+      // Modal Engine
+      // ============================================================
+      const modalRoot = document.getElementById('modal-root');
+      const modalCard = document.getElementById('modal-card');
+
+      function openModal(html, onMount) {
+        modalCard.innerHTML = html;
+        modalRoot.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        if (onMount) onMount(modalCard);
+        const firstInput = modalCard.querySelector('input:not([type="hidden"]), select, textarea');
+        if (firstInput) setTimeout(() => firstInput.focus(), 40);
+      }
+
+      function closeModal() {
+        modalRoot.classList.add('hidden');
+        modalCard.innerHTML = '';
+        document.body.style.overflow = '';
+      }
+
+      modalRoot.addEventListener('click', (e) => {
+        if (e.target === modalRoot) closeModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !modalRoot.classList.contains('hidden')) closeModal();
+      });
+
+      // ============================================================
+      // SVG Charts (Pure inline SVG, theme-variable aware)
+      // ============================================================
+      function renderHabitBarChartSVG(stats) {
+        const numDays = stats.numDays;
+        const maxH = stats.totalHabits;
+        const w = 620;
+        const h = 195;
+        const padL = 32;
+        const padR = 12;
+        const padT = 18;
+        const padB = 30;
+        const plotW = w - padL - padR;
+        const plotH = h - padT - padB;
+        const slot = plotW / numDays;
+        const barW = Math.max(5, slot * 0.62);
+
+        if (maxH === 0) {
+          return `<div class="h-[195px] flex items-center justify-center text-xs text-[var(--muted-foreground)]">Add habits to visualize your daily consistency.</div>`;
+        }
+
+        const gridLines = [0, 0.5, 1].map(frac => {
+          const y = padT + plotH * (1 - frac);
+          const label = Math.round(frac * 100) + '%';
+          return `
+            <line x1="${padL}" y1="${y}" x2="${w - padR}" y2="${y}" stroke="var(--card-border)" stroke-dasharray="${frac === 0 ? '' : '3 3'}" />
+            <text x="${padL - 6}" y="${y + 4}" text-anchor="end" font-size="12" fill="var(--muted-foreground)">${label}</text>
+          `;
+        }).join('');
+
+        const bars = stats.dailyCounts.map((cnt, idx) => {
+          const day = idx + 1;
+          const pct = maxH > 0 ? cnt / maxH : 0;
+          const barH = Math.max(cnt > 0 ? 4 : 2, pct * plotH);
+          const x = padL + idx * slot + (slot - barW) / 2;
+          const y = padT + plotH - barH;
+          const isToday = ui.currentMonth === TODAY_KEY && day === TODAY_DAY;
+          const isFuture = ui.currentMonth === TODAY_KEY && day > TODAY_DAY || ui.currentMonth > TODAY_KEY;
+          const fill = cnt === 0
+            ? 'var(--card-border)'
+            : (isToday ? 'var(--primary)' : (pct >= 0.75 ? 'var(--success)' : 'var(--chart-2)'));
+          const opacity = isFuture && cnt === 0 ? '0.45' : '0.92';
+          const showLabel = day === 1 || (day % 5 === 0 && day !== numDays - 1) || day === numDays;
+
+          return `
+            <g class="cursor-pointer habit-bar-hit" data-day="${day}" data-cnt="${cnt}" data-total="${maxH}">
+              <rect x="${padL + idx * slot}" y="${padT}" width="${slot}" height="${plotH}" fill="transparent" />
+              <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${barH.toFixed(1)}" rx="3" fill="${fill}" opacity="${opacity}" />
+              ${showLabel ? `<text x="${(x + barW / 2).toFixed(1)}" y="${h - 8}" text-anchor="middle" font-size="12" fill="${isToday ? 'var(--primary)' : 'var(--muted-foreground)'}" font-weight="${isToday ? '700' : '400'}">${day}</text>` : ''}
+            </g>
+          `;
+        }).join('');
+
+        return `
+          <svg viewBox="0 0 ${w} ${h}" class="w-full h-auto block" role="img" aria-label="Daily habit completion chart">
+            ${gridLines}
+            ${bars}
+          </svg>
+        `;
+      }
+
+      function renderExpenseDonutSVG(stats) {
+        const entries = Object.entries(stats.byCategory).sort((a, b) => b[1] - a[1]);
+        if (entries.length === 0 || stats.expense <= 0) {
+          return `<div class="h-[195px] flex items-center justify-center text-xs text-[var(--muted-foreground)]">No expenses logged for ${escapeHtml(formatMonthLabel(ui.currentMonth))} yet.</div>`;
+        }
+
+        const size = 168;
+        const cx = size / 2;
+        const cy = size / 2;
+        const r = 60;
+        const circumference = 2 * Math.PI * r;
+        let offset = 0;
+
+        const slices = entries.map(([cat, amt]) => {
+          const frac = amt / stats.expense;
+          const dash = Math.max(0, frac * circumference - (entries.length > 1 ? 2 : 0));
+          const color = getCategoryColor(cat, 'expense');
+          const el = `
+            <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${color}" stroke-width="20"
+                    stroke-dasharray="${dash.toFixed(2)} ${circumference.toFixed(2)}"
+                    stroke-dashoffset="${(-offset).toFixed(2)}"
+                    transform="rotate(-90 ${cx} ${cy})"
+                    class="cursor-pointer donut-hit transition-opacity hover:opacity-80"
+                    data-cat="${escapeHtml(cat)}" data-amt="${amt}" data-pct="${Math.round(frac * 100)}" />
+          `;
+          offset += frac * circumference;
+          return el;
+        }).join('');
+
+        const legend = entries.slice(0, 6).map(([cat, amt]) => {
+          const pct = Math.round((amt / stats.expense) * 100);
+          return `
+            <button type="button" data-filter-cat="${escapeHtml(cat)}"
+                    class="w-full flex items-center justify-between gap-2 text-xs py-1 px-1.5 rounded-lg surface-hover transition-colors cursor-pointer text-left">
+              <span class="flex items-center gap-2 min-w-0">
+                <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: ${getCategoryColor(cat, 'expense')};"></span>
+                <span class="truncate text-[var(--foreground)]">${escapeHtml(cat)}</span>
+              </span>
+              <span class="tabular-nums text-[var(--muted-foreground)] shrink-0">${pct}% · <strong class="text-[var(--foreground)]">${escapeHtml(formatMoney(amt))}</strong></span>
+            </button>
+          `;
+        }).join('');
+
+        return `
+          <div class="flex flex-col sm:flex-row items-center gap-4">
+            <div class="relative shrink-0">
+              <svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" role="img" aria-label="Spending breakdown by category">
+                <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="var(--card-border)" stroke-width="20" opacity="0.35" />
+                ${slices}
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+                <span class="text-xs text-[var(--muted-foreground)]">Total</span>
+                <span class="text-sm font-bold tabular-nums text-[var(--foreground)]">${escapeHtml(formatMoney(stats.expense))}</span>
+              </div>
+            </div>
+            <div class="flex-1 w-full min-w-0 space-y-0.5">
+              ${legend}
+              ${entries.length > 6 ? `<p class="text-xs text-[var(--muted-foreground)] px-1.5 pt-1">+${entries.length - 6} more categories</p>` : ''}
+            </div>
+          </div>
+        `;
+      }
+
+      function renderBudgetPaceSVG(stats) {
+        const numDays = stats.numDays;
+        const maxVal = Math.max(stats.budget, stats.expense, 1000) * 1.1;
+        const w = 640;
+        const h = 185;
+        const padL = 54;
+        const padR = 14;
+        const padT = 16;
+        const padB = 30;
+        const plotW = w - padL - padR;
+        const plotH = h - padT - padB;
+
+        const xFor = d => padL + ((d - 1) / Math.max(1, numDays - 1)) * plotW;
+        const yFor = v => padT + plotH - (v / maxVal) * plotH;
+
+        const limitDay = ui.currentMonth === TODAY_KEY ? Math.min(TODAY_DAY, numDays) : (ui.currentMonth > TODAY_KEY ? 0 : numDays);
+
+        const yTicks = [0, 0.5, 1].map(f => {
+          const val = maxVal * f;
+          const y = yFor(val);
+          const lbl = val >= 1000 ? `${Math.round(val / 1000)}k` : `${Math.round(val)}`;
+          return `
+            <line x1="${padL}" y1="${y}" x2="${w - padR}" y2="${y}" stroke="var(--card-border)" stroke-dasharray="${f === 0 ? '' : '3 3'}" />
+            <text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="12" fill="var(--muted-foreground)">${escapeHtml(lbl)}</text>
+          `;
+        }).join('');
+
+        const paceLine = stats.budget > 0
+          ? `<line x1="${xFor(1)}" y1="${yFor(0)}" x2="${xFor(numDays)}" y2="${yFor(stats.budget)}" stroke="var(--muted-foreground)" stroke-width="1.5" stroke-dasharray="5 5" opacity="0.7" />`
+          : '';
+
+        let spendPath = '';
+        let areaPath = '';
+        const pts = [];
+        for (let d = 1; d <= limitDay; d++) {
+          const v = stats.cumulativeExpense[d - 1] || 0;
+          pts.push({ d, x: xFor(d), y: yFor(v), v });
+        }
+        if (pts.length > 0) {
+          spendPath = pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+          areaPath = `${spendPath} L${pts[pts.length - 1].x.toFixed(1)},${(padT + plotH).toFixed(1)} L${pts[0].x.toFixed(1)},${(padT + plotH).toFixed(1)} Z`;
+        }
+
+        const xLabels = [1, 8, 15, 22, numDays].filter((v, i, a) => a.indexOf(v) === i).map(d =>
+          `<text x="${xFor(d).toFixed(1)}" y="${h - 8}" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">${d}</text>`
+        ).join('');
+
+        const lastPt = pts[pts.length - 1];
+        const overBudget = stats.budget > 0 && stats.expense > stats.budget;
+        const strokeColor = overBudget ? 'var(--error)' : 'var(--primary)';
+
+        return `
+          <svg viewBox="0 0 ${w} ${h}" class="w-full h-auto block" role="img" aria-label="Cumulative spending vs budget pace">
+            <defs>
+              <linearGradient id="paceArea" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="${strokeColor}" stop-opacity="0.22" />
+                <stop offset="100%" stop-color="${strokeColor}" stop-opacity="0.01" />
+              </linearGradient>
+            </defs>
+            ${yTicks}
+            ${paceLine}
+            ${areaPath ? `<path d="${areaPath}" fill="url(#paceArea)" />` : ''}
+            ${spendPath ? `<path d="${spendPath}" fill="none" stroke="${strokeColor}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />` : ''}
+            ${lastPt ? `<circle cx="${lastPt.x.toFixed(1)}" cy="${lastPt.y.toFixed(1)}" r="4.5" fill="${strokeColor}" stroke="var(--card)" stroke-width="2" />` : ''}
+            ${xLabels}
+          </svg>
+        `;
+      }
+
+      // ============================================================
+      // View Renderers
+      // ============================================================
+      function renderOverview(stats, md) {
+        const checkDay = ui.currentMonth === TODAY_KEY ? TODAY_DAY : Math.min(stats.numDays, 1);
+        const dayLabel = ui.currentMonth === TODAY_KEY ? 'Today' : `${SHORT_MONTH_NAMES[parseMonthKey(ui.currentMonth).monthIdx]} ${checkDay}`;
+        const budgetColor = stats.budgetPct > 100 ? 'var(--error)' : (stats.budgetPct >= 80 ? 'var(--warning)' : 'var(--primary)');
+
+        const recentTx = [...md.transactions]
+          .sort((a, b) => (b.date || '').localeCompare(a.date || '') || b.id.localeCompare(a.id))
+          .slice(0, 5);
+
+        const activeGoals = [...md.goals]
+          .sort((a, b) => getGoalProgress(a) - getGoalProgress(b))
+          .slice(0, 4);
+
+        return `
+          <div class="space-y-5 panel-enter">
+            <!-- KPI Row -->
+            <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4" aria-label="Monthly summary metrics">
+              <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 flex flex-col justify-between gap-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-medium text-[var(--muted-foreground)]">Habit Consistency</span>
+                  <span class="w-7 h-7 rounded-lg flex items-center justify-center shrink-0" style="background: color-mix(in srgb, var(--chart-2) 15%, transparent); color: var(--chart-2);">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+                  </span>
+                </div>
+                <div>
+                  <div class="text-2xl font-bold tabular-nums tracking-tight">${stats.habitRate}%</div>
+                  <div class="text-xs text-[var(--muted-foreground)] tabular-nums mt-0.5">${stats.totalChecks} check-ins · best ${stats.bestStreak}d streak</div>
+                </div>
+              </div>
+
+              <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 flex flex-col justify-between gap-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-medium text-[var(--muted-foreground)]">Monthly Spending</span>
+                  <span class="w-7 h-7 rounded-lg flex items-center justify-center shrink-0 text-sm font-bold" style="background: color-mix(in srgb, var(--warning) 15%, transparent); color: var(--warning);" aria-hidden="true">
+                    ${escapeHtml((CURRENCIES[state.settings.currency] || CURRENCIES.INR).symbol)}
+                  </span>
+                </div>
+                <div class="space-y-1.5">
+                  <div class="text-2xl font-bold tabular-nums tracking-tight truncate">${escapeHtml(formatMoney(stats.expense))}</div>
+                  <div class="w-full h-1.5 rounded-full overflow-hidden surface-muted">
+                    <div class="h-full rounded-full transition-all duration-300" style="width: ${Math.min(100, stats.budgetPct)}%; background-color: ${budgetColor};"></div>
+                  </div>
+                  <div class="text-xs text-[var(--muted-foreground)] tabular-nums">${stats.budget > 0 ? `${stats.budgetPct}% of ${escapeHtml(formatMoney(stats.budget))}` : 'No budget set'}</div>
+                </div>
+              </div>
+
+              <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 flex flex-col justify-between gap-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-medium text-[var(--muted-foreground)]">Net Cash Flow</span>
+                  <span class="w-7 h-7 rounded-lg flex items-center justify-center shrink-0" style="background: color-mix(in srgb, ${stats.net >= 0 ? 'var(--success)' : 'var(--error)'} 15%, transparent); color: ${stats.net >= 0 ? 'var(--success)' : 'var(--error)'};">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                      ${stats.net >= 0
+                        ? '<polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/>'
+                        : '<polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/><polyline points="17 18 23 18 23 12"/>'}
+                    </svg>
+                  </span>
+                </div>
+                <div>
+                  <div class="text-2xl font-bold tabular-nums tracking-tight truncate" style="color: ${stats.net >= 0 ? 'var(--success)' : 'var(--error)'};">
+                    ${stats.net >= 0 ? '+' : ''}${escapeHtml(formatMoney(stats.net))}
+                  </div>
+                  <div class="text-xs text-[var(--muted-foreground)] tabular-nums mt-0.5">Income ${escapeHtml(formatMoney(stats.income))}</div>
+                </div>
+              </div>
+
+              <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 flex flex-col justify-between gap-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-medium text-[var(--muted-foreground)]">Goals Progress</span>
+                  <span class="w-7 h-7 rounded-lg flex items-center justify-center shrink-0" style="background: color-mix(in srgb, var(--primary) 15%, transparent); color: var(--primary);">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+                  </span>
+                </div>
+                <div class="space-y-1.5">
+                  <div class="text-2xl font-bold tabular-nums tracking-tight">${stats.avgGoalProgress}%</div>
+                  <div class="w-full h-1.5 rounded-full overflow-hidden surface-muted">
+                    <div class="h-full rounded-full transition-all duration-300" style="width: ${stats.avgGoalProgress}%; background-color: var(--primary);"></div>
+                  </div>
+                  <div class="text-xs text-[var(--muted-foreground)] tabular-nums">${stats.completedGoals} of ${stats.totalGoals} completed</div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Charts Row -->
+            <section class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 sm:p-5 space-y-3 min-w-0">
+                <div class="flex items-center justify-between gap-2">
+                  <div>
+                    <h2 class="text-sm font-semibold">Daily Habit Activity</h2>
+                    <p class="text-xs text-[var(--muted-foreground)]">Completion rate across ${escapeHtml(formatMonthLabel(ui.currentMonth))}</p>
+                  </div>
+                  <button type="button" data-goto="habits" class="text-xs font-semibold cursor-pointer hover:underline" style="color: var(--link);">Open Grid</button>
+                </div>
+                ${renderHabitBarChartSVG(stats)}
+              </div>
+
+              <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 sm:p-5 space-y-3 min-w-0">
+                <div class="flex items-center justify-between gap-2">
+                  <div>
+                    <h2 class="text-sm font-semibold">Spending by Category</h2>
+                    <p class="text-xs text-[var(--muted-foreground)]">Click a category to inspect transactions</p>
+                  </div>
+                  <button type="button" data-goto="expenses" class="text-xs font-semibold cursor-pointer hover:underline" style="color: var(--link);">All Expenses</button>
+                </div>
+                ${renderExpenseDonutSVG(stats)}
+              </div>
+            </section>
+
+            <!-- Actionable Lists Row -->
+            <section class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+              <!-- Quick Check-in -->
+              <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 sm:p-5 space-y-3 min-w-0">
+                <div class="flex items-center justify-between gap-2">
+                  <div>
+                    <h2 class="text-sm font-semibold">${escapeHtml(dayLabel)} Check-in</h2>
+                    <p class="text-xs text-[var(--muted-foreground)]">Tap to mark habits complete</p>
+                  </div>
+                  <button type="button" data-action="add-habit" class="text-xs font-semibold cursor-pointer hover:underline" style="color: var(--link);">+ Habit</button>
+                </div>
+                ${md.habits.length === 0 ? `
+                  <div class="py-6 text-center space-y-2.5">
+                    <p class="text-xs text-[var(--muted-foreground)]">No habits for this month yet.</p>
+                    ${hasPrevMonthHabits() ? `<button type="button" data-action="copy-prev-habits" class="px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer border border-[var(--border)] surface-hover">Copy from ${escapeHtml(formatMonthLabel(shiftMonth(ui.currentMonth, -1)))}</button>` : ''}
+                  </div>
+                ` : `
+                  <ul class="space-y-1.5">
+                    ${md.habits.map(h => {
+                      const done = Boolean(h.days[checkDay]);
+                      const streak = computeHabitStreak(h).current;
+                      return `
+                        <li>
+                          <button type="button" data-toggle-habit="${escapeHtml(h.id)}" data-day="${checkDay}"
+                                  class="w-full flex items-center gap-3 px-2.5 py-2 rounded-xl border transition-colors cursor-pointer text-left ${done ? 'border-[var(--border)]' : 'border-transparent surface-muted'} surface-hover">
+                            <span class="w-5 h-5 rounded-md flex items-center justify-center shrink-0 transition-all"
+                                  style="${done
+                                    ? `background-color: ${h.color || 'var(--primary)'}; color: var(--primary-foreground);`
+                                    : 'border: 1.5px solid var(--muted-foreground);'}">
+                              ${done ? '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>' : ''}
+                            </span>
+                            <span class="flex-1 min-w-0 text-xs font-medium truncate ${done ? 'line-through text-[var(--muted-foreground)]' : ''}">${escapeHtml(h.name)}</span>
+                            <span class="text-xs tabular-nums text-[var(--muted-foreground)] shrink-0">${streak > 0 ? `${streak}d` : '—'}</span>
+                          </button>
+                        </li>
+                      `;
+                    }).join('')}
+                  </ul>
+                `}
+              </div>
+
+              <!-- Active Goals -->
+              <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 sm:p-5 space-y-3 min-w-0">
+                <div class="flex items-center justify-between gap-2">
+                  <div>
+                    <h2 class="text-sm font-semibold">Monthly Goals</h2>
+                    <p class="text-xs text-[var(--muted-foreground)]">${stats.completedGoals} / ${stats.totalGoals} completed</p>
+                  </div>
+                  <button type="button" data-goto="goals" class="text-xs font-semibold cursor-pointer hover:underline" style="color: var(--link);">Manage</button>
+                </div>
+                ${activeGoals.length === 0 ? `
+                  <div class="py-6 text-center space-y-2">
+                    <p class="text-xs text-[var(--muted-foreground)]">Set 2–4 meaningful goals for this month.</p>
+                    <button type="button" data-action="add-goal" class="px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer border border-[var(--border)] surface-hover">+ Add Goal</button>
+                  </div>
+                ` : `
+                  <ul class="space-y-3">
+                    ${activeGoals.map(g => {
+                      const pct = getGoalProgress(g);
+                      return `
+                        <li class="space-y-1.5">
+                          <div class="flex items-center justify-between gap-2 text-xs">
+                            <span class="font-medium truncate">${escapeHtml(g.title)}</span>
+                            <span class="tabular-nums font-semibold shrink-0" style="color: ${pct >= 100 ? 'var(--success)' : 'var(--foreground)'};">${pct}%</span>
+                          </div>
+                          <div class="w-full h-1.5 rounded-full overflow-hidden surface-muted">
+                            <div class="h-full rounded-full transition-all duration-300" style="width: ${pct}%; background-color: ${pct >= 100 ? 'var(--success)' : 'var(--primary)'};"></div>
+                          </div>
+                        </li>
+                      `;
+                    }).join('')}
+                  </ul>
+                `}
+              </div>
+
+              <!-- Recent Transactions -->
+              <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 sm:p-5 space-y-3 min-w-0">
+                <div class="flex items-center justify-between gap-2">
+                  <div>
+                    <h2 class="text-sm font-semibold">Recent Entries</h2>
+                    <p class="text-xs text-[var(--muted-foreground)]">Latest income &amp; expenses</p>
+                  </div>
+                  <button type="button" data-action="add-tx" class="text-xs font-semibold cursor-pointer hover:underline" style="color: var(--link);">+ Entry</button>
+                </div>
+                ${recentTx.length === 0 ? `
+                  <div class="py-6 text-center space-y-2">
+                    <p class="text-xs text-[var(--muted-foreground)]">No transactions logged yet.</p>
+                    <button type="button" data-action="add-tx" class="px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer border border-[var(--border)] surface-hover">+ Add Entry</button>
+                  </div>
+                ` : `
+                  <ul class="divide-y divide-[var(--card-border)]">
+                    ${recentTx.map(t => `
+                      <li class="py-2 flex items-center justify-between gap-2 text-xs">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                          <span class="w-2 h-2 rounded-full shrink-0" style="background-color: ${getCategoryColor(t.category, t.type)};"></span>
+                          <div class="min-w-0">
+                            <div class="font-medium truncate">${escapeHtml(t.description)}</div>
+                            <div class="text-xs text-[var(--muted-foreground)] truncate">${escapeHtml(t.category)} · ${escapeHtml(formatShortDate(t.date))}</div>
+                          </div>
+                        </div>
+                        <span class="font-semibold tabular-nums shrink-0" style="color: ${t.type === 'income' ? 'var(--success)' : 'var(--foreground)'};">
+                          ${t.type === 'income' ? '+' : '-'}${escapeHtml(formatMoney(t.amount))}
+                        </span>
+                      </li>
+                    `).join('')}
+                  </ul>
+                `}
+              </div>
+            </section>
+          </div>
+        `;
+      }
+
+      function renderHabits(stats, md) {
+        const { year, monthIdx } = parseMonthKey(ui.currentMonth);
+        const filteredHabits = ui.habitCategoryFilter === 'All'
+          ? md.habits
+          : md.habits.filter(h => h.category === ui.habitCategoryFilter);
+
+        const dayHeaders = [];
+        for (let d = 1; d <= stats.numDays; d++) {
+          const dow = new Date(year, monthIdx, d).getDay();
+          const isToday = ui.currentMonth === TODAY_KEY && d === TODAY_DAY;
+          const isWeekend = dow === 0 || dow === 6;
+          dayHeaders.push(`
+            <th class="px-0.5 py-2 text-center font-medium min-w-[30px] ${isToday ? 'today-tint' : (isWeekend ? 'weekend-tint' : '')}">
+              <div class="flex flex-col items-center leading-tight gap-0.5">
+                <span class="text-xs text-[var(--muted-foreground)]">${DAY_LETTERS[dow]}</span>
+                <span class="text-xs tabular-nums ${isToday ? 'font-bold px-1.5 py-0.5 rounded-md' : 'text-[var(--foreground)]'}"
+                      style="${isToday ? 'background-color: var(--primary); color: var(--primary-foreground);' : ''}">${d}</span>
+              </div>
+            </th>
+          `);
+        }
+
+        const gridRows = filteredHabits.map(h => {
+          const doneCount = getHabitCompletedCount(h);
+          const target = h.target || stats.numDays;
+          const pct = Math.min(100, Math.round((doneCount / target) * 100));
+          const streak = computeHabitStreak(h);
+
+          const cells = [];
+          for (let d = 1; d <= stats.numDays; d++) {
+            const dow = new Date(year, monthIdx, d).getDay();
+            const isToday = ui.currentMonth === TODAY_KEY && d === TODAY_DAY;
+            const isWeekend = dow === 0 || dow === 6;
+            const checked = Boolean(h.days[d]);
+            cells.push(`
+              <td class="px-0.5 py-1.5 text-center ${isToday ? 'today-tint' : (isWeekend ? 'weekend-tint' : '')}">
+                <button type="button" data-toggle-habit="${escapeHtml(h.id)}" data-day="${d}"
+                        aria-label="${escapeHtml(h.name)}, day ${d}, ${checked ? 'completed' : 'not completed'}"
+                        class="w-6 h-6 mx-auto rounded-md flex items-center justify-center transition-all cursor-pointer ${checked ? 'shadow-sm' : 'border border-[var(--border)] surface-hover'}"
+                        style="${checked ? `background-color: ${h.color || 'var(--primary)'}; color: var(--primary-foreground);` : 'background-color: transparent;'}">
+                  ${checked ? '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>' : ''}
+                </button>
+              </td>
+            `);
+          }
+
+          return `
+            <tr class="border-t border-[var(--card-border)] group">
+              <td class="sticky-col pr-3 pl-4 py-2.5 border-r border-[var(--card-border)] min-w-[245px] max-w-[290px]">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: ${h.color || 'var(--primary)'};"></span>
+                    <div class="min-w-0">
+                      <div class="text-xs font-semibold truncate">${escapeHtml(h.name)}</div>
+                      <div class="text-xs text-[var(--muted-foreground)] tabular-nums">${escapeHtml(h.category)} · ${streak.current}d streak</div>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-0.5 opacity-80 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity shrink-0">
+                    <button type="button" data-edit-habit="${escapeHtml(h.id)}" aria-label="Edit habit"
+                            class="p-1 rounded-md text-[var(--muted-foreground)] hover:text-[var(--foreground)] surface-hover cursor-pointer">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                    </button>
+                    <button type="button" data-delete-habit="${escapeHtml(h.id)}" aria-label="Delete habit"
+                            class="p-1 rounded-md text-[var(--muted-foreground)] hover:text-[var(--error)] surface-hover cursor-pointer">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+                    </button>
+                  </div>
+                </div>
+              </td>
+              ${cells.join('')}
+              <td class="pl-3 pr-4 py-2.5 text-right whitespace-nowrap border-l border-[var(--card-border)]">
+                <div class="text-xs font-semibold tabular-nums">${doneCount}/${target}</div>
+                <div class="text-xs text-[var(--muted-foreground)] tabular-nums">${pct}%</div>
+              </td>
+            </tr>
+          `;
+        }).join('');
+
+        // Cards view (ideal on mobile & focused daily check-ins)
+        const activeDay = ui.currentMonth === TODAY_KEY ? TODAY_DAY : Math.min(stats.numDays, 1);
+        const cardItems = filteredHabits.map(h => {
+          const doneCount = getHabitCompletedCount(h);
+          const target = h.target || stats.numDays;
+          const pct = Math.min(100, Math.round((doneCount / target) * 100));
+          const streak = computeHabitStreak(h);
+          const isTodayDone = Boolean(h.days[activeDay]);
+
+          // Build last 7 days strip ending at activeDay
+          const strip = [];
+          const startD = Math.max(1, activeDay - 6);
+          for (let d = startD; d <= activeDay; d++) {
+            const on = Boolean(h.days[d]);
+            strip.push(`
+              <button type="button" data-toggle-habit="${escapeHtml(h.id)}" data-day="${d}"
+                      class="flex-1 min-w-[30px] py-1.5 rounded-lg text-xs tabular-nums font-medium transition-all cursor-pointer ${on ? '' : 'border border-[var(--border)] surface-muted text-[var(--muted-foreground)]'}"
+                      style="${on ? `background-color: ${h.color || 'var(--primary)'}; color: var(--primary-foreground);` : ''}">
+                ${d}
+              </button>
+            `);
+          }
+
+          return `
+            <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3">
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="w-3 h-3 rounded-full shrink-0" style="background-color: ${h.color || 'var(--primary)'};"></span>
+                  <div class="min-w-0">
+                    <h3 class="text-sm font-semibold truncate">${escapeHtml(h.name)}</h3>
+                    <p class="text-xs text-[var(--muted-foreground)]">${escapeHtml(h.category)} · Streak ${streak.current}d · Best ${streak.best}d</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-1 shrink-0">
+                  <button type="button" data-edit-habit="${escapeHtml(h.id)}" aria-label="Edit habit"
+                          class="p-1.5 rounded-lg text-[var(--muted-foreground)] hover:text-[var(--foreground)] surface-hover cursor-pointer">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                  </button>
+                  <button type="button" data-delete-habit="${escapeHtml(h.id)}" aria-label="Delete habit"
+                          class="p-1.5 rounded-lg text-[var(--muted-foreground)] hover:text-[var(--error)] surface-hover cursor-pointer">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between text-xs tabular-nums">
+                  <span class="text-[var(--muted-foreground)]">Monthly target: ${doneCount} / ${target} days</span>
+                  <span class="font-semibold">${pct}%</span>
+                </div>
+                <div class="w-full h-1.5 rounded-full overflow-hidden surface-muted">
+                  <div class="h-full rounded-full transition-all duration-300" style="width: ${pct}%; background-color: ${h.color || 'var(--primary)'};"></div>
+                </div>
+              </div>
+
+              <div class="space-y-1.5">
+                <div class="text-xs text-[var(--muted-foreground)]">Last ${strip.length} days (tap any day)</div>
+                <div class="flex items-center gap-1.5">${strip.join('')}</div>
+              </div>
+
+              <button type="button" data-toggle-habit="${escapeHtml(h.id)}" data-day="${activeDay}"
+                      class="w-full py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${isTodayDone ? 'border border-[var(--border)] text-[var(--foreground)] surface-muted' : ''}"
+                      style="${isTodayDone ? '' : `background-color: ${h.color || 'var(--primary)'}; color: var(--primary-foreground);`}">
+                ${isTodayDone ? `✓ Completed for Day ${activeDay}` : `Mark Day ${activeDay} Complete`}
+              </button>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div class="space-y-4 panel-enter">
+            <!-- Toolbar -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar whitespace-nowrap">
+                ${['All', ...HABIT_CATEGORIES].map(cat => {
+                  const active = ui.habitCategoryFilter === cat;
+                  return `<button type="button" data-habit-cat="${escapeHtml(cat)}"
+                    class="px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors cursor-pointer ${active ? 'border-transparent' : 'border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] surface-hover'}"
+                    style="${active ? 'background-color: var(--primary); color: var(--primary-foreground);' : ''}">${escapeHtml(cat)}</button>`;
+                }).join('')}
+              </div>
+
+              <div class="flex items-center justify-between sm:justify-end gap-2">
+                <div class="inline-flex p-0.5 rounded-lg border border-[var(--border)] bg-[var(--card)]">
+                  <button type="button" data-habit-view="grid"
+                          class="px-2.5 py-1.5 rounded-md text-xs font-medium cursor-pointer transition-colors ${ui.habitViewMode === 'grid' ? 'surface-muted text-[var(--foreground)]' : 'text-[var(--muted-foreground)]'}">Grid</button>
+                  <button type="button" data-habit-view="cards"
+                          class="px-2.5 py-1.5 rounded-md text-xs font-medium cursor-pointer transition-colors ${ui.habitViewMode === 'cards' ? 'surface-muted text-[var(--foreground)]' : 'text-[var(--muted-foreground)]'}">Cards</button>
+                </div>
+                <button type="button" data-action="add-habit"
+                        class="px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer hover:opacity-90 transition-opacity"
+                        style="background-color: var(--primary); color: var(--primary-foreground);">+ Add Habit</button>
+              </div>
+            </div>
+
+            ${filteredHabits.length === 0 ? `
+              <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-10 text-center space-y-3">
+                <p class="text-sm font-medium">No habits found for ${escapeHtml(formatMonthLabel(ui.currentMonth))}</p>
+                <p class="text-xs text-[var(--muted-foreground)]">Start tracking daily routines, or copy your setup from last month.</p>
+                <div class="flex items-center justify-center gap-2 flex-wrap pt-1">
+                  <button type="button" data-action="add-habit" class="px-3.5 py-2 rounded-xl text-xs font-semibold cursor-pointer" style="background-color: var(--primary); color: var(--primary-foreground);">+ Add Habit</button>
+                  ${hasPrevMonthHabits() ? `<button type="button" data-action="copy-prev-habits" class="px-3.5 py-2 rounded-xl text-xs font-semibold cursor-pointer border border-[var(--border)] surface-hover">Copy from ${escapeHtml(formatMonthLabel(shiftMonth(ui.currentMonth, -1)))}</button>` : ''}
+                </div>
+              </div>
+            ` : (ui.habitViewMode === 'grid' ? `
+              <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] overflow-hidden">
+                <div class="overflow-x-auto thin-scroll">
+                  <table class="w-full border-collapse">
+                    <thead>
+                      <tr>
+                        <th class="sticky-col-header pl-4 pr-3 py-2 text-left text-xs font-semibold text-[var(--muted-foreground)] border-r border-[var(--card-border)]">Habit</th>
+                        ${dayHeaders.join('')}
+                        <th class="pl-3 pr-4 py-2 text-right text-xs font-semibold text-[var(--muted-foreground)] border-l border-[var(--card-border)] whitespace-nowrap">Goal</th>
+                      </tr>
+                    </thead>
+                    <tbody>${gridRows}</tbody>
+                  </table>
+                </div>
+              </div>
+            ` : `
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">${cardItems}</div>
+            `)}
+          </div>
+        `;
+      }
+
+      function renderExpenses(stats, md) {
+        const searchLower = ui.txSearch.trim().toLowerCase();
+        const filtered = md.transactions
+          .filter(t => {
+            if (ui.txTypeFilter !== 'all' && t.type !== ui.txTypeFilter) return false;
+            if (ui.txCategoryFilter !== 'All' && t.category !== ui.txCategoryFilter) return false;
+            if (searchLower && !(`${t.description} ${t.category} ${t.notes || ''}`.toLowerCase().includes(searchLower))) return false;
+            return true;
+          })
+          .sort((a, b) => {
+            if (ui.txSort === 'date-asc') return (a.date || '').localeCompare(b.date || '');
+            if (ui.txSort === 'amt-desc') return (Number(b.amount) || 0) - (Number(a.amount) || 0);
+            if (ui.txSort === 'amt-asc') return (Number(a.amount) || 0) - (Number(b.amount) || 0);
+            return (b.date || '').localeCompare(a.date || '') || b.id.localeCompare(a.id);
+          });
+
+        const budgetRows = Object.entries(stats.byCategory)
+          .sort((a, b) => b[1] - a[1])
+          .map(([cat, spent]) => {
+            const cap = Number(state.settings.categoryBudgets?.[cat]) || 0;
+            const pct = cap > 0 ? Math.round((spent / cap) * 100) : Math.round((spent / Math.max(1, stats.expense)) * 100);
+            const barColor = cap > 0
+              ? (pct > 100 ? 'var(--error)' : (pct >= 80 ? 'var(--warning)' : getCategoryColor(cat, 'expense')))
+              : getCategoryColor(cat, 'expense');
+            const selected = ui.txCategoryFilter === cat;
+            return `
+              <button type="button" data-tx-cat-pick="${escapeHtml(cat)}"
+                      class="w-full text-left p-2 rounded-xl border transition-colors cursor-pointer ${selected ? 'border-[var(--primary)]' : 'border-transparent'} surface-hover">
+                <div class="flex items-center justify-between gap-2 text-xs mb-1">
+                  <span class="flex items-center gap-2 font-medium min-w-0">
+                    <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: ${getCategoryColor(cat, 'expense')};"></span>
+                    <span class="truncate">${escapeHtml(cat)}</span>
+                  </span>
+                  <span class="tabular-nums text-[var(--muted-foreground)] shrink-0">
+                    <strong class="text-[var(--foreground)]">${escapeHtml(formatMoney(spent))}</strong>${cap > 0 ? ` / ${escapeHtml(formatMoney(cap))}` : ''}
+                  </span>
+                </div>
+                <div class="w-full h-1.5 rounded-full overflow-hidden surface-muted">
+                  <div class="h-full rounded-full transition-all duration-300" style="width: ${Math.min(100, pct)}%; background-color: ${barColor};"></div>
+                </div>
+              </button>
+            `;
+          }).join('');
+
+        const usedCategories = ['All', ...new Set(md.transactions.map(t => t.category))];
+
+        return `
+          <div class="space-y-4 panel-enter">
+            <!-- Summary Cards -->
+            <section class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+              <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4">
+                <div class="text-xs font-medium text-[var(--muted-foreground)]">Total Income</div>
+                <div class="text-2xl font-bold tabular-nums mt-1" style="color: var(--success);">+${escapeHtml(formatMoney(stats.income))}</div>
+                <div class="text-xs text-[var(--muted-foreground)] mt-0.5 tabular-nums">${md.transactions.filter(t => t.type === 'income').length} entries</div>
+              </div>
+              <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4">
+                <div class="text-xs font-medium text-[var(--muted-foreground)]">Total Expenses</div>
+                <div class="text-2xl font-bold tabular-nums mt-1">${escapeHtml(formatMoney(stats.expense))}</div>
+                <div class="text-xs text-[var(--muted-foreground)] mt-0.5 tabular-nums">${md.transactions.filter(t => t.type === 'expense').length} entries</div>
+              </div>
+              <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-medium text-[var(--muted-foreground)]">Remaining Budget</span>
+                  <button type="button" data-action="open-settings" class="text-xs font-medium cursor-pointer hover:underline" style="color: var(--link);">Edit</button>
+                </div>
+                <div class="text-2xl font-bold tabular-nums mt-1" style="color: ${stats.remainingBudget < 0 ? 'var(--error)' : 'var(--foreground)'};">
+                  ${escapeHtml(formatMoney(stats.remainingBudget))}
+                </div>
+                <div class="text-xs text-[var(--muted-foreground)] mt-0.5 tabular-nums">of ${escapeHtml(formatMoney(stats.budget))} budget (${stats.budgetPct}% used)</div>
+              </div>
+            </section>
+
+            <!-- Pace Chart + Category Breakdown -->
+            <section class="grid grid-cols-1 lg:grid-cols-5 gap-4">
+              <div class="lg:col-span-3 rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 sm:p-5 space-y-2.5 min-w-0">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <h2 class="text-sm font-semibold">Cumulative Spending vs Budget Pace</h2>
+                    <p class="text-xs text-[var(--muted-foreground)]">Dashed line shows even daily budget pace</p>
+                  </div>
+                  <div class="flex items-center gap-3 text-xs text-[var(--muted-foreground)]">
+                    <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-0.5 rounded-full" style="background-color: ${stats.budget > 0 && stats.expense > stats.budget ? 'var(--error)' : 'var(--primary)'};"></span>Actual</span>
+                    <span class="inline-flex items-center gap-1.5"><span class="w-3 border-t border-dashed border-[var(--muted-foreground)]"></span>Pace</span>
+                  </div>
+                </div>
+                ${renderBudgetPaceSVG(stats)}
+              </div>
+
+              <div class="lg:col-span-2 rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 sm:p-5 space-y-2 min-w-0">
+                <div class="flex items-center justify-between gap-2">
+                  <h2 class="text-sm font-semibold">By Category</h2>
+                  ${ui.txCategoryFilter !== 'All' ? `<button type="button" data-tx-cat-pick="All" class="text-xs font-medium cursor-pointer" style="color: var(--link);">Clear</button>` : ''}
+                </div>
+                ${budgetRows ? `<div class="space-y-1 max-h-[200px] overflow-y-auto thin-scroll pr-1">${budgetRows}</div>` : `<p class="text-xs text-[var(--muted-foreground)] py-8 text-center">Add an expense to see category progress.</p>`}
+              </div>
+            </section>
+
+            <!-- Ledger Toolbar -->
+            <section class="rounded-2xl bg-[var(--card)] border border-[var(--border)] overflow-hidden">
+              <div class="p-3.5 sm:p-4 border-b border-[var(--card-border)] flex flex-col gap-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="inline-flex p-0.5 rounded-lg border border-[var(--border)] surface-muted">
+                    ${[['all', 'All'], ['expense', 'Expenses'], ['income', 'Income']].map(([val, lbl]) => `
+                      <button type="button" data-tx-type="${val}"
+                              class="px-3 py-1.5 rounded-md text-xs font-medium cursor-pointer transition-colors ${ui.txTypeFilter === val ? 'bg-[var(--card)] text-[var(--foreground)] shadow-sm' : 'text-[var(--muted-foreground)]'}">${lbl}</button>
+                    `).join('')}
+                  </div>
+
+                  <div class="flex items-center gap-2">
+                    <button type="button" data-action="export-csv"
+                            class="px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] text-[var(--foreground)] surface-hover cursor-pointer">
+                      CSV
+                    </button>
+                    <button type="button" data-action="add-tx"
+                            class="px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer hover:opacity-90 transition-opacity"
+                            style="background-color: var(--primary); color: var(--primary-foreground);">+ Add Entry</button>
+                  </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-2">
+                  <div class="relative flex-1 min-w-0">
+                    <svg class="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--muted-foreground)] pointer-events-none" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    <input id="tx-search-input" type="search" value="${escapeHtml(ui.txSearch)}" placeholder="Search description, category, or notes…"
+                           class="w-full pl-8 pr-3 py-2 rounded-lg border text-xs" />
+                  </div>
+                  <select id="tx-cat-select" aria-label="Filter by category" class="px-3 py-2 rounded-lg border text-xs sm:w-[155px]">
+                    ${usedCategories.map(c => `<option value="${escapeHtml(c)}" ${ui.txCategoryFilter === c ? 'selected' : ''}>${escapeHtml(c === 'All' ? 'All categories' : c)}</option>`).join('')}
+                  </select>
+                  <select id="tx-sort-select" aria-label="Sort transactions" class="px-3 py-2 rounded-lg border text-xs sm:w-[155px]">
+                    <option value="date-desc" ${ui.txSort === 'date-desc' ? 'selected' : ''}>Newest first</option>
+                    <option value="date-asc" ${ui.txSort === 'date-asc' ? 'selected' : ''}>Oldest first</option>
+                    <option value="amt-desc" ${ui.txSort === 'amt-desc' ? 'selected' : ''}>Highest amount</option>
+                    <option value="amt-asc" ${ui.txSort === 'amt-asc' ? 'selected' : ''}>Lowest amount</option>
+                  </select>
+                </div>
+              </div>
+
+              ${filtered.length === 0 ? `
+                <div class="p-10 text-center space-y-2">
+                  <p class="text-sm font-medium">No matching transactions</p>
+                  <p class="text-xs text-[var(--muted-foreground)]">Try adjusting filters or add your first entry for ${escapeHtml(formatMonthLabel(ui.currentMonth))}.</p>
+                </div>
+              ` : `
+                <!-- Desktop table -->
+                <div class="hidden sm:block overflow-x-auto">
+                  <table class="w-full text-xs">
+                    <thead>
+                      <tr class="text-left text-[var(--muted-foreground)] border-b border-[var(--card-border)]">
+                        <th class="px-4 py-2.5 font-medium">Date</th>
+                        <th class="px-4 py-2.5 font-medium">Description</th>
+                        <th class="px-4 py-2.5 font-medium">Category</th>
+                        <th class="px-4 py-2.5 font-medium text-right">Amount</th>
+                        <th class="px-4 py-2.5 font-medium text-right w-[90px]">Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-[var(--card-border)]">
+                      ${filtered.map(t => `
+                        <tr class="surface-hover transition-colors">
+                          <td class="px-4 py-3 tabular-nums text-[var(--muted-foreground)] whitespace-nowrap">${escapeHtml(formatShortDate(t.date))}</td>
+                          <td class="px-4 py-3">
+                            <div class="font-medium">${escapeHtml(t.description)}</div>
+                            ${t.notes ? `<div class="text-xs text-[var(--muted-foreground)]">${escapeHtml(t.notes)}</div>` : ''}
+                          </td>
+                          <td class="px-4 py-3 whitespace-nowrap">
+                            <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-xs surface-muted">
+                              <span class="w-1.5 h-1.5 rounded-full" style="background-color: ${getCategoryColor(t.category, t.type)};"></span>
+                              ${escapeHtml(t.category)}
+                            </span>
+                          </td>
+                          <td class="px-4 py-3 text-right font-semibold tabular-nums whitespace-nowrap" style="color: ${t.type === 'income' ? 'var(--success)' : 'var(--foreground)'};">
+                            ${t.type === 'income' ? '+' : '-'}${escapeHtml(formatMoney(t.amount, true))}
+                          </td>
+                          <td class="px-4 py-3 text-right whitespace-nowrap">
+                            <button type="button" data-edit-tx="${escapeHtml(t.id)}" aria-label="Edit transaction"
+                                    class="p-1.5 rounded-md text-[var(--muted-foreground)] hover:text-[var(--foreground)] surface-hover cursor-pointer">
+                              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                            </button>
+                            <button type="button" data-delete-tx="${escapeHtml(t.id)}" aria-label="Delete transaction"
+                                    class="p-1.5 rounded-md text-[var(--muted-foreground)] hover:text-[var(--error)] surface-hover cursor-pointer">
+                              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+                            </button>
+                          </td>
+                        </tr>
+                      `).join('')}
+                    </tbody>
+                  </table>
+                </div>
+
+                <!-- Mobile list -->
+                <ul class="sm:hidden divide-y divide-[var(--card-border)]">
+                  ${filtered.map(t => `
+                    <li class="p-3.5 space-y-2">
+                      <div class="flex items-start justify-between gap-2">
+                        <div class="min-w-0">
+                          <div class="text-xs font-semibold truncate">${escapeHtml(t.description)}</div>
+                          <div class="text-xs text-[var(--muted-foreground)] mt-0.5 flex items-center gap-1.5 flex-wrap">
+                            <span class="w-1.5 h-1.5 rounded-full inline-block" style="background-color: ${getCategoryColor(t.category, t.type)};"></span>
+                            <span>${escapeHtml(t.category)}</span>
+                            <span>·</span>
+                            <span class="tabular-nums">${escapeHtml(formatShortDate(t.date))}</span>
+                          </div>
+                        </div>
+                        <span class="text-xs font-bold tabular-nums shrink-0" style="color: ${t.type === 'income' ? 'var(--success)' : 'var(--foreground)'};">
+                          ${t.type === 'income' ? '+' : '-'}${escapeHtml(formatMoney(t.amount))}
+                        </span>
+                      </div>
+                      <div class="flex items-center justify-end gap-2">
+                        <button type="button" data-edit-tx="${escapeHtml(t.id)}" class="text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">Edit</button>
+                        <button type="button" data-delete-tx="${escapeHtml(t.id)}" class="text-xs text-[var(--error)] cursor-pointer">Delete</button>
+                      </div>
+                    </li>
+                  `).join('')}
+                </ul>
+              `}
+            </section>
+          </div>
+        `;
+      }
+
+      function renderGoals(stats, md) {
+        const filtered = md.goals.filter(g => {
+          const pct = getGoalProgress(g);
+          if (ui.goalFilter === 'active') return pct < 100;
+          if (ui.goalFilter === 'done') return pct >= 100;
+          return true;
+        });
+
+        const priorityTone = p => {
+          if (p === 'High') return 'var(--error)';
+          if (p === 'Medium') return 'var(--warning)';
+          return 'var(--muted-foreground)';
+        };
+
+        return `
+          <div class="space-y-4 panel-enter">
+            <!-- Summary banner -->
+            <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="space-y-1.5 flex-1 min-w-0">
+                <div class="flex items-center gap-2 text-xs text-[var(--muted-foreground)]">
+                  <span>Monthly Goal Completion</span>
+                  <span class="tabular-nums font-semibold text-[var(--foreground)]">${stats.avgGoalProgress}%</span>
+                </div>
+                <div class="w-full max-w-md h-2 rounded-full overflow-hidden surface-muted">
+                  <div class="h-full rounded-full transition-all duration-300" style="width: ${stats.avgGoalProgress}%; background-color: ${stats.avgGoalProgress >= 100 ? 'var(--success)' : 'var(--primary)'};"></div>
+                </div>
+                <p class="text-xs text-[var(--muted-foreground)] tabular-nums">${stats.completedGoals} of ${stats.totalGoals} goals finished in ${escapeHtml(formatMonthLabel(ui.currentMonth))}</p>
+              </div>
+
+              <div class="flex items-center justify-between sm:justify-end gap-2 flex-wrap">
+                <div class="inline-flex p-0.5 rounded-lg border border-[var(--border)] surface-muted">
+                  ${[['all', 'All'], ['active', 'In Progress'], ['done', 'Completed']].map(([val, lbl]) => `
+                    <button type="button" data-goal-filter="${val}"
+                            class="px-3 py-1.5 rounded-md text-xs font-medium cursor-pointer transition-colors ${ui.goalFilter === val ? 'bg-[var(--card)] text-[var(--foreground)] shadow-sm' : 'text-[var(--muted-foreground)]'}">${lbl}</button>
+                  `).join('')}
+                </div>
+                <button type="button" data-action="add-goal"
+                        class="px-3.5 py-2 rounded-lg text-xs font-semibold cursor-pointer hover:opacity-90 transition-opacity"
+                        style="background-color: var(--primary); color: var(--primary-foreground);">+ Add Goal</button>
+              </div>
+            </div>
+
+            ${filtered.length === 0 ? `
+              <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-10 text-center space-y-2.5">
+                <p class="text-sm font-medium">No goals in this view</p>
+                <p class="text-xs text-[var(--muted-foreground)]">Break big ambitions into measurable monthly goals and milestones.</p>
+                <button type="button" data-action="add-goal" class="mt-1 px-3.5 py-2 rounded-xl text-xs font-semibold cursor-pointer" style="background-color: var(--primary); color: var(--primary-foreground);">+ Add Goal</button>
+              </div>
+            ` : `
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                ${filtered.map(g => {
+                  const pct = getGoalProgress(g);
+                  const hasMilestones = Array.isArray(g.milestones) && g.milestones.length > 0;
+                  const pColor = priorityTone(g.priority);
+                  return `
+                    <article class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 sm:p-5 flex flex-col gap-3.5">
+                      <div class="flex items-start justify-between gap-3">
+                        <div class="min-w-0 space-y-1">
+                          <div class="flex items-center gap-2 flex-wrap">
+                            <span class="px-2 py-0.5 rounded-full text-xs surface-muted text-[var(--foreground)]">${escapeHtml(g.category || 'Personal')}</span>
+                            <span class="text-xs font-medium" style="color: ${pColor};">${escapeHtml(g.priority || 'Medium')}</span>
+                            ${g.dueDate ? `<span class="text-xs text-[var(--muted-foreground)] tabular-nums">Due ${escapeHtml(formatShortDate(g.dueDate))}</span>` : ''}
+                          </div>
+                          <h3 class="text-sm font-semibold ${pct >= 100 ? 'line-through text-[var(--muted-foreground)]' : ''}">${escapeHtml(g.title)}</h3>
+                          ${g.description ? `<p class="text-xs text-[var(--muted-foreground)]">${escapeHtml(g.description)}</p>` : ''}
+                        </div>
+                        <div class="flex items-center gap-0.5 shrink-0">
+                          <button type="button" data-edit-goal="${escapeHtml(g.id)}" aria-label="Edit goal"
+                                  class="p-1.5 rounded-lg text-[var(--muted-foreground)] hover:text-[var(--foreground)] surface-hover cursor-pointer">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                          </button>
+                          <button type="button" data-delete-goal="${escapeHtml(g.id)}" aria-label="Delete goal"
+                                  class="p-1.5 rounded-lg text-[var(--muted-foreground)] hover:text-[var(--error)] surface-hover cursor-pointer">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+                          </button>
+                        </div>
+                      </div>
+
+                      <div class="space-y-1.5">
+                        <div class="flex items-center justify-between text-xs tabular-nums">
+                          <span class="text-[var(--muted-foreground)]">${hasMilestones ? `${g.milestones.filter(m => m.done).length} of ${g.milestones.length} milestones` : 'Progress slider'}</span>
+                          <span data-goal-pct-label="${escapeHtml(g.id)}" class="font-bold" style="color: ${pct >= 100 ? 'var(--success)' : 'var(--foreground)'};">${pct}%</span>
+                        </div>
+                        ${hasMilestones ? `
+                          <div class="w-full h-2 rounded-full overflow-hidden surface-muted">
+                            <div class="h-full rounded-full transition-all duration-300" style="width: ${pct}%; background-color: ${pct >= 100 ? 'var(--success)' : 'var(--primary)'};"></div>
+                          </div>
+                        ` : `
+                          <input type="range" min="0" max="100" step="5" value="${pct}" data-goal-slider="${escapeHtml(g.id)}" class="goal-slider w-full" aria-label="Goal progress percentage" />
+                        `}
+                      </div>
+
+                      <!-- Milestones -->
+                      <div class="space-y-1.5">
+                        ${hasMilestones ? `
+                          <ul class="space-y-1">
+                            ${g.milestones.map(m => `
+                              <li class="flex items-center gap-2 group">
+                                <button type="button" data-toggle-milestone="${escapeHtml(g.id)}" data-mid="${escapeHtml(m.id)}"
+                                        class="flex-1 flex items-center gap-2.5 py-1 px-1.5 rounded-lg text-left text-xs surface-hover cursor-pointer transition-colors">
+                                  <span class="w-4 h-4 rounded flex items-center justify-center shrink-0 transition-all"
+                                        style="${m.done ? 'background-color: var(--success); color: var(--primary-foreground);' : 'border: 1.5px solid var(--muted-foreground);'}">
+                                    ${m.done ? '<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>' : ''}
+                                  </span>
+                                  <span class="min-w-0 ${m.done ? 'line-through text-[var(--muted-foreground)]' : ''}">${escapeHtml(m.text)}</span>
+                                </button>
+                                <button type="button" data-del-milestone="${escapeHtml(g.id)}" data-mid="${escapeHtml(m.id)}" aria-label="Remove milestone"
+                                        class="p-1 text-[var(--muted-foreground)] hover:text-[var(--error)] opacity-70 sm:opacity-0 sm:group-hover:opacity-100 cursor-pointer">
+                                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                                </button>
+                              </li>
+                            `).join('')}
+                          </ul>
+                        ` : ''}
+
+                        <form data-add-milestone-form="${escapeHtml(g.id)}" class="flex items-center gap-2 pt-1">
+                          <input type="text" name="milestone" placeholder="Add a milestone…" required
+                                 class="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg border text-xs" />
+                          <button type="submit" class="px-2.5 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] surface-hover cursor-pointer shrink-0">Add</button>
+                        </form>
+                      </div>
+                    </article>
+                  `;
+                }).join('')}
+              </div>
+            `}
+          </div>
+        `;
+      }
+
+      // ============================================================
+      // Modal Forms
+      // ============================================================
+      function openQuickAddModal() {
+        openModal(`
+          <div class="p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <h2 class="text-base font-semibold">Quick Add to ${escapeHtml(formatMonthLabel(ui.currentMonth))}</h2>
+              <button type="button" data-close-modal aria-label="Close" class="p-1.5 rounded-lg text-[var(--muted-foreground)] surface-hover cursor-pointer">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              </button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <button type="button" data-qa="habit" class="p-4 rounded-xl border border-[var(--border)] surface-hover text-left space-y-1 cursor-pointer transition-colors">
+                <div class="w-8 h-8 rounded-lg flex items-center justify-center mb-2" style="background: color-mix(in srgb, var(--chart-2) 16%, transparent); color: var(--chart-2);">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                </div>
+                <div class="text-xs font-semibold">New Habit</div>
+                <div class="text-xs text-[var(--muted-foreground)]">Daily routine check-in</div>
+              </button>
+              <button type="button" data-qa="tx" class="p-4 rounded-xl border border-[var(--border)] surface-hover text-left space-y-1 cursor-pointer transition-colors">
+                <div class="w-8 h-8 rounded-lg flex items-center justify-center mb-2" style="background: color-mix(in srgb, var(--warning) 16%, transparent); color: var(--warning);">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/></svg>
+                </div>
+                <div class="text-xs font-semibold">Income / Expense</div>
+                <div class="text-xs text-[var(--muted-foreground)]">Log a ledger entry</div>
+              </button>
+              <button type="button" data-qa="goal" class="p-4 rounded-xl border border-[var(--border)] surface-hover text-left space-y-1 cursor-pointer transition-colors">
+                <div class="w-8 h-8 rounded-lg flex items-center justify-center mb-2" style="background: color-mix(in srgb, var(--primary) 16%, transparent); color: var(--primary);">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+                </div>
+                <div class="text-xs font-semibold">Monthly Goal</div>
+                <div class="text-xs text-[var(--muted-foreground)]">Target with milestones</div>
+              </button>
+            </div>
+          </div>
+        `, (el) => {
+          el.querySelector('[data-close-modal]').addEventListener('click', closeModal);
+          el.querySelectorAll('[data-qa]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const kind = btn.dataset.qa;
+              if (kind === 'habit') openHabitModal();
+              if (kind === 'tx') openTxModal();
+              if (kind === 'goal') openGoalModal();
+            });
+          });
+        });
+      }
+
+      function openHabitModal(habitId = null) {
+        const md = getMonthData();
+        const existing = habitId ? md.habits.find(h => h.id === habitId) : null;
+        const selectedColor = existing?.color || CHART_COLORS[md.habits.length % CHART_COLORS.length];
+        const maxDays = daysInMonth(ui.currentMonth);
+
+        openModal(`
+          <form id="habit-form" class="p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <h2 class="text-base font-semibold">${existing ? 'Edit Habit' : 'Add Habit'}</h2>
+              <button type="button" data-close-modal aria-label="Close" class="p-1.5 rounded-lg text-[var(--muted-foreground)] surface-hover cursor-pointer">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              </button>
+            </div>
+
+            <div class="space-y-1">
+              <label for="habit-name" class="text-xs font-medium text-[var(--muted-foreground)]">Habit Name</label>
+              <input id="habit-name" name="name" type="text" required maxlength="60" value="${escapeHtml(existing?.name || '')}"
+                     placeholder="e.g., Walk 8,000 steps" class="w-full px-3 py-2 rounded-lg border text-sm" />
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div class="space-y-1">
+                <label for="habit-cat" class="text-xs font-medium text-[var(--muted-foreground)]">Category</label>
+                <select id="habit-cat" name="category" class="w-full px-3 py-2 rounded-lg border text-sm">
+                  ${HABIT_CATEGORIES.map(c => `<option value="${c}" ${(existing?.category || 'Health') === c ? 'selected' : ''}>${c}</option>`).join('')}
+                </select>
+              </div>
+              <div class="space-y-1">
+                <label for="habit-target" class="text-xs font-medium text-[var(--muted-foreground)]">Target Days / Month</label>
+                <input id="habit-target" name="target" type="number" min="1" max="${maxDays}" required
+                       value="${existing?.target || Math.min(25, maxDays)}" class="w-full px-3 py-2 rounded-lg border text-sm tabular-nums" />
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              <span class="text-xs font-medium text-[var(--muted-foreground)]">Accent Color</span>
+              <div class="flex items-center gap-2.5">
+                ${CHART_COLORS.map((col, idx) => `
+                  <label class="cursor-pointer">
+                    <input type="radio" name="color" value="${col}" ${selectedColor === col ? 'checked' : ''} class="sr-only peer" />
+                    <span class="block w-7 h-7 rounded-full transition-transform peer-checked:scale-110 peer-checked:ring-2 peer-checked:ring-offset-2 peer-checked:ring-[var(--foreground)]"
+                          style="background-color: ${col}; --tw-ring-offset-color: var(--card);" aria-label="Color ${idx + 1}"></span>
+                  </label>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="flex items-center justify-end gap-2 pt-2 border-t border-[var(--card-border)]">
+              <button type="button" data-close-modal class="px-3.5 py-2 rounded-xl text-xs font-medium border border-[var(--border)] surface-hover cursor-pointer">Cancel</button>
+              <button type="submit" class="px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer hover:opacity-90"
+                      style="background-color: var(--primary); color: var(--primary-foreground);">${existing ? 'Save Changes' : 'Create Habit'}</button>
+            </div>
+          </form>
+        `, (el) => {
+          el.querySelectorAll('[data-close-modal]').forEach(b => b.addEventListener('click', closeModal));
+          el.querySelector('#habit-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const fd = new FormData(e.target);
+            const name = String(fd.get('name') || '').trim();
+            if (!name) return;
+            const category = String(fd.get('category') || 'Health');
+            const target = clamp(parseInt(fd.get('target'), 10) || maxDays, 1, maxDays);
+            const color = String(fd.get('color') || CHART_COLORS[0]);
+
+            if (existing) {
+              existing.name = name;
+              existing.category = category;
+              existing.target = target;
+              existing.color = color;
+              showToast('Habit updated');
+            } else {
+              md.habits.push({ id: uid('h'), name, category, target, color, days: {} });
+              showToast('Habit added');
+            }
+            saveState();
+            closeModal();
+            render();
+          });
+        });
+      }
+
+      function openTxModal(txId = null) {
+        const md = getMonthData();
+        const existing = txId ? md.transactions.find(t => t.id === txId) : null;
+        const defaultType = existing?.type || 'expense';
+        const defaultDate = existing?.date || (ui.currentMonth === TODAY_KEY
+          ? `${ui.currentMonth}-${String(TODAY_DAY).padStart(2, '0')}`
+          : `${ui.currentMonth}-01`);
+
+        function catOptions(type, selected) {
+          const list = type === 'income' ? INCOME_CATEGORIES : EXPENSE_CATEGORIES;
+          return list.map(c => `<option value="${escapeHtml(c.name)}" ${selected === c.name ? 'selected' : ''}>${escapeHtml(c.name)}</option>`).join('');
+        }
+
+        openModal(`
+          <form id="tx-form" class="p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <h2 class="text-base font-semibold">${existing ? 'Edit Entry' : 'Log Income or Expense'}</h2>
+              <button type="button" data-close-modal aria-label="Close" class="p-1.5 rounded-lg text-[var(--muted-foreground)] surface-hover cursor-pointer">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              </button>
+            </div>
+
+            <div class="grid grid-cols-2 gap-1 p-1 rounded-xl border border-[var(--border)] surface-muted">
+              <label class="cursor-pointer">
+                <input type="radio" name="type" value="expense" ${defaultType === 'expense' ? 'checked' : ''} class="sr-only peer" />
+                <span class="block text-center py-2 rounded-lg text-xs font-semibold text-[var(--muted-foreground)] peer-checked:bg-[var(--card)] peer-checked:text-[var(--foreground)] peer-checked:shadow-sm transition-all">Expense</span>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="type" value="income" ${defaultType === 'income' ? 'checked' : ''} class="sr-only peer" />
+                <span class="block text-center py-2 rounded-lg text-xs font-semibold text-[var(--muted-foreground)] peer-checked:bg-[var(--card)] peer-checked:text-[var(--success)] peer-checked:shadow-sm transition-all">Income</span>
+              </label>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div class="space-y-1">
+                <label for="tx-amount" class="text-xs font-medium text-[var(--muted-foreground)]">Amount (${escapeHtml((CURRENCIES[state.settings.currency] || CURRENCIES.INR).symbol)})</label>
+                <input id="tx-amount" name="amount" type="number" step="0.01" min="0.01" required
+                       value="${existing ? existing.amount : ''}" placeholder="0" class="w-full px-3 py-2 rounded-lg border text-sm tabular-nums" />
+              </div>
+              <div class="space-y-1">
+                <label for="tx-date" class="text-xs font-medium text-[var(--muted-foreground)]">Date</label>
+                <input id="tx-date" name="date" type="date" required value="${escapeHtml(defaultDate)}" class="w-full px-3 py-2 rounded-lg border text-sm tabular-nums" />
+              </div>
+            </div>
+
+            <div class="space-y-1">
+              <label for="tx-desc" class="text-xs font-medium text-[var(--muted-foreground)]">Description</label>
+              <input id="tx-desc" name="description" type="text" required maxlength="80"
+                     value="${escapeHtml(existing?.description || '')}" placeholder="e.g., Weekly groceries" class="w-full px-3 py-2 rounded-lg border text-sm" />
+            </div>
+
+            <div class="space-y-1">
+              <label for="tx-cat" class="text-xs font-medium text-[var(--muted-foreground)]">Category</label>
+              <select id="tx-cat" name="category" class="w-full px-3 py-2 rounded-lg border text-sm">
+                ${catOptions(defaultType, existing?.category)}
+              </select>
+            </div>
+
+            <div class="space-y-1">
+              <label for="tx-notes" class="text-xs font-medium text-[var(--muted-foreground)]">Notes (optional)</label>
+              <input id="tx-notes" name="notes" type="text" maxlength="120"
+                     value="${escapeHtml(existing?.notes || '')}" placeholder="Receipt, split info, etc." class="w-full px-3 py-2 rounded-lg border text-sm" />
+            </div>
+
+            <div class="flex items-center justify-end gap-2 pt-2 border-t border-[var(--card-border)]">
+              <button type="button" data-close-modal class="px-3.5 py-2 rounded-xl text-xs font-medium border border-[var(--border)] surface-hover cursor-pointer">Cancel</button>
+              <button type="submit" class="px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer hover:opacity-90"
+                      style="background-color: var(--primary); color: var(--primary-foreground);">${existing ? 'Save Changes' : 'Add Entry'}</button>
+            </div>
+          </form>
+        `, (el) => {
+          el.querySelectorAll('[data-close-modal]').forEach(b => b.addEventListener('click', closeModal));
+          const catSelect = el.querySelector('#tx-cat');
+          el.querySelectorAll('input[name="type"]').forEach(r => {
+            r.addEventListener('change', () => {
+              catSelect.innerHTML = catOptions(r.value, '');
+            });
+          });
+          el.querySelector('#tx-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const fd = new FormData(e.target);
+            const type = String(fd.get('type') || 'expense');
+            const amount = parseFloat(fd.get('amount'));
+            const date = String(fd.get('date') || defaultDate);
+            const description = String(fd.get('description') || '').trim();
+            const category = String(fd.get('category') || 'Other');
+            const notes = String(fd.get('notes') || '').trim();
+            if (!description || !(amount > 0)) return;
+
+            const targetMonthKey = date.slice(0, 7);
+            const targetMd = getMonthData(targetMonthKey);
+
+            if (existing) {
+              if (targetMonthKey !== ui.currentMonth) {
+                md.transactions = md.transactions.filter(t => t.id !== existing.id);
+                targetMd.transactions.push({ ...existing, type, amount, date, description, category, notes });
+              } else {
+                Object.assign(existing, { type, amount, date, description, category, notes });
+              }
+              showToast('Entry updated');
+            } else {
+              targetMd.transactions.push({ id: uid('tx'), type, amount, date, description, category, notes });
+              showToast(targetMonthKey === ui.currentMonth ? 'Entry added' : `Saved to ${formatMonthLabel(targetMonthKey)}`);
+            }
+            saveState();
+            closeModal();
+            render();
+          });
+        });
+      }
+
+      function openGoalModal(goalId = null) {
+        const md = getMonthData();
+        const existing = goalId ? md.goals.find(g => g.id === goalId) : null;
+        const defaultDue = existing?.dueDate || `${ui.currentMonth}-${String(daysInMonth(ui.currentMonth)).padStart(2, '0')}`;
+
+        openModal(`
+          <form id="goal-form" class="p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <h2 class="text-base font-semibold">${existing ? 'Edit Goal' : 'Add Monthly Goal'}</h2>
+              <button type="button" data-close-modal aria-label="Close" class="p-1.5 rounded-lg text-[var(--muted-foreground)] surface-hover cursor-pointer">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              </button>
+            </div>
+
+            <div class="space-y-1">
+              <label for="goal-title" class="text-xs font-medium text-[var(--muted-foreground)]">Goal Title</label>
+              <input id="goal-title" name="title" type="text" required maxlength="80"
+                     value="${escapeHtml(existing?.title || '')}" placeholder="e.g., Ship personal portfolio refresh" class="w-full px-3 py-2 rounded-lg border text-sm" />
+            </div>
+
+            <div class="space-y-1">
+              <label for="goal-desc" class="text-xs font-medium text-[var(--muted-foreground)]">Why / Notes (optional)</label>
+              <textarea id="goal-desc" name="description" rows="2" maxlength="200"
+                        placeholder="Keep it specific and achievable this month…" class="w-full px-3 py-2 rounded-lg border text-sm resize-none">${escapeHtml(existing?.description || '')}</textarea>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2.5">
+              <div class="space-y-1">
+                <label for="goal-cat" class="text-xs font-medium text-[var(--muted-foreground)]">Category</label>
+                <select id="goal-cat" name="category" class="w-full px-2.5 py-2 rounded-lg border text-xs">
+                  ${GOAL_CATEGORIES.map(c => `<option value="${c}" ${(existing?.category || 'Personal') === c ? 'selected' : ''}>${c}</option>`).join('')}
+                </select>
+              </div>
+              <div class="space-y-1">
+                <label for="goal-prio" class="text-xs font-medium text-[var(--muted-foreground)]">Priority</label>
+                <select id="goal-prio" name="priority" class="w-full px-2.5 py-2 rounded-lg border text-xs">
+                  ${['High', 'Medium', 'Low'].map(p => `<option value="${p}" ${(existing?.priority || 'Medium') === p ? 'selected' : ''}>${p}</option>`).join('')}
+                </select>
+              </div>
+              <div class="space-y-1">
+                <label for="goal-due" class="text-xs font-medium text-[var(--muted-foreground)]">Due Date</label>
+                <input id="goal-due" name="dueDate" type="date" value="${escapeHtml(defaultDue)}" class="w-full px-2 py-2 rounded-lg border text-xs tabular-nums" />
+              </div>
+            </div>
+
+            ${existing ? '' : `
+              <div class="space-y-1">
+                <label for="goal-milestones" class="text-xs font-medium text-[var(--muted-foreground)]">Initial Milestones (one per line, optional)</label>
+                <textarea id="goal-milestones" name="milestones" rows="3"
+                          placeholder="Outline plan&#10;Complete first draft&#10;Review &amp; publish" class="w-full px-3 py-2 rounded-lg border text-xs resize-none"></textarea>
+              </div>
+            `}
+
+            <div class="flex items-center justify-end gap-2 pt-2 border-t border-[var(--card-border)]">
+              <button type="button" data-close-modal class="px-3.5 py-2 rounded-xl text-xs font-medium border border-[var(--border)] surface-hover cursor-pointer">Cancel</button>
+              <button type="submit" class="px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer hover:opacity-90"
+                      style="background-color: var(--primary); color: var(--primary-foreground);">${existing ? 'Save Changes' : 'Create Goal'}</button>
+            </div>
+          </form>
+        `, (el) => {
+          el.querySelectorAll('[data-close-modal]').forEach(b => b.addEventListener('click', closeModal));
+          el.querySelector('#goal-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const fd = new FormData(e.target);
+            const title = String(fd.get('title') || '').trim();
+            if (!title) return;
+            const description = String(fd.get('description') || '').trim();
+            const category = String(fd.get('category') || 'Personal');
+            const priority = String(fd.get('priority') || 'Medium');
+            const dueDate = String(fd.get('dueDate') || '');
+
+            if (existing) {
+              Object.assign(existing, { title, description, category, priority, dueDate });
+              showToast('Goal updated');
+            } else {
+              const msRaw = String(fd.get('milestones') || '')
+                .split('\n')
+                .map(s => s.trim())
+                .filter(Boolean)
+                .map(text => ({ id: uid('m'), text, done: false }));
+              md.goals.push({
+                id: uid('g'),
+                title,
+                description,
+                category,
+                priority,
+                dueDate,
+                progress: 0,
+                milestones: msRaw
+              });
+              showToast('Goal added');
+            }
+            saveState();
+            closeModal();
+            render();
+          });
+        });
+      }
+
+      function openSettingsModal() {
+        const catInputs = EXPENSE_CATEGORIES.map(c => `
+          <div class="flex items-center justify-between gap-2 text-xs">
+            <span class="flex items-center gap-2 min-w-0">
+              <span class="w-2 h-2 rounded-full shrink-0" style="background-color: ${c.color};"></span>
+              <span class="truncate">${escapeHtml(c.name)}</span>
+            </span>
+            <input type="number" min="0" step="100" data-cat-budget="${escapeHtml(c.name)}"
+                   value="${state.settings.categoryBudgets?.[c.name] ?? ''}" placeholder="No cap"
+                   class="w-28 px-2.5 py-1.5 rounded-lg border text-xs text-right tabular-nums" />
+          </div>
+        `).join('');
+
+        openModal(`
+          <div class="p-5 space-y-5">
+            <div class="flex items-center justify-between">
+              <h2 class="text-base font-semibold">Settings &amp; Backup</h2>
+              <button type="button" data-close-modal aria-label="Close" class="p-1.5 rounded-lg text-[var(--muted-foreground)] surface-hover cursor-pointer">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              </button>
+            </div>
+
+            <form id="settings-form" class="space-y-4">
+              <div class="grid grid-cols-2 gap-3">
+                <div class="space-y-1">
+                  <label for="set-currency" class="text-xs font-medium text-[var(--muted-foreground)]">Currency</label>
+                  <select id="set-currency" name="currency" class="w-full px-3 py-2 rounded-lg border text-sm">
+                    ${Object.entries(CURRENCIES).map(([code, c]) => `<option value="${code}" ${state.settings.currency === code ? 'selected' : ''}>${c.label}</option>`).join('')}
+                  </select>
+                </div>
+                <div class="space-y-1">
+                  <label for="set-budget" class="text-xs font-medium text-[var(--muted-foreground)]">Monthly Budget</label>
+                  <input id="set-budget" name="monthlyBudget" type="number" min="0" step="100"
+                         value="${state.settings.monthlyBudget || 0}" class="w-full px-3 py-2 rounded-lg border text-sm tabular-nums" />
+                </div>
+              </div>
+
+              <div class="space-y-2">
+                <div class="text-xs font-medium text-[var(--muted-foreground)]">Category Budget Caps (optional)</div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 p-3 rounded-xl surface-muted">${catInputs}</div>
+              </div>
+
+              <div class="flex justify-end">
+                <button type="submit" class="px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer hover:opacity-90"
+                        style="background-color: var(--primary); color: var(--primary-foreground);">Save Settings</button>
+              </div>
+            </form>
+
+            <div class="pt-4 border-t border-[var(--card-border)] space-y-3">
+              <div class="text-xs font-medium text-[var(--muted-foreground)]">Data Management</div>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" id="btn-export-json" class="px-3 py-2 rounded-lg text-xs font-medium border border-[var(--border)] surface-hover cursor-pointer">Export JSON</button>
+                <label class="px-3 py-2 rounded-lg text-xs font-medium border border-[var(--border)] surface-hover cursor-pointer">
+                  Import JSON
+                  <input id="input-import-json" type="file" accept="application/json" class="hidden" />
+                </label>
+                <button type="button" id="btn-copy-prev" class="px-3 py-2 rounded-lg text-xs font-medium border border-[var(--border)] surface-hover cursor-pointer">Copy Prev Month Habits</button>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 pt-1">
+                <button type="button" id="btn-reset-demo" class="px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">Reset Sample Data</button>
+                <button type="button" id="btn-clear-all" class="px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] cursor-pointer" style="color: var(--error);">Clear All Data</button>
+                <span id="confirm-slot" class="hidden flex items-center gap-2 text-xs">
+                  <span class="text-[var(--muted-foreground)]">Sure?</span>
+                  <button type="button" id="btn-confirm-danger" class="px-2.5 py-1 rounded-md font-semibold cursor-pointer" style="background-color: var(--error); color: var(--primary-foreground);">Confirm</button>
+                  <button type="button" id="btn-cancel-danger" class="px-2 py-1 rounded-md surface-hover cursor-pointer">Cancel</button>
+                </span>
+              </div>
+            </div>
+          </div>
+        `, (el) => {
+          el.querySelectorAll('[data-close-modal]').forEach(b => b.addEventListener('click', closeModal));
+          el.querySelector('#settings-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const fd = new FormData(e.target);
+            state.settings.currency = String(fd.get('currency') || 'INR');
+            state.settings.monthlyBudget = Math.max(0, Number(fd.get('monthlyBudget')) || 0);
+            const caps = {};
+            el.querySelectorAll('[data-cat-budget]').forEach(inp => {
+              const v = parseFloat(inp.value);
+              if (v > 0) caps[inp.dataset.catBudget] = v;
+            });
+            state.settings.categoryBudgets = caps;
+            saveState();
+            closeModal();
+            render();
+            showToast('Settings saved');
+          });
+
+          el.querySelector('#btn-export-json').addEventListener('click', () => {
+            downloadFile(
+              `monthly-tracker-backup-${ui.currentMonth}.json`,
+              JSON.stringify(state, null, 2),
+              'application/json'
+            );
+            showToast('JSON backup downloaded');
+          });
+
+          el.querySelector('#input-import-json').addEventListener('change', (e) => {
+            const file = e.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+              try {
+                const parsed = JSON.parse(String(reader.result));
+                if (!parsed || !parsed.months || !parsed.settings) throw new Error('Invalid structure');
+                state = parsed;
+                saveState();
+                closeModal();
+                render();
+                showToast('Backup imported successfully');
+              } catch (err) {
+                showToast('Could not import — invalid JSON backup', { tone: 'error' });
+              }
+            };
+            reader.readAsText(file);
+          });
+
+          el.querySelector('#btn-copy-prev').addEventListener('click', () => {
+            copyPreviousMonthHabits();
+            closeModal();
+          });
+
+          let pendingDanger = null;
+          const confirmSlot = el.querySelector('#confirm-slot');
+          const askConfirm = (mode) => {
+            pendingDanger = mode;
+            confirmSlot.classList.remove('hidden');
+          };
+          el.querySelector('#btn-reset-demo').addEventListener('click', () => askConfirm('reset'));
+          el.querySelector('#btn-clear-all').addEventListener('click', () => askConfirm('clear'));
+          el.querySelector('#btn-cancel-danger').addEventListener('click', () => {
+            pendingDanger = null;
+            confirmSlot.classList.add('hidden');
+          });
+          el.querySelector('#btn-confirm-danger').addEventListener('click', () => {
+            if (pendingDanger === 'reset') {
+              state = createSeedData();
+              saveState();
+              closeModal();
+              render();
+              showToast('Sample data restored');
+            } else if (pendingDanger === 'clear') {
+              state.months = { [ui.currentMonth]: { habits: [], transactions: [], goals: [] } };
+              saveState();
+              closeModal();
+              render();
+              showToast('All entries cleared');
+            }
+          });
+        });
+      }
+
+      // ============================================================
+      // Actions & Helpers
+      // ============================================================
+      function hasPrevMonthHabits() {
+        const prevKey = shiftMonth(ui.currentMonth, -1);
+        return Boolean(state.months[prevKey]?.habits?.length);
+      }
+
+      function copyPreviousMonthHabits() {
+        const prevKey = shiftMonth(ui.currentMonth, -1);
+        const prevHabits = state.months[prevKey]?.habits || [];
+        if (prevHabits.length === 0) {
+          showToast(`No habits found in ${formatMonthLabel(prevKey)}`, { tone: 'warning' });
+          return;
+        }
+        const md = getMonthData();
+        const existingNames = new Set(md.habits.map(h => h.name.toLowerCase()));
+        let added = 0;
+        const maxDays = daysInMonth(ui.currentMonth);
+        prevHabits.forEach(ph => {
+          if (!existingNames.has(ph.name.toLowerCase())) {
+            md.habits.push({
+              id: uid('h'),
+              name: ph.name,
+              category: ph.category,
+              target: Math.min(ph.target || maxDays, maxDays),
+              color: ph.color,
+              days: {}
+            });
+            added++;
+          }
+        });
+        saveState();
+        render();
+        showToast(added > 0 ? `Copied ${added} habit${added > 1 ? 's' : ''} from ${formatMonthLabel(prevKey)}` : 'All habits already exist in this month');
+      }
+
+      function downloadFile(filename, content, mime) {
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      function exportMonthCSV() {
+        const md = getMonthData();
+        if (md.transactions.length === 0) {
+          showToast('No transactions to export', { tone: 'warning' });
+          return;
+        }
+        const header = ['Date', 'Type', 'Category', 'Description', 'Amount', 'Notes'];
+        const rows = md.transactions
+          .slice()
+          .sort((a, b) => (a.date || '').localeCompare(b.date || ''))
+          .map(t => [t.date, t.type, t.category, t.description, t.amount, t.notes || '']
+            .map(v => `"${String(v).replace(/"/g, '""')}"`).join(','));
+        downloadFile(`expenses-${ui.currentMonth}.csv`, [header.join(','), ...rows].join('\n'), 'text/csv;charset=utf-8;');
+        showToast('CSV exported');
+      }
+
+      function toggleHabitDay(habitId, day, triggerEl) {
+        const md = getMonthData();
+        const habit = md.habits.find(h => h.id === habitId);
+        if (!habit) return;
+        if (habit.days[day]) {
+          delete habit.days[day];
+        } else {
+          habit.days[day] = true;
+        }
+        saveState();
+        render();
+        if (habit.days[day] && triggerEl) {
+          const fresh = document.querySelector(`[data-toggle-habit="${CSS.escape(habitId)}"][data-day="${day}"]`);
+          if (fresh) fresh.classList.add('cell-pop');
+        }
+      }
+
+      function deleteHabit(habitId) {
+        const md = getMonthData();
+        const idx = md.habits.findIndex(h => h.id === habitId);
+        if (idx === -1) return;
+        const [removed] = md.habits.splice(idx, 1);
+        saveState();
+        render();
+        showToast(`Deleted "${removed.name}"`, {
+          undo: () => {
+            md.habits.splice(idx, 0, removed);
+            saveState();
+            render();
+          }
+        });
+      }
+
+      function deleteTx(txId) {
+        const md = getMonthData();
+        const idx = md.transactions.findIndex(t => t.id === txId);
+        if (idx === -1) return;
+        const [removed] = md.transactions.splice(idx, 1);
+        saveState();
+        render();
+        showToast(`Deleted "${removed.description}"`, {
+          undo: () => {
+            md.transactions.splice(idx, 0, removed);
+            saveState();
+            render();
+          }
+        });
+      }
+
+      function deleteGoal(goalId) {
+        const md = getMonthData();
+        const idx = md.goals.findIndex(g => g.id === goalId);
+        if (idx === -1) return;
+        const [removed] = md.goals.splice(idx, 1);
+        saveState();
+        render();
+        showToast(`Deleted "${removed.title}"`, {
+          undo: () => {
+            md.goals.splice(idx, 0, removed);
+            saveState();
+            render();
+          }
+        });
+      }
+
+      // ============================================================
+      // Main Render & Event Binding
+      // ============================================================
+      function updateChrome(stats, md) {
+        document.getElementById('current-month-label').textContent = formatMonthLabel(ui.currentMonth);
+        document.getElementById('currency-badge').textContent = (CURRENCIES[state.settings.currency] || CURRENCIES.INR).symbol;
+        const todayBtn = document.getElementById('btn-today-month');
+        todayBtn.classList.toggle('hidden', ui.currentMonth === TODAY_KEY);
+
+        document.getElementById('nav-badge-habits').textContent = String(md.habits.length);
+        document.getElementById('nav-badge-expenses').textContent = String(md.transactions.length);
+        document.getElementById('nav-badge-goals').textContent = String(md.goals.length);
+
+        const plural = (n, s, p) => `${n} ${n === 1 ? s : p}`;
+        document.getElementById('footer-stats').textContent = `${plural(stats.totalHabits, 'habit', 'habits')} · ${plural(md.transactions.length, 'entry', 'entries')} · ${plural(stats.totalGoals, 'goal', 'goals')}`;
+
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+          const active = btn.dataset.tab === ui.activeTab;
+          if (active) {
+            btn.style.cssText = 'background-color: var(--primary); color: var(--primary-foreground);';
+          } else {
+            btn.style.cssText = 'background-color: transparent; color: var(--muted-foreground);';
+          }
+          const badge = btn.querySelector('span[id^="nav-badge-"]');
+          if (badge) {
+            badge.style.cssText = active
+              ? 'background-color: color-mix(in srgb, var(--primary-foreground) 22%, transparent); color: var(--primary-foreground);'
+              : '';
+          }
+        });
+      }
+
+      function render() {
+        const md = getMonthData();
+        const stats = computeMonthStats();
+        updateChrome(stats, md);
+
+        const main = document.getElementById('main-content');
+        if (ui.activeTab === 'overview') main.innerHTML = renderOverview(stats, md);
+        else if (ui.activeTab === 'habits') main.innerHTML = renderHabits(stats, md);
+        else if (ui.activeTab === 'expenses') main.innerHTML = renderExpenses(stats, md);
+        else if (ui.activeTab === 'goals') main.innerHTML = renderGoals(stats, md);
+
+        bindDynamicEvents(main);
+      }
+
+      function bindDynamicEvents(root) {
+        // Tab jumps
+        root.querySelectorAll('[data-goto]').forEach(el => {
+          el.addEventListener('click', () => {
+            ui.activeTab = el.dataset.goto;
+            render();
+          });
+        });
+
+        // Quick action triggers
+        root.querySelectorAll('[data-action]').forEach(el => {
+          el.addEventListener('click', () => {
+            const act = el.dataset.action;
+            if (act === 'add-habit') openHabitModal();
+            else if (act === 'add-tx') openTxModal();
+            else if (act === 'add-goal') openGoalModal();
+            else if (act === 'open-settings') openSettingsModal();
+            else if (act === 'export-csv') exportMonthCSV();
+            else if (act === 'copy-prev-habits') copyPreviousMonthHabits();
+          });
+        });
+
+        // Habit toggle & CRUD
+        root.querySelectorAll('[data-toggle-habit]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            toggleHabitDay(btn.dataset.toggleHabit, parseInt(btn.dataset.day, 10), btn);
+          });
+        });
+        root.querySelectorAll('[data-edit-habit]').forEach(btn => {
+          btn.addEventListener('click', () => openHabitModal(btn.dataset.editHabit));
+        });
+        root.querySelectorAll('[data-delete-habit]').forEach(btn => {
+          btn.addEventListener('click', () => deleteHabit(btn.dataset.deleteHabit));
+        });
+        root.querySelectorAll('[data-habit-cat]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            ui.habitCategoryFilter = btn.dataset.habitCat;
+            render();
+          });
+        });
+        root.querySelectorAll('[data-habit-view]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            ui.habitViewMode = btn.dataset.habitView;
+            render();
+          });
+        });
+
+        // Expense filters & CRUD
+        root.querySelectorAll('[data-filter-cat]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            ui.txCategoryFilter = btn.dataset.filterCat;
+            ui.txTypeFilter = 'expense';
+            ui.activeTab = 'expenses';
+            render();
+          });
+        });
+        root.querySelectorAll('[data-tx-cat-pick]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const val = btn.dataset.txCatPick;
+            ui.txCategoryFilter = ui.txCategoryFilter === val ? 'All' : val;
+            render();
+          });
+        });
+        root.querySelectorAll('[data-tx-type]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            ui.txTypeFilter = btn.dataset.txType;
+            render();
+          });
+        });
+        root.querySelectorAll('[data-edit-tx]').forEach(btn => {
+          btn.addEventListener('click', () => openTxModal(btn.dataset.editTx));
+        });
+        root.querySelectorAll('[data-delete-tx]').forEach(btn => {
+          btn.addEventListener('click', () => deleteTx(btn.dataset.deleteTx));
+        });
+
+        const searchEl = root.querySelector('#tx-search-input');
+        if (searchEl) {
+          searchEl.addEventListener('input', (e) => {
+            ui.txSearch = e.target.value;
+            const pos = e.target.selectionStart;
+            render();
+            const restored = document.getElementById('tx-search-input');
+            if (restored) {
+              restored.focus();
+              restored.setSelectionRange(pos, pos);
+            }
+          });
+        }
+        const catSel = root.querySelector('#tx-cat-select');
+        if (catSel) catSel.addEventListener('change', (e) => { ui.txCategoryFilter = e.target.value; render(); });
+        const sortSel = root.querySelector('#tx-sort-select');
+        if (sortSel) sortSel.addEventListener('change', (e) => { ui.txSort = e.target.value; render(); });
+
+        // Goal filters, milestones & CRUD
+        root.querySelectorAll('[data-goal-filter]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            ui.goalFilter = btn.dataset.goalFilter;
+            render();
+          });
+        });
+        root.querySelectorAll('[data-edit-goal]').forEach(btn => {
+          btn.addEventListener('click', () => openGoalModal(btn.dataset.editGoal));
+        });
+        root.querySelectorAll('[data-delete-goal]').forEach(btn => {
+          btn.addEventListener('click', () => deleteGoal(btn.dataset.deleteGoal));
+        });
+        root.querySelectorAll('[data-goal-slider]').forEach(inp => {
+          inp.addEventListener('input', () => {
+            const lbl = root.querySelector(`[data-goal-pct-label="${CSS.escape(inp.dataset.goalSlider)}"]`);
+            if (lbl) {
+              const val = clamp(parseInt(inp.value, 10) || 0, 0, 100);
+              lbl.textContent = `${val}%`;
+              lbl.style.color = val >= 100 ? 'var(--success)' : 'var(--foreground)';
+            }
+          });
+          inp.addEventListener('change', () => {
+            const g = getMonthData().goals.find(x => x.id === inp.dataset.goalSlider);
+            if (g) {
+              g.progress = clamp(parseInt(inp.value, 10) || 0, 0, 100);
+              saveState();
+              render();
+            }
+          });
+        });
+        root.querySelectorAll('[data-toggle-milestone]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const g = getMonthData().goals.find(x => x.id === btn.dataset.toggleMilestone);
+            const m = g?.milestones?.find(x => x.id === btn.dataset.mid);
+            if (m) {
+              m.done = !m.done;
+              saveState();
+              render();
+            }
+          });
+        });
+        root.querySelectorAll('[data-del-milestone]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const g = getMonthData().goals.find(x => x.id === btn.dataset.delMilestone);
+            if (g && Array.isArray(g.milestones)) {
+              g.milestones = g.milestones.filter(x => x.id !== btn.dataset.mid);
+              saveState();
+              render();
+            }
+          });
+        });
+        root.querySelectorAll('[data-add-milestone-form]').forEach(form => {
+          form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const inp = form.querySelector('input[name="milestone"]');
+            const text = inp.value.trim();
+            if (!text) return;
+            const g = getMonthData().goals.find(x => x.id === form.dataset.addMilestoneForm);
+            if (g) {
+              if (!Array.isArray(g.milestones)) g.milestones = [];
+              g.milestones.push({ id: uid('m'), text, done: false });
+              saveState();
+              render();
+            }
+          });
+        });
+
+        // Chart tooltips
+        root.querySelectorAll('.habit-bar-hit').forEach(g => {
+          g.addEventListener('mousemove', (e) => {
+            const day = g.dataset.day;
+            const cnt = g.dataset.cnt;
+            const total = g.dataset.total;
+            const pct = total > 0 ? Math.round((cnt / total) * 100) : 0;
+            showTooltip(e, `<strong>${SHORT_MONTH_NAMES[parseMonthKey(ui.currentMonth).monthIdx]} ${day}</strong><br>${cnt} / ${total} habits (${pct}%)`);
+          });
+          g.addEventListener('mouseleave', hideTooltip);
+        });
+        root.querySelectorAll('.donut-hit').forEach(c => {
+          c.addEventListener('mousemove', (e) => {
+            showTooltip(e, `<strong>${escapeHtml(c.dataset.cat)}</strong><br>${escapeHtml(formatMoney(Number(c.dataset.amt)))} (${c.dataset.pct}%)`);
+          });
+          c.addEventListener('mouseleave', hideTooltip);
+          c.addEventListener('click', () => {
+            ui.txCategoryFilter = c.dataset.cat;
+            ui.txTypeFilter = 'expense';
+            ui.activeTab = 'expenses';
+            render();
+          });
+        });
+      }
+
+      // Wire persistent header & tab controls
+      document.getElementById('btn-prev-month').addEventListener('click', () => {
+        ui.currentMonth = shiftMonth(ui.currentMonth, -1);
+        ui.txCategoryFilter = 'All';
+        render();
+      });
+      document.getElementById('btn-next-month').addEventListener('click', () => {
+        ui.currentMonth = shiftMonth(ui.currentMonth, 1);
+        ui.txCategoryFilter = 'All';
+        render();
+      });
+      document.getElementById('btn-today-month').addEventListener('click', () => {
+        ui.currentMonth = TODAY_KEY;
+        ui.txCategoryFilter = 'All';
+        render();
+      });
+      document.getElementById('btn-quick-add').addEventListener('click', openQuickAddModal);
+      document.getElementById('btn-settings').addEventListener('click', openSettingsModal);
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          ui.activeTab = btn.dataset.tab;
+          render();
+        });
+      });
+
+      window.addEventListener('themechange', () => render());
+
+      // ============================================================
+      // PWA Install Flow & Offline Service Worker
+      // ============================================================
+      let deferredInstallPrompt = null;
+      const installBtn = document.getElementById('btn-install-app');
+      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+
+      if (installBtn && isStandalone) {
+        installBtn.classList.add('hidden');
+      }
+
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        if (installBtn && !isStandalone) installBtn.classList.remove('hidden');
+      });
+
+      window.addEventListener('appinstalled', () => {
+        deferredInstallPrompt = null;
+        if (installBtn) installBtn.classList.add('hidden');
+        showToast('Monthly Tracker installed!');
+      });
+
+      function openInstallHelpModal() {
+        openModal(`
+          <div class="p-5 space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <img src="./icons/icon-192.png" alt="Monthly Tracker icon" class="w-9 h-9 rounded-xl" />
+                <div>
+                  <h2 class="text-base font-semibold leading-tight">Install Monthly Tracker</h2>
+                  <p class="text-xs text-[var(--muted-foreground)]">Works full-screen &amp; offline on phone or desktop</p>
+                </div>
+              </div>
+              <button type="button" data-close-modal aria-label="Close" class="p-1.5 rounded-lg text-[var(--muted-foreground)] surface-hover cursor-pointer">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              </button>
+            </div>
+
+            <div class="space-y-2.5 text-xs">
+              <div class="p-3 rounded-xl surface-muted space-y-1">
+                <div class="font-semibold text-[var(--foreground)]">Android (Chrome / Edge)</div>
+                <p class="text-[var(--muted-foreground)]">Open the menu (<strong>⋮</strong>) and tap <strong>Install app</strong> or <strong>Add to Home screen</strong>.</p>
+              </div>
+              <div class="p-3 rounded-xl surface-muted space-y-1">
+                <div class="font-semibold text-[var(--foreground)]">iPhone &amp; iPad (Safari)</div>
+                <p class="text-[var(--muted-foreground)]">Tap the <strong>Share</strong> icon, scroll down, and choose <strong>Add to Home Screen</strong>.</p>
+              </div>
+              <div class="p-3 rounded-xl surface-muted space-y-1">
+                <div class="font-semibold text-[var(--foreground)]">Desktop (Chrome / Edge)</div>
+                <p class="text-[var(--muted-foreground)]">Click the <strong>Install</strong> icon in the address bar (or menu → <strong>Save and share → Install</strong>).</p>
+              </div>
+            </div>
+
+            <p class="text-xs text-[var(--muted-foreground)]">Your data stays saved privately on this device. Install requires opening this app from an <strong>https://</strong> URL (or localhost).</p>
+
+            <div class="flex justify-end pt-1">
+              <button type="button" data-close-modal class="px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer" style="background-color: var(--primary); color: var(--primary-foreground);">Got it</button>
+            </div>
+          </div>
+        `, (el) => {
+          el.querySelectorAll('[data-close-modal]').forEach(b => b.addEventListener('click', closeModal));
+        });
+      }
+
+      if (installBtn) {
+        installBtn.addEventListener('click', async () => {
+          if (deferredInstallPrompt) {
+            deferredInstallPrompt.prompt();
+            const choice = await deferredInstallPrompt.userChoice;
+            deferredInstallPrompt = null;
+            if (choice.outcome === 'accepted') {
+              installBtn.classList.add('hidden');
+            }
+          } else {
+            openInstallHelpModal();
+          }
+        });
+      }
+
+      if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
+        });
+      }
+
+      // Initial render
+      render();
+    })();
+  </script>
+</body>
+</html>
