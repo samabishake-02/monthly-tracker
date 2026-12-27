@@ -215,7 +215,7 @@
           </svg>
         </div>
         <div class="min-w-0">
-          <h1 class="text-lg sm:text-xl font-semibold tracking-tight leading-tight truncate">Monthly Tracker</h1>
+          <h1 id="header-title" class="text-lg sm:text-xl font-semibold tracking-tight leading-tight truncate">Monthly Tracker</h1>
           <p id="header-subtitle" class="text-xs text-[var(--muted-foreground)] truncate">Habits, expenses &amp; goals in one calm workspace</p>
         </div>
       </div>
@@ -243,7 +243,7 @@
                 class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold transition-opacity hover:opacity-90 cursor-pointer"
                 style="background-color: var(--primary); color: var(--primary-foreground);">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-          <span>Quick Add</span>
+          <span id="quick-add-label">Quick Add</span>
         </button>
 
         <button id="btn-install-app" type="button" aria-label="Install app"
@@ -253,7 +253,7 @@
             <polyline points="7 10 12 15 17 10"/>
             <line x1="12" y1="15" x2="12" y2="3"/>
           </svg>
-          <span class="hidden sm:inline">Install</span>
+          <span id="install-btn-label" class="hidden sm:inline">Install</span>
         </button>
 
         <button id="btn-settings" type="button" aria-label="Settings and backup"
@@ -268,33 +268,40 @@
     </header>
 
     <!-- Navigation Tabs -->
-    <nav aria-label="Tracker sections" class="flex items-center justify-between gap-3">
+    <nav aria-label="Tracker sections" class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
       <div id="tab-strip" class="flex items-center gap-1 p-1 rounded-xl bg-[var(--card)] border border-[var(--border)] overflow-x-auto no-scrollbar whitespace-nowrap w-full sm:w-auto">
         <button data-tab="overview" type="button" class="tab-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
-          Overview
+          <span id="nav-label-overview">Overview</span>
         </button>
         <button data-tab="habits" type="button" class="tab-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-          Habits
+          <span id="nav-label-habits">Habits</span>
           <span id="nav-badge-habits" class="px-1.5 py-0.5 rounded-full text-xs tabular-nums surface-muted text-[var(--muted-foreground)]">0</span>
         </button>
         <button data-tab="expenses" type="button" class="tab-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg>
-          Expenses
+          <span id="nav-label-expenses">Expenses</span>
           <span id="nav-badge-expenses" class="px-1.5 py-0.5 rounded-full text-xs tabular-nums surface-muted text-[var(--muted-foreground)]">0</span>
         </button>
         <button data-tab="goals" type="button" class="tab-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
-          Goals
+          <span id="nav-label-goals">Goals</span>
           <span id="nav-badge-goals" class="px-1.5 py-0.5 rounded-full text-xs tabular-nums surface-muted text-[var(--muted-foreground)]">0</span>
         </button>
       </div>
 
-      <span id="save-indicator" class="hidden sm:inline-flex items-center gap-1.5 text-xs text-[var(--muted-foreground)] shrink-0">
-        <span class="w-1.5 h-1.5 rounded-full" style="background-color: var(--success);"></span>
-        Saved locally
-      </span>
+      <div class="flex items-center justify-between sm:justify-end gap-3 shrink-0">
+        <div id="lang-switcher" role="group" aria-label="Language" class="inline-flex items-center p-0.5 rounded-lg bg-[var(--card)] border border-[var(--border)]">
+          <button type="button" data-lang="tanglish" class="lang-btn px-2 py-1 rounded-md text-xs font-medium transition-colors cursor-pointer">Tanglish</button>
+          <button type="button" data-lang="ta" class="lang-btn px-2 py-1 rounded-md text-xs font-medium transition-colors cursor-pointer">தமிழ்</button>
+          <button type="button" data-lang="en" class="lang-btn px-2 py-1 rounded-md text-xs font-medium transition-colors cursor-pointer">EN</button>
+        </div>
+        <span id="save-indicator" class="hidden md:inline-flex items-center gap-1.5 text-xs text-[var(--muted-foreground)] shrink-0">
+          <span class="w-1.5 h-1.5 rounded-full" style="background-color: var(--success);"></span>
+          <span id="save-indicator-text">Saved locally</span>
+        </span>
+      </div>
     </nav>
 
     <!-- Main Content Views -->
@@ -302,7 +309,7 @@
 
     <!-- Subtle footer -->
     <footer class="pt-4 border-t border-[var(--card-border)] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
-      <span>All data stays privately in your browser storage. Use Settings to export JSON/CSV backups anytime.</span>
+      <span id="footer-note">All data stays privately in your browser storage. Use Settings to export JSON/CSV backups anytime.</span>
       <span id="footer-stats" class="tabular-nums"></span>
     </footer>
   </div>
@@ -369,6 +376,630 @@
       ];
       const SHORT_MONTH_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
       const DAY_LETTERS = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
+
+      // ============================================================
+      // Localization (Tanglish / தமிழ் / English)
+      // ============================================================
+      const LANG_LABELS = {
+        tanglish: 'Tanglish',
+        ta: 'தமிழ்',
+        en: 'English'
+      };
+
+      const I18N = {
+        en: {
+          appTitle: 'Monthly Tracker',
+          appSubtitle: 'Habits, expenses & goals in one calm workspace',
+          today: 'Today',
+          quickAdd: 'Quick Add',
+          install: 'Install',
+          savedLocally: 'Saved locally',
+          footerNote: 'All data stays privately in your browser storage. Use Settings to export JSON/CSV backups anytime.',
+          tabOverview: 'Overview',
+          tabHabits: 'Habits',
+          tabExpenses: 'Expenses',
+          tabGoals: 'Goals',
+          habitConsistency: 'Habit Consistency',
+          monthlySpending: 'Monthly Spending',
+          netCashFlow: 'Net Cash Flow',
+          goalsProgress: 'Goals Progress',
+          checkIns: 'check-ins',
+          bestStreak: 'best',
+          streakShort: 'd streak',
+          noBudgetSet: 'No budget set',
+          incomeWord: 'Income',
+          ofWord: 'of',
+          completed: 'completed',
+          dailyHabitActivity: 'Daily Habit Activity',
+          completionRateAcross: 'Completion rate across',
+          openGrid: 'Open Grid',
+          spendingByCategory: 'Spending by Category',
+          clickCatInspect: 'Click a category to inspect transactions',
+          allExpenses: 'All Expenses',
+          checkinSuffix: 'Check-in',
+          tapMarkComplete: 'Tap to mark habits complete',
+          addHabitBtn: '+ Habit',
+          noHabitsMonth: 'No habits for this month yet.',
+          copyFrom: 'Copy from',
+          monthlyGoals: 'Monthly Goals',
+          manage: 'Manage',
+          goalsHint: 'Set 2–4 meaningful goals for this month.',
+          addGoalBtn: '+ Add Goal',
+          recentEntries: 'Recent Entries',
+          latestIncExp: 'Latest income & expenses',
+          addEntryBtn: '+ Entry',
+          noTxYet: 'No transactions logged yet.',
+          moreCategories: 'more categories',
+          total: 'Total',
+          noHabitsChart: 'Add habits to visualize your daily consistency.',
+          noExpensesYet: 'No expenses logged for',
+          gridView: 'Grid',
+          cardsView: 'Cards',
+          addHabitFull: '+ Add Habit',
+          noHabitsFound: 'No habits found for',
+          startHabitsHint: 'Start tracking daily routines, or copy your setup from last month.',
+          colHabit: 'Habit',
+          colGoal: 'Goal',
+          monthlyTarget: 'Monthly target:',
+          daysWord: 'days',
+          lastDaysPrefix: 'Last',
+          lastDaysSuffix: 'days (tap any day)',
+          streakWord: 'Streak',
+          bestWord: 'Best',
+          completedDay: '✓ Completed for Day',
+          markDayDone: 'Mark Day',
+          markDaySuffix: 'Complete',
+          totalIncome: 'Total Income',
+          totalExpenses: 'Total Expenses',
+          remainingBudget: 'Remaining Budget',
+          edit: 'Edit',
+          delete: 'Delete',
+          entriesWord: 'entries',
+          budgetUsed: 'used',
+          cumSpendPace: 'Cumulative Spending vs Budget Pace',
+          paceHint: 'Dashed line shows even daily budget pace',
+          actual: 'Actual',
+          pace: 'Pace',
+          byCategory: 'By Category',
+          clear: 'Clear',
+          addExpCatHint: 'Add an expense to see category progress.',
+          filterAll: 'All',
+          filterExpenses: 'Expenses',
+          filterIncome: 'Income',
+          addEntryFull: '+ Add Entry',
+          searchPlaceholder: 'Search description, category, or notes…',
+          allCategories: 'All categories',
+          sortNewest: 'Newest first',
+          sortOldest: 'Oldest first',
+          sortHighAmt: 'Highest amount',
+          sortLowAmt: 'Lowest amount',
+          noMatchTx: 'No matching transactions',
+          adjustFilterHint: 'Try adjusting filters or add your first entry for',
+          colDate: 'Date',
+          colDesc: 'Description',
+          colCategory: 'Category',
+          colAmount: 'Amount',
+          colActions: 'Actions',
+          monthlyGoalCompletion: 'Monthly Goal Completion',
+          goalsFinishedIn: 'goals finished in',
+          inProgress: 'In Progress',
+          filterCompleted: 'Completed',
+          noGoalsView: 'No goals in this view',
+          goalsBreakHint: 'Break big ambitions into measurable monthly goals and milestones.',
+          due: 'Due',
+          milestonesOf: 'milestones',
+          progressSlider: 'Progress slider',
+          addMilestonePh: 'Add a milestone…',
+          addBtn: 'Add',
+          quickAddTitle: 'Quick Add to',
+          qaHabit: 'New Habit',
+          qaHabitSub: 'Daily routine check-in',
+          qaTx: 'Income / Expense',
+          qaTxSub: 'Log a ledger entry',
+          qaGoal: 'Monthly Goal',
+          qaGoalSub: 'Target with milestones',
+          editHabit: 'Edit Habit',
+          addHabitTitle: 'Add Habit',
+          habitName: 'Habit Name',
+          habitNamePh: 'e.g., Walk 8,000 steps',
+          targetDaysMonth: 'Target Days / Month',
+          accentColor: 'Accent Color',
+          cancel: 'Cancel',
+          saveChanges: 'Save Changes',
+          createHabit: 'Create Habit',
+          editEntry: 'Edit Entry',
+          logEntryTitle: 'Log Income or Expense',
+          expense: 'Expense',
+          income: 'Income',
+          amount: 'Amount',
+          description: 'Description',
+          descPh: 'e.g., Weekly groceries',
+          notesOpt: 'Notes (optional)',
+          notesPh: 'Receipt, split info, etc.',
+          editGoal: 'Edit Goal',
+          addGoalTitle: 'Add Monthly Goal',
+          goalTitle: 'Goal Title',
+          goalTitlePh: 'e.g., Ship personal portfolio refresh',
+          goalNotes: 'Why / Notes (optional)',
+          goalNotesPh: 'Keep it specific and achievable this month…',
+          priority: 'Priority',
+          dueDate: 'Due Date',
+          initMilestones: 'Initial Milestones (one per line, optional)',
+          createGoal: 'Create Goal',
+          settingsTitle: 'Settings & Backup',
+          language: 'Language',
+          currency: 'Currency',
+          monthlyBudget: 'Monthly Budget',
+          catBudgetCaps: 'Category Budget Caps (optional)',
+          noCap: 'No cap',
+          saveSettings: 'Save Settings',
+          dataMgmt: 'Data Management',
+          exportJson: 'Export JSON',
+          importJson: 'Import JSON',
+          copyPrevHabits: 'Copy Prev Month Habits',
+          resetDemo: 'Reset Sample Data',
+          clearAll: 'Clear All Data',
+          sure: 'Sure?',
+          confirm: 'Confirm',
+          installTitle: 'Install Monthly Tracker',
+          installSub: 'Works full-screen & offline on phone or desktop',
+          installAndroidTitle: 'Android (Chrome / Edge)',
+          installAndroidText: 'Open the menu (⋮) and tap Install app or Add to Home screen.',
+          installIosTitle: 'iPhone & iPad (Safari)',
+          installIosText: 'Tap the Share icon, scroll down, and choose Add to Home Screen.',
+          installDesktopTitle: 'Desktop (Chrome / Edge)',
+          installDesktopText: 'Click the Install icon in the address bar (or menu → Save and share → Install).',
+          installFooter: 'Your data stays saved privately on this device. Install requires opening this app from an https:// URL (or localhost).',
+          gotIt: 'Got it',
+          undo: 'Undo',
+          habitS: 'habit', habitP: 'habits',
+          entryS: 'entry', entryP: 'entries',
+          goalS: 'goal', goalP: 'goals',
+          toastHabitUpdated: 'Habit updated',
+          toastHabitAdded: 'Habit added',
+          toastEntryUpdated: 'Entry updated',
+          toastEntryAdded: 'Entry added',
+          toastGoalUpdated: 'Goal updated',
+          toastGoalAdded: 'Goal added',
+          toastSettingsSaved: 'Settings saved',
+          toastJsonDownloaded: 'JSON backup downloaded',
+          toastImported: 'Backup imported successfully',
+          toastInvalidJson: 'Could not import — invalid JSON backup',
+          toastSampleRestored: 'Sample data restored',
+          toastCleared: 'All entries cleared',
+          toastCsvExported: 'CSV exported',
+          toastNoTxExport: 'No transactions to export',
+          toastDeleted: 'Deleted',
+          toastInstalled: 'Monthly Tracker installed!',
+          toastAllExist: 'All habits already exist in this month',
+          toastCopied: 'Copied',
+          toastSavedTo: 'Saved to',
+          cats: {
+            All: 'All',
+            Health: 'Health', Focus: 'Focus', Mindfulness: 'Mindfulness', Learning: 'Learning', Lifestyle: 'Lifestyle',
+            Career: 'Career', Finance: 'Finance', Personal: 'Personal',
+            Housing: 'Housing', Groceries: 'Groceries', Dining: 'Dining', Transport: 'Transport',
+            Utilities: 'Utilities', Subscriptions: 'Subscriptions', Other: 'Other',
+            Salary: 'Salary', Freelance: 'Freelance', Bonus: 'Bonus', 'Other Income': 'Other Income'
+          },
+          priorities: { High: 'High', Medium: 'Medium', Low: 'Low' }
+        },
+        tanglish: {
+          appTitle: 'Monthly Tracker',
+          appSubtitle: 'Pazhakkangal, selavugal & ilakkugal ellam ore idathula',
+          today: 'Indraikku',
+          quickAdd: 'Serkka',
+          install: 'Install',
+          savedLocally: 'Local-la save aagudhu',
+          footerNote: 'Unnoda data ellaam unga browser-la private-ah irukkum. Settings-la JSON/CSV backup edukalam.',
+          tabOverview: 'Overview',
+          tabHabits: 'Pazhakkangal',
+          tabExpenses: 'Selavugal',
+          tabGoals: 'Ilakkugal',
+          habitConsistency: 'Habit Consistency',
+          monthlySpending: 'Maadha Selavu',
+          netCashFlow: 'Net Cash Flow',
+          goalsProgress: 'Ilakku Munnetram',
+          checkIns: 'check-ins',
+          bestStreak: 'best',
+          streakShort: 'd streak',
+          noBudgetSet: 'Budget set pannala',
+          incomeWord: 'Varumanam',
+          ofWord: 'la',
+          completed: 'mudinchudhu',
+          dailyHabitActivity: 'Daily Habit Activity',
+          completionRateAcross: 'Indha maadha completion rate:',
+          openGrid: 'Grid Paarunga',
+          spendingByCategory: 'Category-wise Selavu',
+          clickCatInspect: 'Category click panni entries paarunga',
+          allExpenses: 'Ella Selavugal',
+          checkinSuffix: 'Check-in',
+          tapMarkComplete: 'Mudincha habit-ah tap pannunga',
+          addHabitBtn: '+ Habit',
+          noHabitsMonth: 'Indha maathathukku habits illa.',
+          copyFrom: 'Copy:',
+          monthlyGoals: 'Maadha Ilakkugal',
+          manage: 'Manage',
+          goalsHint: 'Indha maathathukku 2–4 goals set pannunga.',
+          addGoalBtn: '+ Ilakku',
+          recentEntries: 'Recent Entries',
+          latestIncExp: 'Latest varumanam & selavugal',
+          addEntryBtn: '+ Entry',
+          noTxYet: 'Innum entries ethuvum illa.',
+          moreCategories: 'melum categories',
+          total: 'Motham',
+          noHabitsChart: 'Daily chart paakka habits add pannunga.',
+          noExpensesYet: 'Innum selavugal illa:',
+          gridView: 'Grid',
+          cardsView: 'Cards',
+          addHabitFull: '+ Habit Serkka',
+          noHabitsFound: 'Habits illa:',
+          startHabitsHint: 'Daily routines start pannunga, illa pona maadha habits-ah copy pannunga.',
+          colHabit: 'Habit',
+          colGoal: 'Ilakku',
+          monthlyTarget: 'Maadha target:',
+          daysWord: 'naal',
+          lastDaysPrefix: 'Last',
+          lastDaysSuffix: 'naal (tap pannunga)',
+          streakWord: 'Streak',
+          bestWord: 'Best',
+          completedDay: '✓ Mudinchudhu · Naal',
+          markDayDone: 'Naal',
+          markDaySuffix: 'Mudinchudhu',
+          totalIncome: 'Motha Varumanam',
+          totalExpenses: 'Motha Selavu',
+          remainingBudget: 'Micha Budget',
+          edit: 'Edit',
+          delete: 'Delete',
+          entriesWord: 'entries',
+          budgetUsed: 'use aagiduchu',
+          cumSpendPace: 'Selavu vs Budget Pace',
+          paceHint: 'Dashed line daily budget pace kaatum',
+          actual: 'Actual',
+          pace: 'Pace',
+          byCategory: 'Category-wise',
+          clear: 'Clear',
+          addExpCatHint: 'Category progress paakka selavu add pannunga.',
+          filterAll: 'Ellam',
+          filterExpenses: 'Selavugal',
+          filterIncome: 'Varumanam',
+          addEntryFull: '+ Entry Serkka',
+          searchPlaceholder: 'Description, category illa notes thedunga…',
+          allCategories: 'Ella categories',
+          sortNewest: 'Pudhu first',
+          sortOldest: 'Pazhaya first',
+          sortHighAmt: 'Periya thogai',
+          sortLowAmt: 'Chinna thogai',
+          noMatchTx: 'Match aagura entries illa',
+          adjustFilterHint: 'Filters maathi paarunga illa pudhu entry add pannunga:',
+          colDate: 'Thethi',
+          colDesc: 'Vivaram',
+          colCategory: 'Category',
+          colAmount: 'Thogai',
+          colActions: 'Actions',
+          monthlyGoalCompletion: 'Maadha Ilakku Progress',
+          goalsFinishedIn: 'ilakkugal mudinchudhu:',
+          inProgress: 'Nadakkudhu',
+          filterCompleted: 'Mudinchudhu',
+          noGoalsView: 'Indha view-la ilakkugal illa',
+          goalsBreakHint: 'Periya goals-ah chinna milestones-ah pirichu track pannunga.',
+          due: 'Due',
+          milestonesOf: 'milestones',
+          progressSlider: 'Progress slider',
+          addMilestonePh: 'Pudhu milestone serkka…',
+          addBtn: 'Serkka',
+          quickAddTitle: 'Quick Add:',
+          qaHabit: 'Pudhu Habit',
+          qaHabitSub: 'Daily routine check-in',
+          qaTx: 'Varumanam / Selavu',
+          qaTxSub: 'Ledger-la entry podunga',
+          qaGoal: 'Maadha Ilakku',
+          qaGoalSub: 'Milestones-oda target',
+          editHabit: 'Habit Maathunga',
+          addHabitTitle: 'Pudhu Habit Serkka',
+          habitName: 'Habit Peyar',
+          habitNamePh: 'e.g., 8,000 steps walk',
+          targetDaysMonth: 'Target Naal / Maadham',
+          accentColor: 'Color',
+          cancel: 'Cancel',
+          saveChanges: 'Save Pannu',
+          createHabit: 'Habit Create Pannu',
+          editEntry: 'Entry Maathunga',
+          logEntryTitle: 'Varumanam illa Selavu Podunga',
+          expense: 'Selavu',
+          income: 'Varumanam',
+          amount: 'Thogai',
+          description: 'Vivaram',
+          descPh: 'e.g., Weekly groceries',
+          notesOpt: 'Notes (optional)',
+          notesPh: 'Bill, split info, etc.',
+          editGoal: 'Ilakku Maathunga',
+          addGoalTitle: 'Pudhu Ilakku Serkka',
+          goalTitle: 'Ilakku Peyar',
+          goalTitlePh: 'e.g., 2 books mudikkanum',
+          goalNotes: 'Yen / Notes (optional)',
+          goalNotesPh: 'Indha maathathukku clear-ah ezhudhunga…',
+          priority: 'Priority',
+          dueDate: 'Due Thethi',
+          initMilestones: 'Initial Milestones (line-ku onnu, optional)',
+          createGoal: 'Ilakku Create Pannu',
+          settingsTitle: 'Settings & Backup',
+          language: 'Mozhi (Language)',
+          currency: 'Currency',
+          monthlyBudget: 'Maadha Budget',
+          catBudgetCaps: 'Category Budget Limits (optional)',
+          noCap: 'Limit illa',
+          saveSettings: 'Settings Save Pannu',
+          dataMgmt: 'Data Backup',
+          exportJson: 'Export JSON',
+          importJson: 'Import JSON',
+          copyPrevHabits: 'Pona Maadha Habits Copy',
+          resetDemo: 'Sample Data Reset',
+          clearAll: 'Ella Data Clear',
+          sure: 'Sure-ah?',
+          confirm: 'Confirm',
+          installTitle: 'Monthly Tracker Install',
+          installSub: 'Phone / laptop-la full-screen & offline work aagum',
+          installAndroidTitle: 'Android (Chrome / Edge)',
+          installAndroidText: 'Menu (⋮) open panni Install app illa Add to Home screen tap pannunga.',
+          installIosTitle: 'iPhone & iPad (Safari)',
+          installIosText: 'Share icon tap panni, Add to Home Screen select pannunga.',
+          installDesktopTitle: 'Desktop (Chrome / Edge)',
+          installDesktopText: 'Address bar-la irukkura Install icon click pannunga.',
+          installFooter: 'Unnoda data unga device-la private-ah save aagum. Install panna https:// link (illa localhost) thevai.',
+          gotIt: 'Purinchudhu',
+          undo: 'Undo',
+          habitS: 'habit', habitP: 'habits',
+          entryS: 'entry', entryP: 'entries',
+          goalS: 'ilakku', goalP: 'ilakkugal',
+          toastHabitUpdated: 'Habit update aagiduchu',
+          toastHabitAdded: 'Pudhu habit serkkapattuchu',
+          toastEntryUpdated: 'Entry update aagiduchu',
+          toastEntryAdded: 'Entry serkkapattuchu',
+          toastGoalUpdated: 'Ilakku update aagiduchu',
+          toastGoalAdded: 'Pudhu ilakku serkkapattuchu',
+          toastSettingsSaved: 'Settings save aagiduchu',
+          toastJsonDownloaded: 'JSON backup download aagiduchu',
+          toastImported: 'Backup import aagiduchu',
+          toastInvalidJson: 'Import fail — invalid JSON file',
+          toastSampleRestored: 'Sample data thirumba vandhuduchu',
+          toastCleared: 'Ella entries clear aagiduchu',
+          toastCsvExported: 'CSV export aagiduchu',
+          toastNoTxExport: 'Export panna entries illa',
+          toastDeleted: 'Delete aagiduchu:',
+          toastInstalled: 'Monthly Tracker install aagiduchu!',
+          toastAllExist: 'Indha maathathula ella habits-um already irukku',
+          toastCopied: 'Copy aagiduchu:',
+          toastSavedTo: 'Save aagiduchu:',
+          cats: {
+            All: 'Ellam',
+            Health: 'Udal Nalam', Focus: 'Focus', Mindfulness: 'Manamaidhi', Learning: 'Kattral', Lifestyle: 'Lifestyle',
+            Career: 'Thozhil', Finance: 'Panam', Personal: 'Personal',
+            Housing: 'Veedu', Groceries: 'Maligai', Dining: 'Saappadu', Transport: 'Payanam',
+            Utilities: 'Bills', Subscriptions: 'Subscriptions', Other: 'Matravai',
+            Salary: 'Sambalam', Freelance: 'Freelance', Bonus: 'Bonus', 'Other Income': 'Matra Varumanam'
+          },
+          priorities: { High: 'High', Medium: 'Medium', Low: 'Low' }
+        },
+        ta: {
+          appTitle: 'மாதாந்திர டிராக்கர்',
+          appSubtitle: 'பழக்கங்கள், செலவுகள் & இலக்குகள் ஒரே இடத்தில்',
+          today: 'இன்று',
+          quickAdd: 'சேர்',
+          install: 'நிறுவு',
+          savedLocally: 'சாதனத்தில் சேமிக்கப்பட்டது',
+          footerNote: 'உங்கள் தரவு அனைத்தும் உங்கள் உலாவியில் பாதுகாப்பாக இருக்கும். அமைப்புகளில் JSON/CSV காப்புப்பிரதி எடுக்கலாம்.',
+          tabOverview: 'சுருக்கம்',
+          tabHabits: 'பழக்கங்கள்',
+          tabExpenses: 'செலவுகள்',
+          tabGoals: 'இலக்குகள்',
+          habitConsistency: 'பழக்க நிலைத்தன்மை',
+          monthlySpending: 'மாதாந்திர செலவு',
+          netCashFlow: 'நிகர பணப்புழக்கம்',
+          goalsProgress: 'இலக்கு முன்னேற்றம்',
+          checkIns: 'பதிவுகள்',
+          bestStreak: 'சிறந்தது',
+          streakShort: 'நாள் தொடர்',
+          noBudgetSet: 'பட்ஜெட் இல்லை',
+          incomeWord: 'வருமானம்',
+          ofWord: '/',
+          completed: 'முடிந்தது',
+          dailyHabitActivity: 'தினசரி பழக்க செயல்பாடு',
+          completionRateAcross: 'மாத நிறைவு விகிதம்:',
+          openGrid: 'அட்டவணை திற',
+          spendingByCategory: 'வகை வாரியான செலவு',
+          clickCatInspect: 'பரிவர்த்தனைகளைக் காண வகையைக் கிளிக் செய்க',
+          allExpenses: 'அனைத்து செலவுகள்',
+          checkinSuffix: 'பதிவு',
+          tapMarkComplete: 'முடித்த பழக்கங்களைத் தட்டவும்',
+          addHabitBtn: '+ பழக்கம்',
+          noHabitsMonth: 'இந்த மாதத்திற்கு பழக்கங்கள் இல்லை.',
+          copyFrom: 'நகலெடு:',
+          monthlyGoals: 'மாதாந்திர இலக்குகள்',
+          manage: 'நிர்வகி',
+          goalsHint: 'இந்த மாதத்திற்கு 2–4 இலக்குகளை அமைக்கவும்.',
+          addGoalBtn: '+ இலக்கு',
+          recentEntries: 'சமீபத்திய பதிவுகள்',
+          latestIncExp: 'சமீபத்திய வருமானம் & செலவுகள்',
+          addEntryBtn: '+ பதிவு',
+          noTxYet: 'இன்னும் பரிவர்த்தனைகள் இல்லை.',
+          moreCategories: 'மேலும் வகைகள்',
+          total: 'மொத்தம்',
+          noHabitsChart: 'வரைபடத்தைக் காண பழக்கங்களைச் சேர்க்கவும்.',
+          noExpensesYet: 'செலவுகள் இன்னும் இல்லை:',
+          gridView: 'அட்டவணை',
+          cardsView: 'கார்டுகள்',
+          addHabitFull: '+ பழக்கம் சேர்',
+          noHabitsFound: 'பழக்கங்கள் இல்லை:',
+          startHabitsHint: 'தினசரி பழக்கங்களைத் தொடங்குங்கள் அல்லது கடந்த மாதத்திலிருந்து நகலெடுக்கவும்.',
+          colHabit: 'பழக்கம்',
+          colGoal: 'இலக்கு',
+          monthlyTarget: 'மாத இலக்கு:',
+          daysWord: 'நாட்கள்',
+          lastDaysPrefix: 'கடந்த',
+          lastDaysSuffix: 'நாட்கள் (தட்டவும்)',
+          streakWord: 'தொடர்',
+          bestWord: 'சிறந்தது',
+          completedDay: '✓ முடிந்தது · நாள்',
+          markDayDone: 'நாள்',
+          markDaySuffix: 'முடிந்தது',
+          totalIncome: 'மொத்த வருமானம்',
+          totalExpenses: 'மொத்த செலவு',
+          remainingBudget: 'மீதமுள்ள பட்ஜெட்',
+          edit: 'திருத்து',
+          delete: 'நீக்கு',
+          entriesWord: 'பதிவுகள்',
+          budgetUsed: 'பயன்பாடு',
+          cumSpendPace: 'மொத்த செலவு vs பட்ஜெட் வேகம்',
+          paceHint: 'கோடு தினசரி சராசரி பட்ஜெட் வேகத்தைக் காட்டுகிறது',
+          actual: 'உண்மை',
+          pace: 'வேகம்',
+          byCategory: 'வகை வாரியாக',
+          clear: 'நீக்கு',
+          addExpCatHint: 'முன்னேற்றத்தைக் காண செலவு சேர்க்கவும்.',
+          filterAll: 'அனைத்தும்',
+          filterExpenses: 'செலவுகள்',
+          filterIncome: 'வருமானம்',
+          addEntryFull: '+ பதிவு சேர்',
+          searchPlaceholder: 'விவரம், வகை அல்லது குறிப்பு தேடு…',
+          allCategories: 'அனைத்து வகைகள்',
+          sortNewest: 'புதியது முதலில்',
+          sortOldest: 'பழையது முதலில்',
+          sortHighAmt: 'அதிக தொகை',
+          sortLowAmt: 'குறைந்த தொகை',
+          noMatchTx: 'பொருந்தும் பதிவுகள் இல்லை',
+          adjustFilterHint: 'வடிகட்டியை மாற்றவும் அல்லது புதிய பதிவைச் சேர்க்கவும்:',
+          colDate: 'தேதி',
+          colDesc: 'விவரம்',
+          colCategory: 'வகை',
+          colAmount: 'தொகை',
+          colActions: 'செயல்',
+          monthlyGoalCompletion: 'மாதாந்திர இலக்கு நிறைவு',
+          goalsFinishedIn: 'இலக்குகள் முடிந்தன:',
+          inProgress: 'நடைபெறுகிறது',
+          filterCompleted: 'முடிந்தவை',
+          noGoalsView: 'இந்தப் பார்வையில் இலக்குகள் இல்லை',
+          goalsBreakHint: 'பெரிய இலக்குகளைச் சிறிய மைல்கற்களாகப் பிரித்துக் கண்காணிக்கவும்.',
+          due: 'கடைசி தேதி',
+          milestonesOf: 'மைல்கற்கள்',
+          progressSlider: 'முன்னேற்ற அளவி',
+          addMilestonePh: 'புதிய மைல்கல் சேர்…',
+          addBtn: 'சேர்',
+          quickAddTitle: 'விரைவாக சேர்:',
+          qaHabit: 'புதிய பழக்கம்',
+          qaHabitSub: 'தினசரி பழக்க பதிவு',
+          qaTx: 'வருமானம் / செலவு',
+          qaTxSub: 'கணக்குப் பதிவைச் சேர்',
+          qaGoal: 'மாதாந்திர இலக்கு',
+          qaGoalSub: 'மைல்கற்களுடன் இலக்கு',
+          editHabit: 'பழக்கத்தைத் திருத்து',
+          addHabitTitle: 'பழக்கம் சேர்',
+          habitName: 'பழக்கத்தின் பெயர்',
+          habitNamePh: 'எ.கா., 8,000 நடைப்பயிற்சி',
+          targetDaysMonth: 'இலக்கு நாட்கள் / மாதம்',
+          accentColor: 'நிறம்',
+          cancel: 'ரத்து',
+          saveChanges: 'மாற்றங்களைச் சேமி',
+          createHabit: 'பழக்கம் உருவாக்கு',
+          editEntry: 'பதிவைத் திருத்து',
+          logEntryTitle: 'வருமானம் அல்லது செலவு பதிவு',
+          expense: 'செலவு',
+          income: 'வருமானம்',
+          amount: 'தொகை',
+          description: 'விவரம்',
+          descPh: 'எ.கா., வாராந்திர மளிகை',
+          notesOpt: 'குறிப்புகள் (விருப்பம்)',
+          notesPh: 'ரசீது, பகிர்வு தகவல்…',
+          editGoal: 'இலக்கைத் திருத்து',
+          addGoalTitle: 'மாதாந்திர இலக்கு சேர்',
+          goalTitle: 'இலக்கின் தலைப்பு',
+          goalTitlePh: 'எ.கா., 2 புத்தகங்கள் முடித்தல்',
+          goalNotes: 'காரணம் / குறிப்புகள் (விருப்பம்)',
+          goalNotesPh: 'இந்த மாத இலக்கைத் தெளிவாக எழுதுங்கள்…',
+          priority: 'முன்னுரிமை',
+          dueDate: 'இறுதி தேதி',
+          initMilestones: 'ஆரம்ப மைல்கற்கள் (வரிக்கு ஒன்று, விருப்பம்)',
+          createGoal: 'இலக்கு உருவாக்கு',
+          settingsTitle: 'அமைப்புகள் & காப்புப்பிரதி',
+          language: 'மொழி',
+          currency: 'நாணயம்',
+          monthlyBudget: 'மாதாந்திர பட்ஜெட்',
+          catBudgetCaps: 'வகை பட்ஜெட் வரம்புகள் (விருப்பம்)',
+          noCap: 'வரம்பு இல்லை',
+          saveSettings: 'அமைப்புகளைச் சேமி',
+          dataMgmt: 'தரவு மேலாண்மை',
+          exportJson: 'JSON ஏற்றுமதி',
+          importJson: 'JSON இறக்குமதி',
+          copyPrevHabits: 'கடந்த மாத பழக்கங்கள் நகலெடு',
+          resetDemo: 'மாதிரி தரவு மீட்டமை',
+          clearAll: 'அனைத்து தரவும் நீக்கு',
+          sure: 'உறுதியா?',
+          confirm: 'உறுதி',
+          installTitle: 'Monthly Tracker நிறுவு',
+          installSub: 'தொலைபேசி / கணினியில் ஆஃப்லைனில் முழுத் திரையில் இயங்கும்',
+          installAndroidTitle: 'Android (Chrome / Edge)',
+          installAndroidText: 'மெனுவை (⋮) திறந்து Install app அல்லது Add to Home screen தட்டவும்.',
+          installIosTitle: 'iPhone & iPad (Safari)',
+          installIosText: 'Share ஐகானைத் தட்டி Add to Home Screen தேர்வு செய்யவும்.',
+          installDesktopTitle: 'Desktop (Chrome / Edge)',
+          installDesktopText: 'Address bar-ல் உள்ள Install ஐகானைக் கிளிக் செய்யவும்.',
+          installFooter: 'உங்கள் தரவு உங்கள் சாதனத்தில் பாதுகாப்பாக சேமிக்கப்படும். நிறுவ https:// இணைப்பு தேவை.',
+          gotIt: 'புரிந்தது',
+          undo: 'மீட்டமை',
+          habitS: 'பழக்கம்', habitP: 'பழக்கங்கள்',
+          entryS: 'பதிவு', entryP: 'பதிவுகள்',
+          goalS: 'இலக்கு', goalP: 'இலக்குகள்',
+          toastHabitUpdated: 'பழக்கம் புதுப்பிக்கப்பட்டது',
+          toastHabitAdded: 'புதிய பழக்கம் சேர்க்கப்பட்டது',
+          toastEntryUpdated: 'பதிவு புதுப்பிக்கப்பட்டது',
+          toastEntryAdded: 'பதிவு சேர்க்கப்பட்டது',
+          toastGoalUpdated: 'இலக்கு புதுப்பிக்கப்பட்டது',
+          toastGoalAdded: 'புதிய இலக்கு சேர்க்கப்பட்டது',
+          toastSettingsSaved: 'அமைப்புகள் சேமிக்கப்பட்டன',
+          toastJsonDownloaded: 'JSON காப்புப்பிரதி பதிவிறக்கப்பட்டது',
+          toastImported: 'காப்புப்பிரதி வெற்றிகரமாக இறக்குமதி செய்யப்பட்டது',
+          toastInvalidJson: 'இறக்குமதி தோல்வி — தவறான JSON கோப்பு',
+          toastSampleRestored: 'மாதிரி தரவு மீட்டமைக்கப்பட்டது',
+          toastCleared: 'அனைத்து பதிவுகளும் நீக்கப்பட்டன',
+          toastCsvExported: 'CSV ஏற்றுமதி செய்யப்பட்டது',
+          toastNoTxExport: 'ஏற்றுமதி செய்யப் பதிவுகள் இல்லை',
+          toastDeleted: 'நீக்கப்பட்டது:',
+          toastInstalled: 'Monthly Tracker நிறுவப்பட்டது!',
+          toastAllExist: 'அனைத்து பழக்கங்களும் இந்த மாதத்தில் ஏற்கனவே உள்ளன',
+          toastCopied: 'நகலெடுக்கப்பட்டது:',
+          toastSavedTo: 'சேமிக்கப்பட்டது:',
+          cats: {
+            All: 'அனைத்தும்',
+            Health: 'ஆரோக்கியம்', Focus: 'கவனம்', Mindfulness: 'மன அமைதி', Learning: 'கற்றல்', Lifestyle: 'வாழ்க்கை முறை',
+            Career: 'தொழில்', Finance: 'நிதி', Personal: 'தனிப்பட்டவை',
+            Housing: 'வீட்டு வாடகை', Groceries: 'மளிகை', Dining: 'உணவு', Transport: 'போக்குவரத்து',
+            Utilities: 'பில்கள்', Subscriptions: 'சந்தாக்கள்', Other: 'மற்றவை',
+            Salary: 'சம்பளம்', Freelance: 'ஃப்ரீலான்ஸ்', Bonus: 'போனஸ்', 'Other Income': 'மற்ற வருமானம்'
+          },
+          priorities: { High: 'உயர்', Medium: 'நடுத்தர', Low: 'குறைவு' }
+        }
+      };
+
+      function getLang() {
+        const l = state?.settings?.language;
+        return I18N[l] ? l : 'tanglish';
+      }
+
+      function t(key) {
+        const dict = I18N[getLang()];
+        return dict[key] !== undefined ? dict[key] : (I18N.en[key] ?? key);
+      }
+
+      function tCat(name) {
+        const dict = I18N[getLang()];
+        return dict.cats?.[name] || I18N.en.cats?.[name] || name;
+      }
+
+      function tPrio(name) {
+        const dict = I18N[getLang()];
+        return dict.priorities?.[name] || name;
+      }
+
 
       // ============================================================
       // Date & Formatting Utilities
@@ -589,6 +1220,7 @@
         return {
           version: 1,
           settings: {
+            language: 'tanglish',
             currency: 'INR',
             monthlyBudget: 55000,
             categoryBudgets: {
@@ -618,6 +1250,7 @@
           if (raw) {
             const parsed = JSON.parse(raw);
             if (parsed && parsed.months && parsed.settings) {
+              if (!parsed.settings.language) parsed.settings.language = 'tanglish';
               return parsed;
             }
           }
@@ -637,7 +1270,7 @@
         }
         const ind = document.getElementById('save-indicator');
         if (ind) {
-          ind.innerHTML = `<span class="w-1.5 h-1.5 rounded-full" style="background-color: var(--success);"></span>Saved locally`;
+          ind.innerHTML = `<span class="w-1.5 h-1.5 rounded-full" style="background-color: var(--success);"></span>${escapeHtml(t('savedLocally'))}`;
         }
       }
 
@@ -829,7 +1462,7 @@
         if (options.undo) {
           const btn = document.createElement('button');
           btn.type = 'button';
-          btn.textContent = 'Undo';
+          btn.textContent = t('undo');
           btn.className = 'ml-1 px-2 py-0.5 rounded-md font-semibold cursor-pointer shrink-0';
           btn.style.cssText = 'background: color-mix(in srgb, var(--primary) 15%, transparent); color: var(--primary);';
           btn.addEventListener('click', () => {
@@ -892,7 +1525,7 @@
         const barW = Math.max(5, slot * 0.62);
 
         if (maxH === 0) {
-          return `<div class="h-[195px] flex items-center justify-center text-xs text-[var(--muted-foreground)]">Add habits to visualize your daily consistency.</div>`;
+          return `<div class="h-[195px] flex items-center justify-center text-xs text-[var(--muted-foreground)]">${escapeHtml(t('noHabitsChart'))}</div>`;
         }
 
         const gridLines = [0, 0.5, 1].map(frac => {
@@ -938,7 +1571,7 @@
       function renderExpenseDonutSVG(stats) {
         const entries = Object.entries(stats.byCategory).sort((a, b) => b[1] - a[1]);
         if (entries.length === 0 || stats.expense <= 0) {
-          return `<div class="h-[195px] flex items-center justify-center text-xs text-[var(--muted-foreground)]">No expenses logged for ${escapeHtml(formatMonthLabel(ui.currentMonth))} yet.</div>`;
+          return `<div class="h-[195px] flex items-center justify-center text-xs text-[var(--muted-foreground)]">${escapeHtml(t('noExpensesYet'))} ${escapeHtml(formatMonthLabel(ui.currentMonth))}</div>`;
         }
 
         const size = 168;
@@ -971,7 +1604,7 @@
                     class="w-full flex items-center justify-between gap-2 text-xs py-1 px-1.5 rounded-lg surface-hover transition-colors cursor-pointer text-left">
               <span class="flex items-center gap-2 min-w-0">
                 <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: ${getCategoryColor(cat, 'expense')};"></span>
-                <span class="truncate text-[var(--foreground)]">${escapeHtml(cat)}</span>
+                <span class="truncate text-[var(--foreground)]">${escapeHtml(tCat(cat))}</span>
               </span>
               <span class="tabular-nums text-[var(--muted-foreground)] shrink-0">${pct}% · <strong class="text-[var(--foreground)]">${escapeHtml(formatMoney(amt))}</strong></span>
             </button>
@@ -986,13 +1619,13 @@
                 ${slices}
               </svg>
               <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                <span class="text-xs text-[var(--muted-foreground)]">Total</span>
+                <span class="text-xs text-[var(--muted-foreground)]">${escapeHtml(t('total'))}</span>
                 <span class="text-sm font-bold tabular-nums text-[var(--foreground)]">${escapeHtml(formatMoney(stats.expense))}</span>
               </div>
             </div>
             <div class="flex-1 w-full min-w-0 space-y-0.5">
               ${legend}
-              ${entries.length > 6 ? `<p class="text-xs text-[var(--muted-foreground)] px-1.5 pt-1">+${entries.length - 6} more categories</p>` : ''}
+              ${entries.length > 6 ? `<p class="text-xs text-[var(--muted-foreground)] px-1.5 pt-1">+${entries.length - 6} ${escapeHtml(t('moreCategories'))}</p>` : ''}
             </div>
           </div>
         `;
@@ -1072,7 +1705,7 @@
       // ============================================================
       function renderOverview(stats, md) {
         const checkDay = ui.currentMonth === TODAY_KEY ? TODAY_DAY : Math.min(stats.numDays, 1);
-        const dayLabel = ui.currentMonth === TODAY_KEY ? 'Today' : `${SHORT_MONTH_NAMES[parseMonthKey(ui.currentMonth).monthIdx]} ${checkDay}`;
+        const dayLabel = ui.currentMonth === TODAY_KEY ? t('today') : `${SHORT_MONTH_NAMES[parseMonthKey(ui.currentMonth).monthIdx]} ${checkDay}`;
         const budgetColor = stats.budgetPct > 100 ? 'var(--error)' : (stats.budgetPct >= 80 ? 'var(--warning)' : 'var(--primary)');
 
         const recentTx = [...md.transactions]
@@ -1089,20 +1722,20 @@
             <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4" aria-label="Monthly summary metrics">
               <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 flex flex-col justify-between gap-2">
                 <div class="flex items-center justify-between gap-2">
-                  <span class="text-xs font-medium text-[var(--muted-foreground)]">Habit Consistency</span>
+                  <span class="text-xs font-medium text-[var(--muted-foreground)]">${escapeHtml(t('habitConsistency'))}</span>
                   <span class="w-7 h-7 rounded-lg flex items-center justify-center shrink-0" style="background: color-mix(in srgb, var(--chart-2) 15%, transparent); color: var(--chart-2);">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
                   </span>
                 </div>
                 <div>
                   <div class="text-2xl font-bold tabular-nums tracking-tight">${stats.habitRate}%</div>
-                  <div class="text-xs text-[var(--muted-foreground)] tabular-nums mt-0.5">${stats.totalChecks} check-ins · best ${stats.bestStreak}d streak</div>
+                  <div class="text-xs text-[var(--muted-foreground)] tabular-nums mt-0.5">${stats.totalChecks} ${escapeHtml(t('checkIns'))} · ${escapeHtml(t('bestStreak'))} ${stats.bestStreak}${escapeHtml(t('streakShort'))}</div>
                 </div>
               </div>
 
               <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 flex flex-col justify-between gap-2">
                 <div class="flex items-center justify-between gap-2">
-                  <span class="text-xs font-medium text-[var(--muted-foreground)]">Monthly Spending</span>
+                  <span class="text-xs font-medium text-[var(--muted-foreground)]">${escapeHtml(t('monthlySpending'))}</span>
                   <span class="w-7 h-7 rounded-lg flex items-center justify-center shrink-0 text-sm font-bold" style="background: color-mix(in srgb, var(--warning) 15%, transparent); color: var(--warning);" aria-hidden="true">
                     ${escapeHtml((CURRENCIES[state.settings.currency] || CURRENCIES.INR).symbol)}
                   </span>
@@ -1112,13 +1745,13 @@
                   <div class="w-full h-1.5 rounded-full overflow-hidden surface-muted">
                     <div class="h-full rounded-full transition-all duration-300" style="width: ${Math.min(100, stats.budgetPct)}%; background-color: ${budgetColor};"></div>
                   </div>
-                  <div class="text-xs text-[var(--muted-foreground)] tabular-nums">${stats.budget > 0 ? `${stats.budgetPct}% of ${escapeHtml(formatMoney(stats.budget))}` : 'No budget set'}</div>
+                  <div class="text-xs text-[var(--muted-foreground)] tabular-nums">${stats.budget > 0 ? `${stats.budgetPct}% ${escapeHtml(t('ofWord'))} ${escapeHtml(formatMoney(stats.budget))}` : escapeHtml(t('noBudgetSet'))}</div>
                 </div>
               </div>
 
               <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 flex flex-col justify-between gap-2">
                 <div class="flex items-center justify-between gap-2">
-                  <span class="text-xs font-medium text-[var(--muted-foreground)]">Net Cash Flow</span>
+                  <span class="text-xs font-medium text-[var(--muted-foreground)]">${escapeHtml(t('netCashFlow'))}</span>
                   <span class="w-7 h-7 rounded-lg flex items-center justify-center shrink-0" style="background: color-mix(in srgb, ${stats.net >= 0 ? 'var(--success)' : 'var(--error)'} 15%, transparent); color: ${stats.net >= 0 ? 'var(--success)' : 'var(--error)'};">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
                       ${stats.net >= 0
@@ -1131,13 +1764,13 @@
                   <div class="text-2xl font-bold tabular-nums tracking-tight truncate" style="color: ${stats.net >= 0 ? 'var(--success)' : 'var(--error)'};">
                     ${stats.net >= 0 ? '+' : ''}${escapeHtml(formatMoney(stats.net))}
                   </div>
-                  <div class="text-xs text-[var(--muted-foreground)] tabular-nums mt-0.5">Income ${escapeHtml(formatMoney(stats.income))}</div>
+                  <div class="text-xs text-[var(--muted-foreground)] tabular-nums mt-0.5">${escapeHtml(t('incomeWord'))} ${escapeHtml(formatMoney(stats.income))}</div>
                 </div>
               </div>
 
               <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 flex flex-col justify-between gap-2">
                 <div class="flex items-center justify-between gap-2">
-                  <span class="text-xs font-medium text-[var(--muted-foreground)]">Goals Progress</span>
+                  <span class="text-xs font-medium text-[var(--muted-foreground)]">${escapeHtml(t('goalsProgress'))}</span>
                   <span class="w-7 h-7 rounded-lg flex items-center justify-center shrink-0" style="background: color-mix(in srgb, var(--primary) 15%, transparent); color: var(--primary);">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
                   </span>
@@ -1147,7 +1780,7 @@
                   <div class="w-full h-1.5 rounded-full overflow-hidden surface-muted">
                     <div class="h-full rounded-full transition-all duration-300" style="width: ${stats.avgGoalProgress}%; background-color: var(--primary);"></div>
                   </div>
-                  <div class="text-xs text-[var(--muted-foreground)] tabular-nums">${stats.completedGoals} of ${stats.totalGoals} completed</div>
+                  <div class="text-xs text-[var(--muted-foreground)] tabular-nums">${stats.completedGoals} / ${stats.totalGoals} ${escapeHtml(t('completed'))}</div>
                 </div>
               </div>
             </section>
@@ -1157,10 +1790,10 @@
               <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 sm:p-5 space-y-3 min-w-0">
                 <div class="flex items-center justify-between gap-2">
                   <div>
-                    <h2 class="text-sm font-semibold">Daily Habit Activity</h2>
-                    <p class="text-xs text-[var(--muted-foreground)]">Completion rate across ${escapeHtml(formatMonthLabel(ui.currentMonth))}</p>
+                    <h2 class="text-sm font-semibold">${escapeHtml(t('dailyHabitActivity'))}</h2>
+                    <p class="text-xs text-[var(--muted-foreground)]">${escapeHtml(t('completionRateAcross'))} ${escapeHtml(formatMonthLabel(ui.currentMonth))}</p>
                   </div>
-                  <button type="button" data-goto="habits" class="text-xs font-semibold cursor-pointer hover:underline" style="color: var(--link);">Open Grid</button>
+                  <button type="button" data-goto="habits" class="text-xs font-semibold cursor-pointer hover:underline" style="color: var(--link);">${escapeHtml(t('openGrid'))}</button>
                 </div>
                 ${renderHabitBarChartSVG(stats)}
               </div>
@@ -1168,10 +1801,10 @@
               <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 sm:p-5 space-y-3 min-w-0">
                 <div class="flex items-center justify-between gap-2">
                   <div>
-                    <h2 class="text-sm font-semibold">Spending by Category</h2>
-                    <p class="text-xs text-[var(--muted-foreground)]">Click a category to inspect transactions</p>
+                    <h2 class="text-sm font-semibold">${escapeHtml(t('spendingByCategory'))}</h2>
+                    <p class="text-xs text-[var(--muted-foreground)]">${escapeHtml(t('clickCatInspect'))}</p>
                   </div>
-                  <button type="button" data-goto="expenses" class="text-xs font-semibold cursor-pointer hover:underline" style="color: var(--link);">All Expenses</button>
+                  <button type="button" data-goto="expenses" class="text-xs font-semibold cursor-pointer hover:underline" style="color: var(--link);">${escapeHtml(t('allExpenses'))}</button>
                 </div>
                 ${renderExpenseDonutSVG(stats)}
               </div>
@@ -1183,15 +1816,15 @@
               <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 sm:p-5 space-y-3 min-w-0">
                 <div class="flex items-center justify-between gap-2">
                   <div>
-                    <h2 class="text-sm font-semibold">${escapeHtml(dayLabel)} Check-in</h2>
-                    <p class="text-xs text-[var(--muted-foreground)]">Tap to mark habits complete</p>
+                    <h2 class="text-sm font-semibold">${escapeHtml(dayLabel)} ${escapeHtml(t('checkinSuffix'))}</h2>
+                    <p class="text-xs text-[var(--muted-foreground)]">${escapeHtml(t('tapMarkComplete'))}</p>
                   </div>
-                  <button type="button" data-action="add-habit" class="text-xs font-semibold cursor-pointer hover:underline" style="color: var(--link);">+ Habit</button>
+                  <button type="button" data-action="add-habit" class="text-xs font-semibold cursor-pointer hover:underline" style="color: var(--link);">${escapeHtml(t('addHabitBtn'))}</button>
                 </div>
                 ${md.habits.length === 0 ? `
                   <div class="py-6 text-center space-y-2.5">
-                    <p class="text-xs text-[var(--muted-foreground)]">No habits for this month yet.</p>
-                    ${hasPrevMonthHabits() ? `<button type="button" data-action="copy-prev-habits" class="px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer border border-[var(--border)] surface-hover">Copy from ${escapeHtml(formatMonthLabel(shiftMonth(ui.currentMonth, -1)))}</button>` : ''}
+                    <p class="text-xs text-[var(--muted-foreground)]">${escapeHtml(t('noHabitsMonth'))}</p>
+                    ${hasPrevMonthHabits() ? `<button type="button" data-action="copy-prev-habits" class="px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer border border-[var(--border)] surface-hover">${escapeHtml(t('copyFrom'))} ${escapeHtml(formatMonthLabel(shiftMonth(ui.currentMonth, -1)))}</button>` : ''}
                   </div>
                 ` : `
                   <ul class="space-y-1.5">
@@ -1222,15 +1855,15 @@
               <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 sm:p-5 space-y-3 min-w-0">
                 <div class="flex items-center justify-between gap-2">
                   <div>
-                    <h2 class="text-sm font-semibold">Monthly Goals</h2>
-                    <p class="text-xs text-[var(--muted-foreground)]">${stats.completedGoals} / ${stats.totalGoals} completed</p>
+                    <h2 class="text-sm font-semibold">${escapeHtml(t('monthlyGoals'))}</h2>
+                    <p class="text-xs text-[var(--muted-foreground)]">${stats.completedGoals} / ${stats.totalGoals} ${escapeHtml(t('completed'))}</p>
                   </div>
-                  <button type="button" data-goto="goals" class="text-xs font-semibold cursor-pointer hover:underline" style="color: var(--link);">Manage</button>
+                  <button type="button" data-goto="goals" class="text-xs font-semibold cursor-pointer hover:underline" style="color: var(--link);">${escapeHtml(t('manage'))}</button>
                 </div>
                 ${activeGoals.length === 0 ? `
                   <div class="py-6 text-center space-y-2">
-                    <p class="text-xs text-[var(--muted-foreground)]">Set 2–4 meaningful goals for this month.</p>
-                    <button type="button" data-action="add-goal" class="px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer border border-[var(--border)] surface-hover">+ Add Goal</button>
+                    <p class="text-xs text-[var(--muted-foreground)]">${escapeHtml(t('goalsHint'))}</p>
+                    <button type="button" data-action="add-goal" class="px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer border border-[var(--border)] surface-hover">${escapeHtml(t('addGoalBtn'))}</button>
                   </div>
                 ` : `
                   <ul class="space-y-3">
@@ -1256,15 +1889,15 @@
               <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 sm:p-5 space-y-3 min-w-0">
                 <div class="flex items-center justify-between gap-2">
                   <div>
-                    <h2 class="text-sm font-semibold">Recent Entries</h2>
-                    <p class="text-xs text-[var(--muted-foreground)]">Latest income &amp; expenses</p>
+                    <h2 class="text-sm font-semibold">${escapeHtml(t('recentEntries'))}</h2>
+                    <p class="text-xs text-[var(--muted-foreground)]">${escapeHtml(t('latestIncExp'))}</p>
                   </div>
-                  <button type="button" data-action="add-tx" class="text-xs font-semibold cursor-pointer hover:underline" style="color: var(--link);">+ Entry</button>
+                  <button type="button" data-action="add-tx" class="text-xs font-semibold cursor-pointer hover:underline" style="color: var(--link);">${escapeHtml(t('addEntryBtn'))}</button>
                 </div>
                 ${recentTx.length === 0 ? `
                   <div class="py-6 text-center space-y-2">
-                    <p class="text-xs text-[var(--muted-foreground)]">No transactions logged yet.</p>
-                    <button type="button" data-action="add-tx" class="px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer border border-[var(--border)] surface-hover">+ Add Entry</button>
+                    <p class="text-xs text-[var(--muted-foreground)]">${escapeHtml(t('noTxYet'))}</p>
+                    <button type="button" data-action="add-tx" class="px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer border border-[var(--border)] surface-hover">${escapeHtml(t('addEntryFull'))}</button>
                   </div>
                 ` : `
                   <ul class="divide-y divide-[var(--card-border)]">
@@ -1274,7 +1907,7 @@
                           <span class="w-2 h-2 rounded-full shrink-0" style="background-color: ${getCategoryColor(t.category, t.type)};"></span>
                           <div class="min-w-0">
                             <div class="font-medium truncate">${escapeHtml(t.description)}</div>
-                            <div class="text-xs text-[var(--muted-foreground)] truncate">${escapeHtml(t.category)} · ${escapeHtml(formatShortDate(t.date))}</div>
+                            <div class="text-xs text-[var(--muted-foreground)] truncate">${escapeHtml(tCat(t.category))} · ${escapeHtml(formatShortDate(t.date))}</div>
                           </div>
                         </div>
                         <span class="font-semibold tabular-nums shrink-0" style="color: ${t.type === 'income' ? 'var(--success)' : 'var(--foreground)'};">
@@ -1344,7 +1977,7 @@
                     <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: ${h.color || 'var(--primary)'};"></span>
                     <div class="min-w-0">
                       <div class="text-xs font-semibold truncate">${escapeHtml(h.name)}</div>
-                      <div class="text-xs text-[var(--muted-foreground)] tabular-nums">${escapeHtml(h.category)} · ${streak.current}d streak</div>
+                      <div class="text-xs text-[var(--muted-foreground)] tabular-nums">${escapeHtml(tCat(h.category))} · ${streak.current}${escapeHtml(t('streakShort'))}</div>
                     </div>
                   </div>
                   <div class="flex items-center gap-0.5 opacity-80 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity shrink-0">
@@ -1398,7 +2031,7 @@
                   <span class="w-3 h-3 rounded-full shrink-0" style="background-color: ${h.color || 'var(--primary)'};"></span>
                   <div class="min-w-0">
                     <h3 class="text-sm font-semibold truncate">${escapeHtml(h.name)}</h3>
-                    <p class="text-xs text-[var(--muted-foreground)]">${escapeHtml(h.category)} · Streak ${streak.current}d · Best ${streak.best}d</p>
+                    <p class="text-xs text-[var(--muted-foreground)]">${escapeHtml(tCat(h.category))} · ${escapeHtml(t('streakWord'))} ${streak.current}d · ${escapeHtml(t('bestWord'))} ${streak.best}d</p>
                   </div>
                 </div>
                 <div class="flex items-center gap-1 shrink-0">
@@ -1415,7 +2048,7 @@
 
               <div class="space-y-1.5">
                 <div class="flex items-center justify-between text-xs tabular-nums">
-                  <span class="text-[var(--muted-foreground)]">Monthly target: ${doneCount} / ${target} days</span>
+                  <span class="text-[var(--muted-foreground)]">${escapeHtml(t('monthlyTarget'))} ${doneCount} / ${target} ${escapeHtml(t('daysWord'))}</span>
                   <span class="font-semibold">${pct}%</span>
                 </div>
                 <div class="w-full h-1.5 rounded-full overflow-hidden surface-muted">
@@ -1424,14 +2057,14 @@
               </div>
 
               <div class="space-y-1.5">
-                <div class="text-xs text-[var(--muted-foreground)]">Last ${strip.length} days (tap any day)</div>
+                <div class="text-xs text-[var(--muted-foreground)]">${escapeHtml(t('lastDaysPrefix'))} ${strip.length} ${escapeHtml(t('lastDaysSuffix'))}</div>
                 <div class="flex items-center gap-1.5">${strip.join('')}</div>
               </div>
 
               <button type="button" data-toggle-habit="${escapeHtml(h.id)}" data-day="${activeDay}"
                       class="w-full py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${isTodayDone ? 'border border-[var(--border)] text-[var(--foreground)] surface-muted' : ''}"
                       style="${isTodayDone ? '' : `background-color: ${h.color || 'var(--primary)'}; color: var(--primary-foreground);`}">
-                ${isTodayDone ? `✓ Completed for Day ${activeDay}` : `Mark Day ${activeDay} Complete`}
+                ${isTodayDone ? `${t('completedDay')} ${activeDay}` : `${t('markDayDone')} ${activeDay} ${t('markDaySuffix')}`}
               </button>
             </div>
           `;
@@ -1446,30 +2079,30 @@
                   const active = ui.habitCategoryFilter === cat;
                   return `<button type="button" data-habit-cat="${escapeHtml(cat)}"
                     class="px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors cursor-pointer ${active ? 'border-transparent' : 'border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] surface-hover'}"
-                    style="${active ? 'background-color: var(--primary); color: var(--primary-foreground);' : ''}">${escapeHtml(cat)}</button>`;
+                    style="${active ? 'background-color: var(--primary); color: var(--primary-foreground);' : ''}">${escapeHtml(tCat(cat))}</button>`;
                 }).join('')}
               </div>
 
               <div class="flex items-center justify-between sm:justify-end gap-2">
                 <div class="inline-flex p-0.5 rounded-lg border border-[var(--border)] bg-[var(--card)]">
                   <button type="button" data-habit-view="grid"
-                          class="px-2.5 py-1.5 rounded-md text-xs font-medium cursor-pointer transition-colors ${ui.habitViewMode === 'grid' ? 'surface-muted text-[var(--foreground)]' : 'text-[var(--muted-foreground)]'}">Grid</button>
+                          class="px-2.5 py-1.5 rounded-md text-xs font-medium cursor-pointer transition-colors ${ui.habitViewMode === 'grid' ? 'surface-muted text-[var(--foreground)]' : 'text-[var(--muted-foreground)]'}">${escapeHtml(t('gridView'))}</button>
                   <button type="button" data-habit-view="cards"
-                          class="px-2.5 py-1.5 rounded-md text-xs font-medium cursor-pointer transition-colors ${ui.habitViewMode === 'cards' ? 'surface-muted text-[var(--foreground)]' : 'text-[var(--muted-foreground)]'}">Cards</button>
+                          class="px-2.5 py-1.5 rounded-md text-xs font-medium cursor-pointer transition-colors ${ui.habitViewMode === 'cards' ? 'surface-muted text-[var(--foreground)]' : 'text-[var(--muted-foreground)]'}">${escapeHtml(t('cardsView'))}</button>
                 </div>
                 <button type="button" data-action="add-habit"
                         class="px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer hover:opacity-90 transition-opacity"
-                        style="background-color: var(--primary); color: var(--primary-foreground);">+ Add Habit</button>
+                        style="background-color: var(--primary); color: var(--primary-foreground);">${escapeHtml(t('addHabitFull'))}</button>
               </div>
             </div>
 
             ${filteredHabits.length === 0 ? `
               <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-10 text-center space-y-3">
-                <p class="text-sm font-medium">No habits found for ${escapeHtml(formatMonthLabel(ui.currentMonth))}</p>
-                <p class="text-xs text-[var(--muted-foreground)]">Start tracking daily routines, or copy your setup from last month.</p>
+                <p class="text-sm font-medium">${escapeHtml(t('noHabitsFound'))} ${escapeHtml(formatMonthLabel(ui.currentMonth))}</p>
+                <p class="text-xs text-[var(--muted-foreground)]">${escapeHtml(t('startHabitsHint'))}</p>
                 <div class="flex items-center justify-center gap-2 flex-wrap pt-1">
-                  <button type="button" data-action="add-habit" class="px-3.5 py-2 rounded-xl text-xs font-semibold cursor-pointer" style="background-color: var(--primary); color: var(--primary-foreground);">+ Add Habit</button>
-                  ${hasPrevMonthHabits() ? `<button type="button" data-action="copy-prev-habits" class="px-3.5 py-2 rounded-xl text-xs font-semibold cursor-pointer border border-[var(--border)] surface-hover">Copy from ${escapeHtml(formatMonthLabel(shiftMonth(ui.currentMonth, -1)))}</button>` : ''}
+                  <button type="button" data-action="add-habit" class="px-3.5 py-2 rounded-xl text-xs font-semibold cursor-pointer" style="background-color: var(--primary); color: var(--primary-foreground);">${escapeHtml(t('addHabitFull'))}</button>
+                  ${hasPrevMonthHabits() ? `<button type="button" data-action="copy-prev-habits" class="px-3.5 py-2 rounded-xl text-xs font-semibold cursor-pointer border border-[var(--border)] surface-hover">${escapeHtml(t('copyFrom'))} ${escapeHtml(formatMonthLabel(shiftMonth(ui.currentMonth, -1)))}</button>` : ''}
                 </div>
               </div>
             ` : (ui.habitViewMode === 'grid' ? `
@@ -1478,9 +2111,9 @@
                   <table class="w-full border-collapse">
                     <thead>
                       <tr>
-                        <th class="sticky-col-header pl-4 pr-3 py-2 text-left text-xs font-semibold text-[var(--muted-foreground)] border-r border-[var(--card-border)]">Habit</th>
+                        <th class="sticky-col-header pl-4 pr-3 py-2 text-left text-xs font-semibold text-[var(--muted-foreground)] border-r border-[var(--card-border)]">${escapeHtml(t('colHabit'))}</th>
                         ${dayHeaders.join('')}
-                        <th class="pl-3 pr-4 py-2 text-right text-xs font-semibold text-[var(--muted-foreground)] border-l border-[var(--card-border)] whitespace-nowrap">Goal</th>
+                        <th class="pl-3 pr-4 py-2 text-right text-xs font-semibold text-[var(--muted-foreground)] border-l border-[var(--card-border)] whitespace-nowrap">${escapeHtml(t('colGoal'))}</th>
                       </tr>
                     </thead>
                     <tbody>${gridRows}</tbody>
@@ -1525,7 +2158,7 @@
                 <div class="flex items-center justify-between gap-2 text-xs mb-1">
                   <span class="flex items-center gap-2 font-medium min-w-0">
                     <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: ${getCategoryColor(cat, 'expense')};"></span>
-                    <span class="truncate">${escapeHtml(cat)}</span>
+                    <span class="truncate">${escapeHtml(tCat(cat))}</span>
                   </span>
                   <span class="tabular-nums text-[var(--muted-foreground)] shrink-0">
                     <strong class="text-[var(--foreground)]">${escapeHtml(formatMoney(spent))}</strong>${cap > 0 ? ` / ${escapeHtml(formatMoney(cap))}` : ''}
@@ -1545,24 +2178,24 @@
             <!-- Summary Cards -->
             <section class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
               <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4">
-                <div class="text-xs font-medium text-[var(--muted-foreground)]">Total Income</div>
+                <div class="text-xs font-medium text-[var(--muted-foreground)]">${escapeHtml(t('totalIncome'))}</div>
                 <div class="text-2xl font-bold tabular-nums mt-1" style="color: var(--success);">+${escapeHtml(formatMoney(stats.income))}</div>
-                <div class="text-xs text-[var(--muted-foreground)] mt-0.5 tabular-nums">${md.transactions.filter(t => t.type === 'income').length} entries</div>
+                <div class="text-xs text-[var(--muted-foreground)] mt-0.5 tabular-nums">${md.transactions.filter(t => t.type === 'income').length} ${escapeHtml(t('entriesWord'))}</div>
               </div>
               <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4">
-                <div class="text-xs font-medium text-[var(--muted-foreground)]">Total Expenses</div>
+                <div class="text-xs font-medium text-[var(--muted-foreground)]">${escapeHtml(t('totalExpenses'))}</div>
                 <div class="text-2xl font-bold tabular-nums mt-1">${escapeHtml(formatMoney(stats.expense))}</div>
-                <div class="text-xs text-[var(--muted-foreground)] mt-0.5 tabular-nums">${md.transactions.filter(t => t.type === 'expense').length} entries</div>
+                <div class="text-xs text-[var(--muted-foreground)] mt-0.5 tabular-nums">${md.transactions.filter(t => t.type === 'expense').length} ${escapeHtml(t('entriesWord'))}</div>
               </div>
               <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4">
                 <div class="flex items-center justify-between gap-2">
-                  <span class="text-xs font-medium text-[var(--muted-foreground)]">Remaining Budget</span>
-                  <button type="button" data-action="open-settings" class="text-xs font-medium cursor-pointer hover:underline" style="color: var(--link);">Edit</button>
+                  <span class="text-xs font-medium text-[var(--muted-foreground)]">${escapeHtml(t('remainingBudget'))}</span>
+                  <button type="button" data-action="open-settings" class="text-xs font-medium cursor-pointer hover:underline" style="color: var(--link);">${escapeHtml(t('edit'))}</button>
                 </div>
                 <div class="text-2xl font-bold tabular-nums mt-1" style="color: ${stats.remainingBudget < 0 ? 'var(--error)' : 'var(--foreground)'};">
                   ${escapeHtml(formatMoney(stats.remainingBudget))}
                 </div>
-                <div class="text-xs text-[var(--muted-foreground)] mt-0.5 tabular-nums">of ${escapeHtml(formatMoney(stats.budget))} budget (${stats.budgetPct}% used)</div>
+                <div class="text-xs text-[var(--muted-foreground)] mt-0.5 tabular-nums">${escapeHtml(formatMoney(stats.budget))} · ${stats.budgetPct}% ${escapeHtml(t('budgetUsed'))}</div>
               </div>
             </section>
 
@@ -1571,12 +2204,12 @@
               <div class="lg:col-span-3 rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 sm:p-5 space-y-2.5 min-w-0">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <h2 class="text-sm font-semibold">Cumulative Spending vs Budget Pace</h2>
-                    <p class="text-xs text-[var(--muted-foreground)]">Dashed line shows even daily budget pace</p>
+                    <h2 class="text-sm font-semibold">${escapeHtml(t('cumSpendPace'))}</h2>
+                    <p class="text-xs text-[var(--muted-foreground)]">${escapeHtml(t('paceHint'))}</p>
                   </div>
                   <div class="flex items-center gap-3 text-xs text-[var(--muted-foreground)]">
-                    <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-0.5 rounded-full" style="background-color: ${stats.budget > 0 && stats.expense > stats.budget ? 'var(--error)' : 'var(--primary)'};"></span>Actual</span>
-                    <span class="inline-flex items-center gap-1.5"><span class="w-3 border-t border-dashed border-[var(--muted-foreground)]"></span>Pace</span>
+                    <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-0.5 rounded-full" style="background-color: ${stats.budget > 0 && stats.expense > stats.budget ? 'var(--error)' : 'var(--primary)'};"></span>${escapeHtml(t('actual'))}</span>
+                    <span class="inline-flex items-center gap-1.5"><span class="w-3 border-t border-dashed border-[var(--muted-foreground)]"></span>${escapeHtml(t('pace'))}</span>
                   </div>
                 </div>
                 ${renderBudgetPaceSVG(stats)}
@@ -1584,10 +2217,10 @@
 
               <div class="lg:col-span-2 rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 sm:p-5 space-y-2 min-w-0">
                 <div class="flex items-center justify-between gap-2">
-                  <h2 class="text-sm font-semibold">By Category</h2>
-                  ${ui.txCategoryFilter !== 'All' ? `<button type="button" data-tx-cat-pick="All" class="text-xs font-medium cursor-pointer" style="color: var(--link);">Clear</button>` : ''}
+                  <h2 class="text-sm font-semibold">${escapeHtml(t('byCategory'))}</h2>
+                  ${ui.txCategoryFilter !== 'All' ? `<button type="button" data-tx-cat-pick="All" class="text-xs font-medium cursor-pointer" style="color: var(--link);">${escapeHtml(t('clear'))}</button>` : ''}
                 </div>
-                ${budgetRows ? `<div class="space-y-1 max-h-[200px] overflow-y-auto thin-scroll pr-1">${budgetRows}</div>` : `<p class="text-xs text-[var(--muted-foreground)] py-8 text-center">Add an expense to see category progress.</p>`}
+                ${budgetRows ? `<div class="space-y-1 max-h-[200px] overflow-y-auto thin-scroll pr-1">${budgetRows}</div>` : `<p class="text-xs text-[var(--muted-foreground)] py-8 text-center">${escapeHtml(t('addExpCatHint'))}</p>`}
               </div>
             </section>
 
@@ -1596,7 +2229,7 @@
               <div class="p-3.5 sm:p-4 border-b border-[var(--card-border)] flex flex-col gap-3">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                   <div class="inline-flex p-0.5 rounded-lg border border-[var(--border)] surface-muted">
-                    ${[['all', 'All'], ['expense', 'Expenses'], ['income', 'Income']].map(([val, lbl]) => `
+                    ${[['all', t('filterAll')], ['expense', t('filterExpenses')], ['income', t('filterIncome')]].map(([val, lbl]) => `
                       <button type="button" data-tx-type="${val}"
                               class="px-3 py-1.5 rounded-md text-xs font-medium cursor-pointer transition-colors ${ui.txTypeFilter === val ? 'bg-[var(--card)] text-[var(--foreground)] shadow-sm' : 'text-[var(--muted-foreground)]'}">${lbl}</button>
                     `).join('')}
@@ -1609,32 +2242,32 @@
                     </button>
                     <button type="button" data-action="add-tx"
                             class="px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer hover:opacity-90 transition-opacity"
-                            style="background-color: var(--primary); color: var(--primary-foreground);">+ Add Entry</button>
+                            style="background-color: var(--primary); color: var(--primary-foreground);">${escapeHtml(t('addEntryFull'))}</button>
                   </div>
                 </div>
 
                 <div class="flex flex-col sm:flex-row gap-2">
                   <div class="relative flex-1 min-w-0">
                     <svg class="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--muted-foreground)] pointer-events-none" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-                    <input id="tx-search-input" type="search" value="${escapeHtml(ui.txSearch)}" placeholder="Search description, category, or notes…"
+                    <input id="tx-search-input" type="search" value="${escapeHtml(ui.txSearch)}" placeholder="${escapeHtml(t('searchPlaceholder'))}"
                            class="w-full pl-8 pr-3 py-2 rounded-lg border text-xs" />
                   </div>
                   <select id="tx-cat-select" aria-label="Filter by category" class="px-3 py-2 rounded-lg border text-xs sm:w-[155px]">
-                    ${usedCategories.map(c => `<option value="${escapeHtml(c)}" ${ui.txCategoryFilter === c ? 'selected' : ''}>${escapeHtml(c === 'All' ? 'All categories' : c)}</option>`).join('')}
+                    ${usedCategories.map(c => `<option value="${escapeHtml(c)}" ${ui.txCategoryFilter === c ? 'selected' : ''}>${escapeHtml(c === 'All' ? t('allCategories') : tCat(c))}</option>`).join('')}
                   </select>
                   <select id="tx-sort-select" aria-label="Sort transactions" class="px-3 py-2 rounded-lg border text-xs sm:w-[155px]">
-                    <option value="date-desc" ${ui.txSort === 'date-desc' ? 'selected' : ''}>Newest first</option>
-                    <option value="date-asc" ${ui.txSort === 'date-asc' ? 'selected' : ''}>Oldest first</option>
-                    <option value="amt-desc" ${ui.txSort === 'amt-desc' ? 'selected' : ''}>Highest amount</option>
-                    <option value="amt-asc" ${ui.txSort === 'amt-asc' ? 'selected' : ''}>Lowest amount</option>
+                    <option value="date-desc" ${ui.txSort === 'date-desc' ? 'selected' : ''}>${escapeHtml(t('sortNewest'))}</option>
+                    <option value="date-asc" ${ui.txSort === 'date-asc' ? 'selected' : ''}>${escapeHtml(t('sortOldest'))}</option>
+                    <option value="amt-desc" ${ui.txSort === 'amt-desc' ? 'selected' : ''}>${escapeHtml(t('sortHighAmt'))}</option>
+                    <option value="amt-asc" ${ui.txSort === 'amt-asc' ? 'selected' : ''}>${escapeHtml(t('sortLowAmt'))}</option>
                   </select>
                 </div>
               </div>
 
               ${filtered.length === 0 ? `
                 <div class="p-10 text-center space-y-2">
-                  <p class="text-sm font-medium">No matching transactions</p>
-                  <p class="text-xs text-[var(--muted-foreground)]">Try adjusting filters or add your first entry for ${escapeHtml(formatMonthLabel(ui.currentMonth))}.</p>
+                  <p class="text-sm font-medium">${escapeHtml(t('noMatchTx'))}</p>
+                  <p class="text-xs text-[var(--muted-foreground)]">${escapeHtml(t('adjustFilterHint'))} ${escapeHtml(formatMonthLabel(ui.currentMonth))}</p>
                 </div>
               ` : `
                 <!-- Desktop table -->
@@ -1642,36 +2275,36 @@
                   <table class="w-full text-xs">
                     <thead>
                       <tr class="text-left text-[var(--muted-foreground)] border-b border-[var(--card-border)]">
-                        <th class="px-4 py-2.5 font-medium">Date</th>
-                        <th class="px-4 py-2.5 font-medium">Description</th>
-                        <th class="px-4 py-2.5 font-medium">Category</th>
-                        <th class="px-4 py-2.5 font-medium text-right">Amount</th>
-                        <th class="px-4 py-2.5 font-medium text-right w-[90px]">Actions</th>
+                        <th class="px-4 py-2.5 font-medium">${escapeHtml(t('colDate'))}</th>
+                        <th class="px-4 py-2.5 font-medium">${escapeHtml(t('colDesc'))}</th>
+                        <th class="px-4 py-2.5 font-medium">${escapeHtml(t('colCategory'))}</th>
+                        <th class="px-4 py-2.5 font-medium text-right">${escapeHtml(t('colAmount'))}</th>
+                        <th class="px-4 py-2.5 font-medium text-right w-[90px]">${escapeHtml(t('colActions'))}</th>
                       </tr>
                     </thead>
                     <tbody class="divide-y divide-[var(--card-border)]">
-                      ${filtered.map(t => `
+                      ${filtered.map(tx => `
                         <tr class="surface-hover transition-colors">
-                          <td class="px-4 py-3 tabular-nums text-[var(--muted-foreground)] whitespace-nowrap">${escapeHtml(formatShortDate(t.date))}</td>
+                          <td class="px-4 py-3 tabular-nums text-[var(--muted-foreground)] whitespace-nowrap">${escapeHtml(formatShortDate(tx.date))}</td>
                           <td class="px-4 py-3">
-                            <div class="font-medium">${escapeHtml(t.description)}</div>
-                            ${t.notes ? `<div class="text-xs text-[var(--muted-foreground)]">${escapeHtml(t.notes)}</div>` : ''}
+                            <div class="font-medium">${escapeHtml(tx.description)}</div>
+                            ${tx.notes ? `<div class="text-xs text-[var(--muted-foreground)]">${escapeHtml(tx.notes)}</div>` : ''}
                           </td>
                           <td class="px-4 py-3 whitespace-nowrap">
                             <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-xs surface-muted">
-                              <span class="w-1.5 h-1.5 rounded-full" style="background-color: ${getCategoryColor(t.category, t.type)};"></span>
-                              ${escapeHtml(t.category)}
+                              <span class="w-1.5 h-1.5 rounded-full" style="background-color: ${getCategoryColor(tx.category, tx.type)};"></span>
+                              ${escapeHtml(tCat(tx.category))}
                             </span>
                           </td>
-                          <td class="px-4 py-3 text-right font-semibold tabular-nums whitespace-nowrap" style="color: ${t.type === 'income' ? 'var(--success)' : 'var(--foreground)'};">
-                            ${t.type === 'income' ? '+' : '-'}${escapeHtml(formatMoney(t.amount, true))}
+                          <td class="px-4 py-3 text-right font-semibold tabular-nums whitespace-nowrap" style="color: ${tx.type === 'income' ? 'var(--success)' : 'var(--foreground)'};">
+                            ${tx.type === 'income' ? '+' : '-'}${escapeHtml(formatMoney(tx.amount, true))}
                           </td>
                           <td class="px-4 py-3 text-right whitespace-nowrap">
-                            <button type="button" data-edit-tx="${escapeHtml(t.id)}" aria-label="Edit transaction"
+                            <button type="button" data-edit-tx="${escapeHtml(tx.id)}" aria-label="Edit transaction"
                                     class="p-1.5 rounded-md text-[var(--muted-foreground)] hover:text-[var(--foreground)] surface-hover cursor-pointer">
                               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
                             </button>
-                            <button type="button" data-delete-tx="${escapeHtml(t.id)}" aria-label="Delete transaction"
+                            <button type="button" data-delete-tx="${escapeHtml(tx.id)}" aria-label="Delete transaction"
                                     class="p-1.5 rounded-md text-[var(--muted-foreground)] hover:text-[var(--error)] surface-hover cursor-pointer">
                               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
                             </button>
@@ -1684,25 +2317,25 @@
 
                 <!-- Mobile list -->
                 <ul class="sm:hidden divide-y divide-[var(--card-border)]">
-                  ${filtered.map(t => `
+                  ${filtered.map(tx => `
                     <li class="p-3.5 space-y-2">
                       <div class="flex items-start justify-between gap-2">
                         <div class="min-w-0">
-                          <div class="text-xs font-semibold truncate">${escapeHtml(t.description)}</div>
+                          <div class="text-xs font-semibold truncate">${escapeHtml(tx.description)}</div>
                           <div class="text-xs text-[var(--muted-foreground)] mt-0.5 flex items-center gap-1.5 flex-wrap">
-                            <span class="w-1.5 h-1.5 rounded-full inline-block" style="background-color: ${getCategoryColor(t.category, t.type)};"></span>
-                            <span>${escapeHtml(t.category)}</span>
+                            <span class="w-1.5 h-1.5 rounded-full inline-block" style="background-color: ${getCategoryColor(tx.category, tx.type)};"></span>
+                            <span>${escapeHtml(tCat(tx.category))}</span>
                             <span>·</span>
-                            <span class="tabular-nums">${escapeHtml(formatShortDate(t.date))}</span>
+                            <span class="tabular-nums">${escapeHtml(formatShortDate(tx.date))}</span>
                           </div>
                         </div>
-                        <span class="text-xs font-bold tabular-nums shrink-0" style="color: ${t.type === 'income' ? 'var(--success)' : 'var(--foreground)'};">
-                          ${t.type === 'income' ? '+' : '-'}${escapeHtml(formatMoney(t.amount))}
+                        <span class="text-xs font-bold tabular-nums shrink-0" style="color: ${tx.type === 'income' ? 'var(--success)' : 'var(--foreground)'};">
+                          ${tx.type === 'income' ? '+' : '-'}${escapeHtml(formatMoney(tx.amount))}
                         </span>
                       </div>
                       <div class="flex items-center justify-end gap-2">
-                        <button type="button" data-edit-tx="${escapeHtml(t.id)}" class="text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">Edit</button>
-                        <button type="button" data-delete-tx="${escapeHtml(t.id)}" class="text-xs text-[var(--error)] cursor-pointer">Delete</button>
+                        <button type="button" data-edit-tx="${escapeHtml(tx.id)}" class="text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">${escapeHtml(t('edit'))}</button>
+                        <button type="button" data-delete-tx="${escapeHtml(tx.id)}" class="text-xs text-[var(--error)] cursor-pointer">${escapeHtml(t('delete'))}</button>
                       </div>
                     </li>
                   `).join('')}
@@ -1733,33 +2366,33 @@
             <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div class="space-y-1.5 flex-1 min-w-0">
                 <div class="flex items-center gap-2 text-xs text-[var(--muted-foreground)]">
-                  <span>Monthly Goal Completion</span>
+                  <span>${escapeHtml(t('monthlyGoalCompletion'))}</span>
                   <span class="tabular-nums font-semibold text-[var(--foreground)]">${stats.avgGoalProgress}%</span>
                 </div>
                 <div class="w-full max-w-md h-2 rounded-full overflow-hidden surface-muted">
                   <div class="h-full rounded-full transition-all duration-300" style="width: ${stats.avgGoalProgress}%; background-color: ${stats.avgGoalProgress >= 100 ? 'var(--success)' : 'var(--primary)'};"></div>
                 </div>
-                <p class="text-xs text-[var(--muted-foreground)] tabular-nums">${stats.completedGoals} of ${stats.totalGoals} goals finished in ${escapeHtml(formatMonthLabel(ui.currentMonth))}</p>
+                <p class="text-xs text-[var(--muted-foreground)] tabular-nums">${stats.completedGoals} / ${stats.totalGoals} ${escapeHtml(t('goalsFinishedIn'))} ${escapeHtml(formatMonthLabel(ui.currentMonth))}</p>
               </div>
 
               <div class="flex items-center justify-between sm:justify-end gap-2 flex-wrap">
                 <div class="inline-flex p-0.5 rounded-lg border border-[var(--border)] surface-muted">
-                  ${[['all', 'All'], ['active', 'In Progress'], ['done', 'Completed']].map(([val, lbl]) => `
+                  ${[['all', t('filterAll')], ['active', t('inProgress')], ['done', t('filterCompleted')]].map(([val, lbl]) => `
                     <button type="button" data-goal-filter="${val}"
                             class="px-3 py-1.5 rounded-md text-xs font-medium cursor-pointer transition-colors ${ui.goalFilter === val ? 'bg-[var(--card)] text-[var(--foreground)] shadow-sm' : 'text-[var(--muted-foreground)]'}">${lbl}</button>
                   `).join('')}
                 </div>
                 <button type="button" data-action="add-goal"
                         class="px-3.5 py-2 rounded-lg text-xs font-semibold cursor-pointer hover:opacity-90 transition-opacity"
-                        style="background-color: var(--primary); color: var(--primary-foreground);">+ Add Goal</button>
+                        style="background-color: var(--primary); color: var(--primary-foreground);">${escapeHtml(t('addGoalBtn'))}</button>
               </div>
             </div>
 
             ${filtered.length === 0 ? `
               <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-10 text-center space-y-2.5">
-                <p class="text-sm font-medium">No goals in this view</p>
-                <p class="text-xs text-[var(--muted-foreground)]">Break big ambitions into measurable monthly goals and milestones.</p>
-                <button type="button" data-action="add-goal" class="mt-1 px-3.5 py-2 rounded-xl text-xs font-semibold cursor-pointer" style="background-color: var(--primary); color: var(--primary-foreground);">+ Add Goal</button>
+                <p class="text-sm font-medium">${escapeHtml(t('noGoalsView'))}</p>
+                <p class="text-xs text-[var(--muted-foreground)]">${escapeHtml(t('goalsBreakHint'))}</p>
+                <button type="button" data-action="add-goal" class="mt-1 px-3.5 py-2 rounded-xl text-xs font-semibold cursor-pointer" style="background-color: var(--primary); color: var(--primary-foreground);">${escapeHtml(t('addGoalBtn'))}</button>
               </div>
             ` : `
               <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -1772,9 +2405,9 @@
                       <div class="flex items-start justify-between gap-3">
                         <div class="min-w-0 space-y-1">
                           <div class="flex items-center gap-2 flex-wrap">
-                            <span class="px-2 py-0.5 rounded-full text-xs surface-muted text-[var(--foreground)]">${escapeHtml(g.category || 'Personal')}</span>
-                            <span class="text-xs font-medium" style="color: ${pColor};">${escapeHtml(g.priority || 'Medium')}</span>
-                            ${g.dueDate ? `<span class="text-xs text-[var(--muted-foreground)] tabular-nums">Due ${escapeHtml(formatShortDate(g.dueDate))}</span>` : ''}
+                            <span class="px-2 py-0.5 rounded-full text-xs surface-muted text-[var(--foreground)]">${escapeHtml(tCat(g.category || 'Personal'))}</span>
+                            <span class="text-xs font-medium" style="color: ${pColor};">${escapeHtml(tPrio(g.priority || 'Medium'))}</span>
+                            ${g.dueDate ? `<span class="text-xs text-[var(--muted-foreground)] tabular-nums">${escapeHtml(t('due'))} ${escapeHtml(formatShortDate(g.dueDate))}</span>` : ''}
                           </div>
                           <h3 class="text-sm font-semibold ${pct >= 100 ? 'line-through text-[var(--muted-foreground)]' : ''}">${escapeHtml(g.title)}</h3>
                           ${g.description ? `<p class="text-xs text-[var(--muted-foreground)]">${escapeHtml(g.description)}</p>` : ''}
@@ -1793,7 +2426,7 @@
 
                       <div class="space-y-1.5">
                         <div class="flex items-center justify-between text-xs tabular-nums">
-                          <span class="text-[var(--muted-foreground)]">${hasMilestones ? `${g.milestones.filter(m => m.done).length} of ${g.milestones.length} milestones` : 'Progress slider'}</span>
+                          <span class="text-[var(--muted-foreground)]">${hasMilestones ? `${g.milestones.filter(m => m.done).length} / ${g.milestones.length} ${escapeHtml(t('milestonesOf'))}` : escapeHtml(t('progressSlider'))}</span>
                           <span data-goal-pct-label="${escapeHtml(g.id)}" class="font-bold" style="color: ${pct >= 100 ? 'var(--success)' : 'var(--foreground)'};">${pct}%</span>
                         </div>
                         ${hasMilestones ? `
@@ -1829,9 +2462,9 @@
                         ` : ''}
 
                         <form data-add-milestone-form="${escapeHtml(g.id)}" class="flex items-center gap-2 pt-1">
-                          <input type="text" name="milestone" placeholder="Add a milestone…" required
+                          <input type="text" name="milestone" placeholder="${escapeHtml(t('addMilestonePh'))}" required
                                  class="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg border text-xs" />
-                          <button type="submit" class="px-2.5 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] surface-hover cursor-pointer shrink-0">Add</button>
+                          <button type="submit" class="px-2.5 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] surface-hover cursor-pointer shrink-0">${escapeHtml(t('addBtn'))}</button>
                         </form>
                       </div>
                     </article>
@@ -1850,7 +2483,7 @@
         openModal(`
           <div class="p-5 space-y-4">
             <div class="flex items-center justify-between">
-              <h2 class="text-base font-semibold">Quick Add to ${escapeHtml(formatMonthLabel(ui.currentMonth))}</h2>
+              <h2 class="text-base font-semibold">${escapeHtml(t('quickAddTitle'))} ${escapeHtml(formatMonthLabel(ui.currentMonth))}</h2>
               <button type="button" data-close-modal aria-label="Close" class="p-1.5 rounded-lg text-[var(--muted-foreground)] surface-hover cursor-pointer">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
               </button>
@@ -1860,22 +2493,22 @@
                 <div class="w-8 h-8 rounded-lg flex items-center justify-center mb-2" style="background: color-mix(in srgb, var(--chart-2) 16%, transparent); color: var(--chart-2);">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
                 </div>
-                <div class="text-xs font-semibold">New Habit</div>
-                <div class="text-xs text-[var(--muted-foreground)]">Daily routine check-in</div>
+                <div class="text-xs font-semibold">${escapeHtml(t('qaHabit'))}</div>
+                <div class="text-xs text-[var(--muted-foreground)]">${escapeHtml(t('qaHabitSub'))}</div>
               </button>
               <button type="button" data-qa="tx" class="p-4 rounded-xl border border-[var(--border)] surface-hover text-left space-y-1 cursor-pointer transition-colors">
                 <div class="w-8 h-8 rounded-lg flex items-center justify-center mb-2" style="background: color-mix(in srgb, var(--warning) 16%, transparent); color: var(--warning);">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/></svg>
                 </div>
-                <div class="text-xs font-semibold">Income / Expense</div>
-                <div class="text-xs text-[var(--muted-foreground)]">Log a ledger entry</div>
+                <div class="text-xs font-semibold">${escapeHtml(t('qaTx'))}</div>
+                <div class="text-xs text-[var(--muted-foreground)]">${escapeHtml(t('qaTxSub'))}</div>
               </button>
               <button type="button" data-qa="goal" class="p-4 rounded-xl border border-[var(--border)] surface-hover text-left space-y-1 cursor-pointer transition-colors">
                 <div class="w-8 h-8 rounded-lg flex items-center justify-center mb-2" style="background: color-mix(in srgb, var(--primary) 16%, transparent); color: var(--primary);">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
                 </div>
-                <div class="text-xs font-semibold">Monthly Goal</div>
-                <div class="text-xs text-[var(--muted-foreground)]">Target with milestones</div>
+                <div class="text-xs font-semibold">${escapeHtml(t('qaGoal'))}</div>
+                <div class="text-xs text-[var(--muted-foreground)]">${escapeHtml(t('qaGoalSub'))}</div>
               </button>
             </div>
           </div>
@@ -1901,34 +2534,34 @@
         openModal(`
           <form id="habit-form" class="p-5 space-y-4">
             <div class="flex items-center justify-between">
-              <h2 class="text-base font-semibold">${existing ? 'Edit Habit' : 'Add Habit'}</h2>
+              <h2 class="text-base font-semibold">${escapeHtml(existing ? t('editHabit') : t('addHabitTitle'))}</h2>
               <button type="button" data-close-modal aria-label="Close" class="p-1.5 rounded-lg text-[var(--muted-foreground)] surface-hover cursor-pointer">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
               </button>
             </div>
 
             <div class="space-y-1">
-              <label for="habit-name" class="text-xs font-medium text-[var(--muted-foreground)]">Habit Name</label>
+              <label for="habit-name" class="text-xs font-medium text-[var(--muted-foreground)]">${escapeHtml(t('habitName'))}</label>
               <input id="habit-name" name="name" type="text" required maxlength="60" value="${escapeHtml(existing?.name || '')}"
-                     placeholder="e.g., Walk 8,000 steps" class="w-full px-3 py-2 rounded-lg border text-sm" />
+                     placeholder="${escapeHtml(t('habitNamePh'))}" class="w-full px-3 py-2 rounded-lg border text-sm" />
             </div>
 
             <div class="grid grid-cols-2 gap-3">
               <div class="space-y-1">
-                <label for="habit-cat" class="text-xs font-medium text-[var(--muted-foreground)]">Category</label>
+                <label for="habit-cat" class="text-xs font-medium text-[var(--muted-foreground)]">${escapeHtml(t('colCategory'))}</label>
                 <select id="habit-cat" name="category" class="w-full px-3 py-2 rounded-lg border text-sm">
-                  ${HABIT_CATEGORIES.map(c => `<option value="${c}" ${(existing?.category || 'Health') === c ? 'selected' : ''}>${c}</option>`).join('')}
+                  ${HABIT_CATEGORIES.map(c => `<option value="${c}" ${(existing?.category || 'Health') === c ? 'selected' : ''}>${escapeHtml(tCat(c))}</option>`).join('')}
                 </select>
               </div>
               <div class="space-y-1">
-                <label for="habit-target" class="text-xs font-medium text-[var(--muted-foreground)]">Target Days / Month</label>
+                <label for="habit-target" class="text-xs font-medium text-[var(--muted-foreground)]">${escapeHtml(t('targetDaysMonth'))}</label>
                 <input id="habit-target" name="target" type="number" min="1" max="${maxDays}" required
                        value="${existing?.target || Math.min(25, maxDays)}" class="w-full px-3 py-2 rounded-lg border text-sm tabular-nums" />
               </div>
             </div>
 
             <div class="space-y-1.5">
-              <span class="text-xs font-medium text-[var(--muted-foreground)]">Accent Color</span>
+              <span class="text-xs font-medium text-[var(--muted-foreground)]">${escapeHtml(t('accentColor'))}</span>
               <div class="flex items-center gap-2.5">
                 ${CHART_COLORS.map((col, idx) => `
                   <label class="cursor-pointer">
@@ -1941,9 +2574,9 @@
             </div>
 
             <div class="flex items-center justify-end gap-2 pt-2 border-t border-[var(--card-border)]">
-              <button type="button" data-close-modal class="px-3.5 py-2 rounded-xl text-xs font-medium border border-[var(--border)] surface-hover cursor-pointer">Cancel</button>
+              <button type="button" data-close-modal class="px-3.5 py-2 rounded-xl text-xs font-medium border border-[var(--border)] surface-hover cursor-pointer">${escapeHtml(t('cancel'))}</button>
               <button type="submit" class="px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer hover:opacity-90"
-                      style="background-color: var(--primary); color: var(--primary-foreground);">${existing ? 'Save Changes' : 'Create Habit'}</button>
+                      style="background-color: var(--primary); color: var(--primary-foreground);">${escapeHtml(existing ? t('saveChanges') : t('createHabit'))}</button>
             </div>
           </form>
         `, (el) => {
@@ -1962,10 +2595,10 @@
               existing.category = category;
               existing.target = target;
               existing.color = color;
-              showToast('Habit updated');
+              showToast(t('toastHabitUpdated'));
             } else {
               md.habits.push({ id: uid('h'), name, category, target, color, days: {} });
-              showToast('Habit added');
+              showToast(t('toastHabitAdded'));
             }
             saveState();
             closeModal();
@@ -1984,13 +2617,13 @@
 
         function catOptions(type, selected) {
           const list = type === 'income' ? INCOME_CATEGORIES : EXPENSE_CATEGORIES;
-          return list.map(c => `<option value="${escapeHtml(c.name)}" ${selected === c.name ? 'selected' : ''}>${escapeHtml(c.name)}</option>`).join('');
+          return list.map(c => `<option value="${escapeHtml(c.name)}" ${selected === c.name ? 'selected' : ''}>${escapeHtml(tCat(c.name))}</option>`).join('');
         }
 
         openModal(`
           <form id="tx-form" class="p-5 space-y-4">
             <div class="flex items-center justify-between">
-              <h2 class="text-base font-semibold">${existing ? 'Edit Entry' : 'Log Income or Expense'}</h2>
+              <h2 class="text-base font-semibold">${escapeHtml(existing ? t('editEntry') : t('logEntryTitle'))}</h2>
               <button type="button" data-close-modal aria-label="Close" class="p-1.5 rounded-lg text-[var(--muted-foreground)] surface-hover cursor-pointer">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
               </button>
@@ -1999,49 +2632,49 @@
             <div class="grid grid-cols-2 gap-1 p-1 rounded-xl border border-[var(--border)] surface-muted">
               <label class="cursor-pointer">
                 <input type="radio" name="type" value="expense" ${defaultType === 'expense' ? 'checked' : ''} class="sr-only peer" />
-                <span class="block text-center py-2 rounded-lg text-xs font-semibold text-[var(--muted-foreground)] peer-checked:bg-[var(--card)] peer-checked:text-[var(--foreground)] peer-checked:shadow-sm transition-all">Expense</span>
+                <span class="block text-center py-2 rounded-lg text-xs font-semibold text-[var(--muted-foreground)] peer-checked:bg-[var(--card)] peer-checked:text-[var(--foreground)] peer-checked:shadow-sm transition-all">${escapeHtml(t('expense'))}</span>
               </label>
               <label class="cursor-pointer">
                 <input type="radio" name="type" value="income" ${defaultType === 'income' ? 'checked' : ''} class="sr-only peer" />
-                <span class="block text-center py-2 rounded-lg text-xs font-semibold text-[var(--muted-foreground)] peer-checked:bg-[var(--card)] peer-checked:text-[var(--success)] peer-checked:shadow-sm transition-all">Income</span>
+                <span class="block text-center py-2 rounded-lg text-xs font-semibold text-[var(--muted-foreground)] peer-checked:bg-[var(--card)] peer-checked:text-[var(--success)] peer-checked:shadow-sm transition-all">${escapeHtml(t('income'))}</span>
               </label>
             </div>
 
             <div class="grid grid-cols-2 gap-3">
               <div class="space-y-1">
-                <label for="tx-amount" class="text-xs font-medium text-[var(--muted-foreground)]">Amount (${escapeHtml((CURRENCIES[state.settings.currency] || CURRENCIES.INR).symbol)})</label>
+                <label for="tx-amount" class="text-xs font-medium text-[var(--muted-foreground)]">${escapeHtml(t('amount'))} (${escapeHtml((CURRENCIES[state.settings.currency] || CURRENCIES.INR).symbol)})</label>
                 <input id="tx-amount" name="amount" type="number" step="0.01" min="0.01" required
                        value="${existing ? existing.amount : ''}" placeholder="0" class="w-full px-3 py-2 rounded-lg border text-sm tabular-nums" />
               </div>
               <div class="space-y-1">
-                <label for="tx-date" class="text-xs font-medium text-[var(--muted-foreground)]">Date</label>
+                <label for="tx-date" class="text-xs font-medium text-[var(--muted-foreground)]">${escapeHtml(t('colDate'))}</label>
                 <input id="tx-date" name="date" type="date" required value="${escapeHtml(defaultDate)}" class="w-full px-3 py-2 rounded-lg border text-sm tabular-nums" />
               </div>
             </div>
 
             <div class="space-y-1">
-              <label for="tx-desc" class="text-xs font-medium text-[var(--muted-foreground)]">Description</label>
+              <label for="tx-desc" class="text-xs font-medium text-[var(--muted-foreground)]">${escapeHtml(t('description'))}</label>
               <input id="tx-desc" name="description" type="text" required maxlength="80"
-                     value="${escapeHtml(existing?.description || '')}" placeholder="e.g., Weekly groceries" class="w-full px-3 py-2 rounded-lg border text-sm" />
+                     value="${escapeHtml(existing?.description || '')}" placeholder="${escapeHtml(t('descPh'))}" class="w-full px-3 py-2 rounded-lg border text-sm" />
             </div>
 
             <div class="space-y-1">
-              <label for="tx-cat" class="text-xs font-medium text-[var(--muted-foreground)]">Category</label>
+              <label for="tx-cat" class="text-xs font-medium text-[var(--muted-foreground)]">${escapeHtml(t('colCategory'))}</label>
               <select id="tx-cat" name="category" class="w-full px-3 py-2 rounded-lg border text-sm">
                 ${catOptions(defaultType, existing?.category)}
               </select>
             </div>
 
             <div class="space-y-1">
-              <label for="tx-notes" class="text-xs font-medium text-[var(--muted-foreground)]">Notes (optional)</label>
+              <label for="tx-notes" class="text-xs font-medium text-[var(--muted-foreground)]">${escapeHtml(t('notesOpt'))}</label>
               <input id="tx-notes" name="notes" type="text" maxlength="120"
-                     value="${escapeHtml(existing?.notes || '')}" placeholder="Receipt, split info, etc." class="w-full px-3 py-2 rounded-lg border text-sm" />
+                     value="${escapeHtml(existing?.notes || '')}" placeholder="${escapeHtml(t('notesPh'))}" class="w-full px-3 py-2 rounded-lg border text-sm" />
             </div>
 
             <div class="flex items-center justify-end gap-2 pt-2 border-t border-[var(--card-border)]">
-              <button type="button" data-close-modal class="px-3.5 py-2 rounded-xl text-xs font-medium border border-[var(--border)] surface-hover cursor-pointer">Cancel</button>
+              <button type="button" data-close-modal class="px-3.5 py-2 rounded-xl text-xs font-medium border border-[var(--border)] surface-hover cursor-pointer">${escapeHtml(t('cancel'))}</button>
               <button type="submit" class="px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer hover:opacity-90"
-                      style="background-color: var(--primary); color: var(--primary-foreground);">${existing ? 'Save Changes' : 'Add Entry'}</button>
+                      style="background-color: var(--primary); color: var(--primary-foreground);">${escapeHtml(existing ? t('saveChanges') : t('addBtn'))}</button>
             </div>
           </form>
         `, (el) => {
@@ -2073,10 +2706,10 @@
               } else {
                 Object.assign(existing, { type, amount, date, description, category, notes });
               }
-              showToast('Entry updated');
+              showToast(t('toastEntryUpdated'));
             } else {
               targetMd.transactions.push({ id: uid('tx'), type, amount, date, description, category, notes });
-              showToast(targetMonthKey === ui.currentMonth ? 'Entry added' : `Saved to ${formatMonthLabel(targetMonthKey)}`);
+              showToast(targetMonthKey === ui.currentMonth ? t('toastEntryAdded') : `${t('toastSavedTo')} ${formatMonthLabel(targetMonthKey)}`);
             }
             saveState();
             closeModal();
@@ -2093,55 +2726,55 @@
         openModal(`
           <form id="goal-form" class="p-5 space-y-4">
             <div class="flex items-center justify-between">
-              <h2 class="text-base font-semibold">${existing ? 'Edit Goal' : 'Add Monthly Goal'}</h2>
+              <h2 class="text-base font-semibold">${escapeHtml(existing ? t('editGoal') : t('addGoalTitle'))}</h2>
               <button type="button" data-close-modal aria-label="Close" class="p-1.5 rounded-lg text-[var(--muted-foreground)] surface-hover cursor-pointer">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
               </button>
             </div>
 
             <div class="space-y-1">
-              <label for="goal-title" class="text-xs font-medium text-[var(--muted-foreground)]">Goal Title</label>
+              <label for="goal-title" class="text-xs font-medium text-[var(--muted-foreground)]">${escapeHtml(t('goalTitle'))}</label>
               <input id="goal-title" name="title" type="text" required maxlength="80"
-                     value="${escapeHtml(existing?.title || '')}" placeholder="e.g., Ship personal portfolio refresh" class="w-full px-3 py-2 rounded-lg border text-sm" />
+                     value="${escapeHtml(existing?.title || '')}" placeholder="${escapeHtml(t('goalTitlePh'))}" class="w-full px-3 py-2 rounded-lg border text-sm" />
             </div>
 
             <div class="space-y-1">
-              <label for="goal-desc" class="text-xs font-medium text-[var(--muted-foreground)]">Why / Notes (optional)</label>
+              <label for="goal-desc" class="text-xs font-medium text-[var(--muted-foreground)]">${escapeHtml(t('goalNotes'))}</label>
               <textarea id="goal-desc" name="description" rows="2" maxlength="200"
-                        placeholder="Keep it specific and achievable this month…" class="w-full px-3 py-2 rounded-lg border text-sm resize-none">${escapeHtml(existing?.description || '')}</textarea>
+                        placeholder="${escapeHtml(t('goalNotesPh'))}" class="w-full px-3 py-2 rounded-lg border text-sm resize-none">${escapeHtml(existing?.description || '')}</textarea>
             </div>
 
             <div class="grid grid-cols-3 gap-2.5">
               <div class="space-y-1">
-                <label for="goal-cat" class="text-xs font-medium text-[var(--muted-foreground)]">Category</label>
+                <label for="goal-cat" class="text-xs font-medium text-[var(--muted-foreground)]">${escapeHtml(t('colCategory'))}</label>
                 <select id="goal-cat" name="category" class="w-full px-2.5 py-2 rounded-lg border text-xs">
-                  ${GOAL_CATEGORIES.map(c => `<option value="${c}" ${(existing?.category || 'Personal') === c ? 'selected' : ''}>${c}</option>`).join('')}
+                  ${GOAL_CATEGORIES.map(c => `<option value="${c}" ${(existing?.category || 'Personal') === c ? 'selected' : ''}>${escapeHtml(tCat(c))}</option>`).join('')}
                 </select>
               </div>
               <div class="space-y-1">
-                <label for="goal-prio" class="text-xs font-medium text-[var(--muted-foreground)]">Priority</label>
+                <label for="goal-prio" class="text-xs font-medium text-[var(--muted-foreground)]">${escapeHtml(t('priority'))}</label>
                 <select id="goal-prio" name="priority" class="w-full px-2.5 py-2 rounded-lg border text-xs">
-                  ${['High', 'Medium', 'Low'].map(p => `<option value="${p}" ${(existing?.priority || 'Medium') === p ? 'selected' : ''}>${p}</option>`).join('')}
+                  ${['High', 'Medium', 'Low'].map(p => `<option value="${p}" ${(existing?.priority || 'Medium') === p ? 'selected' : ''}>${escapeHtml(tPrio(p))}</option>`).join('')}
                 </select>
               </div>
               <div class="space-y-1">
-                <label for="goal-due" class="text-xs font-medium text-[var(--muted-foreground)]">Due Date</label>
+                <label for="goal-due" class="text-xs font-medium text-[var(--muted-foreground)]">${escapeHtml(t('dueDate'))}</label>
                 <input id="goal-due" name="dueDate" type="date" value="${escapeHtml(defaultDue)}" class="w-full px-2 py-2 rounded-lg border text-xs tabular-nums" />
               </div>
             </div>
 
             ${existing ? '' : `
               <div class="space-y-1">
-                <label for="goal-milestones" class="text-xs font-medium text-[var(--muted-foreground)]">Initial Milestones (one per line, optional)</label>
+                <label for="goal-milestones" class="text-xs font-medium text-[var(--muted-foreground)]">${escapeHtml(t('initMilestones'))}</label>
                 <textarea id="goal-milestones" name="milestones" rows="3"
                           placeholder="Outline plan&#10;Complete first draft&#10;Review &amp; publish" class="w-full px-3 py-2 rounded-lg border text-xs resize-none"></textarea>
               </div>
             `}
 
             <div class="flex items-center justify-end gap-2 pt-2 border-t border-[var(--card-border)]">
-              <button type="button" data-close-modal class="px-3.5 py-2 rounded-xl text-xs font-medium border border-[var(--border)] surface-hover cursor-pointer">Cancel</button>
+              <button type="button" data-close-modal class="px-3.5 py-2 rounded-xl text-xs font-medium border border-[var(--border)] surface-hover cursor-pointer">${escapeHtml(t('cancel'))}</button>
               <button type="submit" class="px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer hover:opacity-90"
-                      style="background-color: var(--primary); color: var(--primary-foreground);">${existing ? 'Save Changes' : 'Create Goal'}</button>
+                      style="background-color: var(--primary); color: var(--primary-foreground);">${escapeHtml(existing ? t('saveChanges') : t('createGoal'))}</button>
             </div>
           </form>
         `, (el) => {
@@ -2158,7 +2791,7 @@
 
             if (existing) {
               Object.assign(existing, { title, description, category, priority, dueDate });
-              showToast('Goal updated');
+              showToast(t('toastGoalUpdated'));
             } else {
               const msRaw = String(fd.get('milestones') || '')
                 .split('\n')
@@ -2175,7 +2808,7 @@
                 progress: 0,
                 milestones: msRaw
               });
-              showToast('Goal added');
+              showToast(t('toastGoalAdded'));
             }
             saveState();
             closeModal();
@@ -2189,10 +2822,10 @@
           <div class="flex items-center justify-between gap-2 text-xs">
             <span class="flex items-center gap-2 min-w-0">
               <span class="w-2 h-2 rounded-full shrink-0" style="background-color: ${c.color};"></span>
-              <span class="truncate">${escapeHtml(c.name)}</span>
+              <span class="truncate">${escapeHtml(tCat(c.name))}</span>
             </span>
             <input type="number" min="0" step="100" data-cat-budget="${escapeHtml(c.name)}"
-                   value="${state.settings.categoryBudgets?.[c.name] ?? ''}" placeholder="No cap"
+                   value="${state.settings.categoryBudgets?.[c.name] ?? ''}" placeholder="${escapeHtml(t('noCap'))}"
                    class="w-28 px-2.5 py-1.5 rounded-lg border text-xs text-right tabular-nums" />
           </div>
         `).join('');
@@ -2200,55 +2833,61 @@
         openModal(`
           <div class="p-5 space-y-5">
             <div class="flex items-center justify-between">
-              <h2 class="text-base font-semibold">Settings &amp; Backup</h2>
+              <h2 class="text-base font-semibold">${escapeHtml(t('settingsTitle'))}</h2>
               <button type="button" data-close-modal aria-label="Close" class="p-1.5 rounded-lg text-[var(--muted-foreground)] surface-hover cursor-pointer">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
               </button>
             </div>
 
             <form id="settings-form" class="space-y-4">
-              <div class="grid grid-cols-2 gap-3">
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div class="space-y-1">
-                  <label for="set-currency" class="text-xs font-medium text-[var(--muted-foreground)]">Currency</label>
+                  <label for="set-language" class="text-xs font-medium text-[var(--muted-foreground)]">${escapeHtml(t('language'))}</label>
+                  <select id="set-language" name="language" class="w-full px-3 py-2 rounded-lg border text-sm">
+                    ${Object.entries(LANG_LABELS).map(([code, lbl]) => `<option value="${code}" ${getLang() === code ? 'selected' : ''}>${escapeHtml(lbl)}</option>`).join('')}
+                  </select>
+                </div>
+                <div class="space-y-1">
+                  <label for="set-currency" class="text-xs font-medium text-[var(--muted-foreground)]">${escapeHtml(t('currency'))}</label>
                   <select id="set-currency" name="currency" class="w-full px-3 py-2 rounded-lg border text-sm">
                     ${Object.entries(CURRENCIES).map(([code, c]) => `<option value="${code}" ${state.settings.currency === code ? 'selected' : ''}>${c.label}</option>`).join('')}
                   </select>
                 </div>
                 <div class="space-y-1">
-                  <label for="set-budget" class="text-xs font-medium text-[var(--muted-foreground)]">Monthly Budget</label>
+                  <label for="set-budget" class="text-xs font-medium text-[var(--muted-foreground)]">${escapeHtml(t('monthlyBudget'))}</label>
                   <input id="set-budget" name="monthlyBudget" type="number" min="0" step="100"
                          value="${state.settings.monthlyBudget || 0}" class="w-full px-3 py-2 rounded-lg border text-sm tabular-nums" />
                 </div>
               </div>
 
               <div class="space-y-2">
-                <div class="text-xs font-medium text-[var(--muted-foreground)]">Category Budget Caps (optional)</div>
+                <div class="text-xs font-medium text-[var(--muted-foreground)]">${escapeHtml(t('catBudgetCaps'))}</div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 p-3 rounded-xl surface-muted">${catInputs}</div>
               </div>
 
               <div class="flex justify-end">
                 <button type="submit" class="px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer hover:opacity-90"
-                        style="background-color: var(--primary); color: var(--primary-foreground);">Save Settings</button>
+                        style="background-color: var(--primary); color: var(--primary-foreground);">${escapeHtml(t('saveSettings'))}</button>
               </div>
             </form>
 
             <div class="pt-4 border-t border-[var(--card-border)] space-y-3">
-              <div class="text-xs font-medium text-[var(--muted-foreground)]">Data Management</div>
+              <div class="text-xs font-medium text-[var(--muted-foreground)]">${escapeHtml(t('dataMgmt'))}</div>
               <div class="flex flex-wrap gap-2">
-                <button type="button" id="btn-export-json" class="px-3 py-2 rounded-lg text-xs font-medium border border-[var(--border)] surface-hover cursor-pointer">Export JSON</button>
+                <button type="button" id="btn-export-json" class="px-3 py-2 rounded-lg text-xs font-medium border border-[var(--border)] surface-hover cursor-pointer">${escapeHtml(t('exportJson'))}</button>
                 <label class="px-3 py-2 rounded-lg text-xs font-medium border border-[var(--border)] surface-hover cursor-pointer">
-                  Import JSON
+                  ${escapeHtml(t('importJson'))}
                   <input id="input-import-json" type="file" accept="application/json" class="hidden" />
                 </label>
-                <button type="button" id="btn-copy-prev" class="px-3 py-2 rounded-lg text-xs font-medium border border-[var(--border)] surface-hover cursor-pointer">Copy Prev Month Habits</button>
+                <button type="button" id="btn-copy-prev" class="px-3 py-2 rounded-lg text-xs font-medium border border-[var(--border)] surface-hover cursor-pointer">${escapeHtml(t('copyPrevHabits'))}</button>
               </div>
               <div class="flex flex-wrap items-center gap-2 pt-1">
-                <button type="button" id="btn-reset-demo" class="px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">Reset Sample Data</button>
-                <button type="button" id="btn-clear-all" class="px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] cursor-pointer" style="color: var(--error);">Clear All Data</button>
+                <button type="button" id="btn-reset-demo" class="px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">${escapeHtml(t('resetDemo'))}</button>
+                <button type="button" id="btn-clear-all" class="px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] cursor-pointer" style="color: var(--error);">${escapeHtml(t('clearAll'))}</button>
                 <span id="confirm-slot" class="hidden flex items-center gap-2 text-xs">
-                  <span class="text-[var(--muted-foreground)]">Sure?</span>
-                  <button type="button" id="btn-confirm-danger" class="px-2.5 py-1 rounded-md font-semibold cursor-pointer" style="background-color: var(--error); color: var(--primary-foreground);">Confirm</button>
-                  <button type="button" id="btn-cancel-danger" class="px-2 py-1 rounded-md surface-hover cursor-pointer">Cancel</button>
+                  <span class="text-[var(--muted-foreground)]">${escapeHtml(t('sure'))}</span>
+                  <button type="button" id="btn-confirm-danger" class="px-2.5 py-1 rounded-md font-semibold cursor-pointer" style="background-color: var(--error); color: var(--primary-foreground);">${escapeHtml(t('confirm'))}</button>
+                  <button type="button" id="btn-cancel-danger" class="px-2 py-1 rounded-md surface-hover cursor-pointer">${escapeHtml(t('cancel'))}</button>
                 </span>
               </div>
             </div>
@@ -2258,6 +2897,7 @@
           el.querySelector('#settings-form').addEventListener('submit', (e) => {
             e.preventDefault();
             const fd = new FormData(e.target);
+            state.settings.language = String(fd.get('language') || 'tanglish');
             state.settings.currency = String(fd.get('currency') || 'INR');
             state.settings.monthlyBudget = Math.max(0, Number(fd.get('monthlyBudget')) || 0);
             const caps = {};
@@ -2269,7 +2909,7 @@
             saveState();
             closeModal();
             render();
-            showToast('Settings saved');
+            showToast(t('toastSettingsSaved'));
           });
 
           el.querySelector('#btn-export-json').addEventListener('click', () => {
@@ -2278,7 +2918,7 @@
               JSON.stringify(state, null, 2),
               'application/json'
             );
-            showToast('JSON backup downloaded');
+            showToast(t('toastJsonDownloaded'));
           });
 
           el.querySelector('#input-import-json').addEventListener('change', (e) => {
@@ -2293,9 +2933,9 @@
                 saveState();
                 closeModal();
                 render();
-                showToast('Backup imported successfully');
+                showToast(t('toastImported'));
               } catch (err) {
-                showToast('Could not import — invalid JSON backup', { tone: 'error' });
+                showToast(t('toastInvalidJson'), { tone: 'error' });
               }
             };
             reader.readAsText(file);
@@ -2324,13 +2964,13 @@
               saveState();
               closeModal();
               render();
-              showToast('Sample data restored');
+              showToast(t('toastSampleRestored'));
             } else if (pendingDanger === 'clear') {
               state.months = { [ui.currentMonth]: { habits: [], transactions: [], goals: [] } };
               saveState();
               closeModal();
               render();
-              showToast('All entries cleared');
+              showToast(t('toastCleared'));
             }
           });
         });
@@ -2370,7 +3010,7 @@
         });
         saveState();
         render();
-        showToast(added > 0 ? `Copied ${added} habit${added > 1 ? 's' : ''} from ${formatMonthLabel(prevKey)}` : 'All habits already exist in this month');
+        showToast(added > 0 ? `${t('toastCopied')} ${added} ${added > 1 ? t('habitP') : t('habitS')} (${formatMonthLabel(prevKey)})` : t('toastAllExist'));
       }
 
       function downloadFile(filename, content, mime) {
@@ -2388,7 +3028,7 @@
       function exportMonthCSV() {
         const md = getMonthData();
         if (md.transactions.length === 0) {
-          showToast('No transactions to export', { tone: 'warning' });
+          showToast(t('toastNoTxExport'), { tone: 'warning' });
           return;
         }
         const header = ['Date', 'Type', 'Category', 'Description', 'Amount', 'Notes'];
@@ -2398,7 +3038,7 @@
           .map(t => [t.date, t.type, t.category, t.description, t.amount, t.notes || '']
             .map(v => `"${String(v).replace(/"/g, '""')}"`).join(','));
         downloadFile(`expenses-${ui.currentMonth}.csv`, [header.join(','), ...rows].join('\n'), 'text/csv;charset=utf-8;');
-        showToast('CSV exported');
+        showToast(t('toastCsvExported'));
       }
 
       function toggleHabitDay(habitId, day, triggerEl) {
@@ -2425,7 +3065,7 @@
         const [removed] = md.habits.splice(idx, 1);
         saveState();
         render();
-        showToast(`Deleted "${removed.name}"`, {
+        showToast(`${t('toastDeleted')} "${removed.name}"`, {
           undo: () => {
             md.habits.splice(idx, 0, removed);
             saveState();
@@ -2441,7 +3081,7 @@
         const [removed] = md.transactions.splice(idx, 1);
         saveState();
         render();
-        showToast(`Deleted "${removed.description}"`, {
+        showToast(`${t('toastDeleted')} "${removed.description}"`, {
           undo: () => {
             md.transactions.splice(idx, 0, removed);
             saveState();
@@ -2457,7 +3097,7 @@
         const [removed] = md.goals.splice(idx, 1);
         saveState();
         render();
-        showToast(`Deleted "${removed.title}"`, {
+        showToast(`${t('toastDeleted')} "${removed.title}"`, {
           undo: () => {
             md.goals.splice(idx, 0, removed);
             saveState();
@@ -2470,6 +3110,22 @@
       // Main Render & Event Binding
       // ============================================================
       function updateChrome(stats, md) {
+        document.documentElement.lang = getLang() === 'ta' ? 'ta' : 'en';
+        document.getElementById('header-title').textContent = t('appTitle');
+        document.getElementById('header-subtitle').textContent = t('appSubtitle');
+        document.getElementById('btn-today-month').textContent = t('today');
+        document.getElementById('quick-add-label').textContent = t('quickAdd');
+        const instLbl = document.getElementById('install-btn-label');
+        if (instLbl) instLbl.textContent = t('install');
+        document.getElementById('nav-label-overview').textContent = t('tabOverview');
+        document.getElementById('nav-label-habits').textContent = t('tabHabits');
+        document.getElementById('nav-label-expenses').textContent = t('tabExpenses');
+        document.getElementById('nav-label-goals').textContent = t('tabGoals');
+        const saveTxt = document.getElementById('save-indicator-text');
+        if (saveTxt) saveTxt.textContent = t('savedLocally');
+        const fNote = document.getElementById('footer-note');
+        if (fNote) fNote.textContent = t('footerNote');
+
         document.getElementById('current-month-label').textContent = formatMonthLabel(ui.currentMonth);
         document.getElementById('currency-badge').textContent = (CURRENCIES[state.settings.currency] || CURRENCIES.INR).symbol;
         const todayBtn = document.getElementById('btn-today-month');
@@ -2480,7 +3136,14 @@
         document.getElementById('nav-badge-goals').textContent = String(md.goals.length);
 
         const plural = (n, s, p) => `${n} ${n === 1 ? s : p}`;
-        document.getElementById('footer-stats').textContent = `${plural(stats.totalHabits, 'habit', 'habits')} · ${plural(md.transactions.length, 'entry', 'entries')} · ${plural(stats.totalGoals, 'goal', 'goals')}`;
+        document.getElementById('footer-stats').textContent = `${plural(stats.totalHabits, t('habitS'), t('habitP'))} · ${plural(md.transactions.length, t('entryS'), t('entryP'))} · ${plural(stats.totalGoals, t('goalS'), t('goalP'))}`;
+
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+          const active = btn.dataset.lang === getLang();
+          btn.style.cssText = active
+            ? 'background-color: var(--primary); color: var(--primary-foreground);'
+            : 'background-color: transparent; color: var(--muted-foreground);';
+        });
 
         document.querySelectorAll('.tab-btn').forEach(btn => {
           const active = btn.dataset.tab === ui.activeTab;
@@ -2725,6 +3388,14 @@
         });
       });
 
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.settings.language = btn.dataset.lang;
+          saveState();
+          render();
+        });
+      });
+
       window.addEventListener('themechange', () => render());
 
       // ============================================================
@@ -2747,7 +3418,7 @@
       window.addEventListener('appinstalled', () => {
         deferredInstallPrompt = null;
         if (installBtn) installBtn.classList.add('hidden');
-        showToast('Monthly Tracker installed!');
+        showToast(t('toastInstalled'));
       });
 
       function openInstallHelpModal() {
@@ -2757,8 +3428,8 @@
               <div class="flex items-center gap-2.5">
                 <img src="./icons/icon-192.png" alt="Monthly Tracker icon" class="w-9 h-9 rounded-xl" />
                 <div>
-                  <h2 class="text-base font-semibold leading-tight">Install Monthly Tracker</h2>
-                  <p class="text-xs text-[var(--muted-foreground)]">Works full-screen &amp; offline on phone or desktop</p>
+                  <h2 class="text-base font-semibold leading-tight">${escapeHtml(t('installTitle'))}</h2>
+                  <p class="text-xs text-[var(--muted-foreground)]">${escapeHtml(t('installSub'))}</p>
                 </div>
               </div>
               <button type="button" data-close-modal aria-label="Close" class="p-1.5 rounded-lg text-[var(--muted-foreground)] surface-hover cursor-pointer">
@@ -2768,23 +3439,23 @@
 
             <div class="space-y-2.5 text-xs">
               <div class="p-3 rounded-xl surface-muted space-y-1">
-                <div class="font-semibold text-[var(--foreground)]">Android (Chrome / Edge)</div>
-                <p class="text-[var(--muted-foreground)]">Open the menu (<strong>⋮</strong>) and tap <strong>Install app</strong> or <strong>Add to Home screen</strong>.</p>
+                <div class="font-semibold text-[var(--foreground)]">${escapeHtml(t('installAndroidTitle'))}</div>
+                <p class="text-[var(--muted-foreground)]">${escapeHtml(t('installAndroidText'))}</p>
               </div>
               <div class="p-3 rounded-xl surface-muted space-y-1">
-                <div class="font-semibold text-[var(--foreground)]">iPhone &amp; iPad (Safari)</div>
-                <p class="text-[var(--muted-foreground)]">Tap the <strong>Share</strong> icon, scroll down, and choose <strong>Add to Home Screen</strong>.</p>
+                <div class="font-semibold text-[var(--foreground)]">${escapeHtml(t('installIosTitle'))}</div>
+                <p class="text-[var(--muted-foreground)]">${escapeHtml(t('installIosText'))}</p>
               </div>
               <div class="p-3 rounded-xl surface-muted space-y-1">
-                <div class="font-semibold text-[var(--foreground)]">Desktop (Chrome / Edge)</div>
-                <p class="text-[var(--muted-foreground)]">Click the <strong>Install</strong> icon in the address bar (or menu → <strong>Save and share → Install</strong>).</p>
+                <div class="font-semibold text-[var(--foreground)]">${escapeHtml(t('installDesktopTitle'))}</div>
+                <p class="text-[var(--muted-foreground)]">${escapeHtml(t('installDesktopText'))}</p>
               </div>
             </div>
 
-            <p class="text-xs text-[var(--muted-foreground)]">Your data stays saved privately on this device. Install requires opening this app from an <strong>https://</strong> URL (or localhost).</p>
+            <p class="text-xs text-[var(--muted-foreground)]">${escapeHtml(t('installFooter'))}</p>
 
             <div class="flex justify-end pt-1">
-              <button type="button" data-close-modal class="px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer" style="background-color: var(--primary); color: var(--primary-foreground);">Got it</button>
+              <button type="button" data-close-modal class="px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer" style="background-color: var(--primary); color: var(--primary-foreground);">${escapeHtml(t('gotIt'))}</button>
             </div>
           </div>
         `, (el) => {
