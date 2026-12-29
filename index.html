@@ -3,73 +3,146 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#111418" media="(prefers-color-scheme: dark)" />
-  <meta name="description" content="Track your daily habits, monthly expenses, budgets, and goals privately and offline." />
+  <meta name="theme-color" content="#101C19" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#F2F6F3" media="(prefers-color-scheme: light)" />
+  <meta name="description" content="SAMORA — Your Life. In Sync. Personal Intelligence &amp; Productivity Platform (AI Edition). Track habits, expenses, goals, journal &amp; private local insights offline. Created by Sammy." />
+  <meta name="author" content="Sammy" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="Monthly" />
-  <title>Monthly Tracker — Habits, Expenses &amp; Goals</title>
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="SAMORA" />
+  <title>SAMORA — Your Life. In Sync.</title>
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232563eb' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='18' rx='3'/%3E%3Cline x1='16' y1='2' x2='16' y2='6'/%3E%3Cline x1='8' y1='2' x2='8' y2='6'/%3E%3Cline x1='3' y1='10' x2='21' y2='10'/%3E%3Cpath d='M8 15l2 2 5-5'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="./icons/samora-mark.svg" />
   <script src="./vendor/tailwindcss.min.js"></script>
+  <script src="./samora-ai.js"></script>
   <style>
-    :root {
-      --background: #f6f7f9;
-      --content: #ffffff;
-      --card: #ffffff;
-      --sidebar: #f0f2f5;
-      --border: #dfe3e8;
-      --card-border: #eceff3;
-      --foreground: #14181f;
-      --muted-foreground: #5c6675;
-      --placeholder: #8a94a3;
-      --primary: #2563eb;
-      --primary-foreground: #ffffff;
-      --secondary: #e9edf3;
-      --secondary-foreground: #1e2430;
-      --accent: #dbeafe;
-      --link: #2563eb;
-      --success: #16a34a;
-      --warning: #d97706;
-      --error: #dc2626;
-      --chart-1: #2563eb;
-      --chart-2: #0d9488;
-      --chart-3: #d97706;
-      --chart-4: #64748b;
-      --chart-5: #e11d48;
-      --chart-6: #0284c7;
+    /* SAMORA Official Design System — Obsidian Emerald */
+    :root, [data-theme="dark"] {
+      --background: #101C19;
+      --content: #142621;
+      --card: #183027;
+      --sidebar: #0D1714;
+      --elevated: #203B31;
+      --border: #294A3D;
+      --card-border: #213D32;
+      --foreground: #F3F7F4;
+      --muted-foreground: #A6B8AE;
+      --placeholder: #708A7E;
+      --primary: #42C99A;
+      --primary-foreground: #081813;
+      --gold: #D6B879;
+      --secondary: #203B31;
+      --secondary-foreground: #F3F7F4;
+      --accent: #1D4537;
+      --link: #5CE0B1;
+      --success: #42C99A;
+      --warning: #D6B879;
+      --error: #F07B7B;
+      --chart-1: #42C99A;
+      --chart-2: #D6B879;
+      --chart-3: #38B2AC;
+      --chart-4: #7FC8F8;
+      --chart-5: #E58C8A;
+      --chart-6: #A7B8F0;
     }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --background: #111418;
-        --content: #171b22;
-        --card: #191e26;
-        --sidebar: #14181f;
-        --border: #2c3440;
-        --card-border: #232a35;
-        --foreground: #eef2f6;
-        --muted-foreground: #96a1b0;
-        --placeholder: #6b7687;
-        --primary: #60a5fa;
-        --primary-foreground: #0b1220;
-        --secondary: #242b36;
-        --secondary-foreground: #e5eaf1;
-        --accent: #1e3a5f;
-        --link: #60a5fa;
-        --success: #4ade80;
-        --warning: #fbbf24;
-        --error: #f87171;
-        --chart-1: #60a5fa;
-        --chart-2: #2dd4bf;
-        --chart-3: #fbbf24;
-        --chart-4: #94a3b8;
-        --chart-5: #fb7185;
-        --chart-6: #38bdf8;
+    [data-theme="light"] {
+      --background: #F2F6F3;
+      --content: #FFFFFF;
+      --card: #FFFFFF;
+      --sidebar: #E8EFEA;
+      --elevated: #E6EFEA;
+      --border: #C9D8D0;
+      --card-border: #DDE7E1;
+      --foreground: #101C19;
+      --muted-foreground: #486157;
+      --placeholder: #7B9489;
+      --primary: #0F8F67;
+      --primary-foreground: #FFFFFF;
+      --gold: #9A7120;
+      --secondary: #E6EFEA;
+      --secondary-foreground: #101C19;
+      --accent: #D7EFE5;
+      --link: #0F8F67;
+      --success: #0F8F67;
+      --warning: #A77416;
+      --error: #C84444;
+      --chart-1: #0F8F67;
+      --chart-2: #A77416;
+      --chart-3: #0D9488;
+      --chart-4: #2B7CB3;
+      --chart-5: #C84444;
+      --chart-6: #5C6BC0;
+    }
+    @media (prefers-color-scheme: light) {
+      [data-theme="auto"] {
+        --background: #F2F6F3;
+        --content: #FFFFFF;
+        --card: #FFFFFF;
+        --sidebar: #E8EFEA;
+        --elevated: #E6EFEA;
+        --border: #C9D8D0;
+        --card-border: #DDE7E1;
+        --foreground: #101C19;
+        --muted-foreground: #486157;
+        --placeholder: #7B9489;
+        --primary: #0F8F67;
+        --primary-foreground: #FFFFFF;
+        --gold: #9A7120;
+        --secondary: #E6EFEA;
+        --secondary-foreground: #101C19;
+        --accent: #D7EFE5;
+        --link: #0F8F67;
+        --success: #0F8F67;
+        --warning: #A77416;
+        --error: #C84444;
+        --chart-1: #0F8F67;
+        --chart-2: #A77416;
+        --chart-3: #0D9488;
+        --chart-4: #2B7CB3;
+        --chart-5: #C84444;
+        --chart-6: #5C6BC0;
       }
+    }
+    .samora-wordmark {
+      letter-spacing: 0.14em;
+      font-weight: 800;
+    }
+    .samora-gold-pill {
+      background: color-mix(in srgb, var(--gold) 18%, transparent);
+      color: var(--gold);
+      border: 1px solid color-mix(in srgb, var(--gold) 38%, transparent);
+    }
+    .samora-elevated {
+      background-color: var(--elevated);
+    }
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #101C19 !important;
+        padding: 0 !important;
+      }
+      header, nav, footer, #toast-root, #modal-root, #chart-tooltip, .no-print {
+        display: none !important;
+      }
+      #app {
+        max-width: 100% !important;
+        padding: 8px 12px !important;
+      }
+      .print-report-sheet {
+        background: #ffffff !important;
+        color: #101C19 !important;
+        border: 1px solid #cbd5e1 !important;
+        box-shadow: none !important;
+      }
+      .print-report-sheet * {
+        color: #101C19 !important;
+        border-color: #d7e2dc !important;
+        background-color: transparent !important;
+      }
+      .print-keep { break-inside: avoid; page-break-inside: avoid; }
     }
     * { box-sizing: border-box; }
     html, body { margin: 0; padding: 0; }
@@ -204,19 +277,13 @@
     <!-- Header -->
     <header class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between pb-4 border-b border-[var(--border)]">
       <div class="flex items-center gap-3 min-w-0">
-        <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 border border-[var(--border)]"
-             style="background: color-mix(in srgb, var(--primary) 14%, transparent); color: var(--primary);">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="3" y="4" width="18" height="18" rx="3" />
-            <line x1="16" y1="2" x2="16" y2="6" />
-            <line x1="8" y1="2" x2="8" y2="6" />
-            <line x1="3" y1="10" x2="21" y2="10" />
-            <path d="M8 15l2 2 5-5" />
-          </svg>
-        </div>
+        <img src="./icons/samora-mark.svg" alt="SAMORA" class="w-10 h-10 rounded-xl shrink-0 border border-[var(--border)] shadow-sm" />
         <div class="min-w-0">
-          <h1 id="header-title" class="text-lg sm:text-xl font-semibold tracking-tight leading-tight truncate">Monthly Tracker</h1>
-          <p id="header-subtitle" class="text-xs text-[var(--muted-foreground)] truncate">Habits, expenses &amp; goals in one calm workspace</p>
+          <div class="flex items-center gap-2 min-w-0">
+            <h1 id="header-title" class="samora-wordmark text-base sm:text-lg leading-tight truncate">SAMORA</h1>
+            <span class="samora-gold-pill px-1.5 py-0.5 rounded-md text-[10px] font-bold tracking-wider uppercase shrink-0">AI</span>
+          </div>
+          <p id="header-subtitle" class="text-xs text-[var(--muted-foreground)] truncate">Your Life. In Sync.</p>
         </div>
       </div>
 
@@ -278,6 +345,11 @@
           <svg class="text-[var(--muted-foreground)] shrink-0" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
 
+        <button id="btn-theme-toggle" type="button" aria-label="Toggle theme" title="Theme"
+                class="inline-flex items-center justify-center p-2 rounded-xl border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] surface-hover transition-colors cursor-pointer">
+          <span id="theme-toggle-icon" class="text-sm leading-none" aria-hidden="true">🌙</span>
+        </button>
+
         <button id="btn-settings" type="button" aria-label="Settings and backup"
                 class="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl border border-[var(--border)] bg-[var(--card)] text-xs font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] surface-hover transition-colors cursor-pointer">
           <span id="currency-badge" class="font-semibold text-[var(--foreground)]">₹</span>
@@ -292,29 +364,33 @@
     <!-- Navigation Tabs -->
     <nav aria-label="Tracker sections" class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
       <div id="tab-strip" class="flex items-center gap-1 p-1 rounded-xl bg-[var(--card)] border border-[var(--border)] overflow-x-auto no-scrollbar whitespace-nowrap w-full sm:w-auto">
-        <button data-tab="overview" type="button" class="tab-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer">
+        <button data-tab="overview" type="button" class="tab-btn inline-flex items-center gap-1.5 px-2.5 lg:px-3 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
           <span id="nav-label-overview">Overview</span>
         </button>
-        <button data-tab="habits" type="button" class="tab-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer">
+        <button data-tab="habits" type="button" class="tab-btn inline-flex items-center gap-1.5 px-2.5 lg:px-3 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
           <span id="nav-label-habits">Habits</span>
           <span id="nav-badge-habits" class="px-1.5 py-0.5 rounded-full text-xs tabular-nums surface-muted text-[var(--muted-foreground)]">0</span>
         </button>
-        <button data-tab="expenses" type="button" class="tab-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer">
+        <button data-tab="expenses" type="button" class="tab-btn inline-flex items-center gap-1.5 px-2.5 lg:px-3 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg>
           <span id="nav-label-expenses">Expenses</span>
           <span id="nav-badge-expenses" class="px-1.5 py-0.5 rounded-full text-xs tabular-nums surface-muted text-[var(--muted-foreground)]">0</span>
         </button>
-        <button data-tab="goals" type="button" class="tab-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer">
+        <button data-tab="goals" type="button" class="tab-btn inline-flex items-center gap-1.5 px-2.5 lg:px-3 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
           <span id="nav-label-goals">Goals</span>
           <span id="nav-badge-goals" class="px-1.5 py-0.5 rounded-full text-xs tabular-nums surface-muted text-[var(--muted-foreground)]">0</span>
         </button>
-        <button data-tab="daily" type="button" class="tab-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer">
+        <button data-tab="daily" type="button" class="tab-btn inline-flex items-center gap-1.5 px-2.5 lg:px-3 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
           <span id="nav-label-daily">Daily</span>
           <span id="nav-badge-daily" class="px-1.5 py-0.5 rounded-full text-xs tabular-nums surface-muted text-[var(--muted-foreground)]">0</span>
+        </button>
+        <button data-tab="ai" type="button" class="tab-btn inline-flex items-center gap-1.5 px-2.5 lg:px-3 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2Z"/></svg>
+          <span id="nav-label-ai">SAMORA AI</span>
         </button>
       </div>
 
@@ -336,8 +412,19 @@
 
     <!-- Subtle footer -->
     <footer class="pt-4 border-t border-[var(--card-border)] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
-      <span id="footer-note">All data stays privately in your browser storage. Use Settings to export JSON/CSV backups anytime.</span>
-      <span id="footer-stats" class="tabular-nums"></span>
+      <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+        <span class="font-semibold text-[var(--foreground)] samora-wordmark">SAMORA</span>
+        <span>·</span>
+        <span id="footer-tagline">Your Life. In Sync.</span>
+        <span>·</span>
+        <span id="footer-creator" style="color: var(--gold);">Created by Sammy</span>
+        <span>·</span>
+        <button id="btn-about" type="button" class="underline underline-offset-2 hover:text-[var(--foreground)] cursor-pointer">About</button>
+      </div>
+      <div class="flex flex-col sm:items-end gap-0.5">
+        <span id="footer-note">All data stays privately in your browser storage. Use Settings to export JSON/CSV backups anytime.</span>
+        <span id="footer-stats" class="tabular-nums"></span>
+      </div>
     </footer>
   </div>
 
@@ -417,8 +504,8 @@
 
       const I18N = {
         en: {
-          appTitle: 'Monthly Tracker',
-          appSubtitle: 'Habits, expenses & goals in one calm workspace',
+          appTitle: 'SAMORA',
+          appSubtitle: 'Your Life. In Sync.',
           today: 'Today',
           quickAdd: 'Quick Add',
           install: 'Install',
@@ -428,7 +515,7 @@
           tabHabits: 'Habits',
           tabExpenses: 'Expenses',
           tabGoals: 'Goals',
-          tabDaily: 'Daily Updates',
+          tabDaily: 'Daily',
           habitConsistency: 'Habit Consistency',
           monthlySpending: 'Monthly Spending',
           netCashFlow: 'Net Cash Flow',
@@ -571,7 +658,7 @@
           clearAll: 'Clear All Data',
           sure: 'Sure?',
           confirm: 'Confirm',
-          installTitle: 'Install Monthly Tracker',
+          installTitle: 'Install SAMORA',
           installSub: 'Works full-screen & offline on phone or desktop',
           installAndroidTitle: 'Android (Chrome / Edge)',
           installAndroidText: 'Open the menu (⋮) and tap Install app or Add to Home screen.',
@@ -600,7 +687,75 @@
           toastCsvExported: 'CSV exported',
           toastNoTxExport: 'No transactions to export',
           toastDeleted: 'Deleted',
-          toastInstalled: 'Monthly Tracker installed!',
+          tabAi: 'SAMORA AI',
+          aiTitle: 'SAMORA Intelligence',
+          aiSub: '100% local rule-driven insights — zero external AI APIs, your data never leaves this device.',
+          aiBadgeLocal: 'Local AI Engine',
+          aiSubCoach: 'AI Coach',
+          aiSubExpense: 'Expense AI',
+          aiSubHabit: 'Habit AI',
+          aiSubAsk: 'Ask SAMORA',
+          aiSubReport: 'Monthly Report',
+          aiSyncScore: 'Sync Score',
+          aiPillarHabits: 'Habits',
+          aiPillarBudget: 'Budget',
+          aiPillarGoals: 'Goals',
+          aiPillarRoutine: 'Routine',
+          aiWeeklyPerf: 'Weekly Performance',
+          aiPersonalizedTips: 'Personalised Suggestions',
+          ai7DayPlan: 'Practical 7-Day Improvement Plan',
+          aiDayLabel: 'Day',
+          aiHabitChecks7d: 'Habit check-ins (7d)',
+          aiSpend7d: 'Spending (7d)',
+          aiTasksDone: 'Tasks completed',
+          aiJournalDays: 'Journal entries',
+          aiSpentTotal: 'Total Spent',
+          aiDailyAvg: 'Daily Average',
+          aiSafeDaily: 'Safe Daily Limit',
+          aiProjectedEnd: 'Projected Month-End',
+          aiExplainFormula: 'Explainable estimate',
+          aiWeeklySpend: 'Weekly Spending Trend',
+          aiCategoryIntel: 'Category Budget Intelligence',
+          aiRemaining: 'remaining',
+          aiOverBy: 'over by',
+          aiNoCap: 'No cap set',
+          aiExpenseInsights: 'Explainable Expense Insights',
+          aiConsistency: 'Consistency',
+          aiBestCurrent: 'Current Best Streak',
+          aiBestEver: 'Best Ever Streak',
+          aiBestDay: 'Strongest Weekday',
+          aiHabitTrend: '7-Day Trend',
+          aiHabitMatrix: 'Habit Breakdown & Missed Check-ins',
+          aiMissedTag: 'Missed',
+          aiHabitTips: 'Personalised Habit Suggestions',
+          aiAskPlaceholder: 'Ask about your expenses, budget, habits, goals, tasks or 7-day plan...',
+          aiAskSend: 'Ask',
+          aiAskClear: 'Clear chat',
+          aiAskWelcome: 'Ask me anything about your active profile data — expenses, budget projections, habits, streaks, goals, tasks, or mood!',
+          aiSuggestedLabel: 'Suggested questions',
+          aiPrintPdf: 'Print / Save PDF',
+          aiReportTitle: 'Monthly Intelligence Report',
+          aiReportEdition: 'Personal Intelligence & Productivity Platform · AI Edition',
+          aiFinancialOverview: 'Financial Overview',
+          aiHabitPerf: 'Habit Performance',
+          aiGoalAchieve: 'Goal Achievements',
+          aiTaskCompletion: 'Task & Journal Summary',
+          aiHighlights: 'Monthly Highlights',
+          aiNextMonth: 'Next-Month Suggestions',
+          themeLabel: 'Appearance',
+          themeDark: 'Obsidian Emerald (Dark)',
+          themeLight: 'Sage Light',
+          themeAuto: 'Follow System',
+          aboutBtn: 'About SAMORA',
+          aboutTitle: 'About SAMORA',
+          aboutCategory: 'Personal Intelligence & Productivity Platform',
+          aboutEdition: 'AI Edition',
+          aboutCreatedBy: 'Created by Sammy',
+          aboutPrivacyNote: 'SAMORA runs 100% locally in your browser using rule-driven JavaScript intelligence. No external AI APIs, no API keys, no LLM claims, and zero data leaves your device.',
+          aboutThirdParty: 'Third-party notice: Styling utilities are powered by Tailwind CSS, bundled locally in vendor/tailwindcss.min.js. Original icons and code belong to their respective creators.',
+          aboutClose: 'Close',
+          toastThemeChanged: 'Theme updated',
+          toastInstalled: 'SAMORA installed!',
           toastAllExist: 'All habits already exist in this month',
           toastCopied: 'Copied',
           toastSavedTo: 'Saved to',
@@ -702,8 +857,8 @@
           priorities: { High: 'High', Medium: 'Medium', Low: 'Low' }
         },
         tanglish: {
-          appTitle: 'Monthly Tracker',
-          appSubtitle: 'Pazhakkangal, selavugal & ilakkugal ellam ore idathula',
+          appTitle: 'SAMORA',
+          appSubtitle: 'Your Life. In Sync.',
           today: 'Indraikku',
           quickAdd: 'Serkka',
           install: 'Install',
@@ -713,7 +868,7 @@
           tabHabits: 'Pazhakkangal',
           tabExpenses: 'Selavugal',
           tabGoals: 'Ilakkugal',
-          tabDaily: 'Daily Updates',
+          tabDaily: 'Daily',
           habitConsistency: 'Habit Consistency',
           monthlySpending: 'Maadha Selavu',
           netCashFlow: 'Net Cash Flow',
@@ -856,7 +1011,7 @@
           clearAll: 'Ella Data Clear',
           sure: 'Sure-ah?',
           confirm: 'Confirm',
-          installTitle: 'Monthly Tracker Install',
+          installTitle: 'SAMORA Install',
           installSub: 'Phone / laptop-la full-screen & offline work aagum',
           installAndroidTitle: 'Android (Chrome / Edge)',
           installAndroidText: 'Menu (⋮) open panni Install app illa Add to Home screen tap pannunga.',
@@ -885,7 +1040,75 @@
           toastCsvExported: 'CSV export aagiduchu',
           toastNoTxExport: 'Export panna entries illa',
           toastDeleted: 'Delete aagiduchu:',
-          toastInstalled: 'Monthly Tracker install aagiduchu!',
+          tabAi: 'SAMORA AI',
+          aiTitle: 'SAMORA Intelligence',
+          aiSub: '100% local rule-based insights — external AI API illa, un data engayum pogadhu.',
+          aiBadgeLocal: 'Local AI Engine',
+          aiSubCoach: 'AI Coach',
+          aiSubExpense: 'Expense AI',
+          aiSubHabit: 'Habit AI',
+          aiSubAsk: 'Ask SAMORA',
+          aiSubReport: 'Monthly Report',
+          aiSyncScore: 'Sync Score',
+          aiPillarHabits: 'Habits',
+          aiPillarBudget: 'Budget',
+          aiPillarGoals: 'Goals',
+          aiPillarRoutine: 'Routine',
+          aiWeeklyPerf: 'Indha Week Performance',
+          aiPersonalizedTips: 'Unakkana Suggestions',
+          ai7DayPlan: 'Practical 7-Day Plan',
+          aiDayLabel: 'Naal',
+          aiHabitChecks7d: 'Habit check-ins (7d)',
+          aiSpend7d: 'Selavu (7d)',
+          aiTasksDone: 'Mudicha tasks',
+          aiJournalDays: 'Journal naal',
+          aiSpentTotal: 'Total Selavu',
+          aiDailyAvg: 'Daily Average',
+          aiSafeDaily: 'Safe Daily Limit',
+          aiProjectedEnd: 'Month-End Estimate',
+          aiExplainFormula: 'Formula explanation',
+          aiWeeklySpend: 'Weekly Selavu Trend',
+          aiCategoryIntel: 'Category Budget Analysis',
+          aiRemaining: 'meedhi',
+          aiOverBy: 'adhigam',
+          aiNoCap: 'Cap podala',
+          aiExpenseInsights: 'Explainable Expense Insights',
+          aiConsistency: 'Consistency',
+          aiBestCurrent: 'Current Best Streak',
+          aiBestEver: 'Best Ever Streak',
+          aiBestDay: 'Best Weekday',
+          aiHabitTrend: '7-Naal Trend',
+          aiHabitMatrix: 'Habit Performance & Missed List',
+          aiMissedTag: 'Miss aachu',
+          aiHabitTips: 'Habit Improvement Tips',
+          aiAskPlaceholder: 'Selavu, budget, habits, streaks, goals, tasks illa 7-day plan kelu...',
+          aiAskSend: 'Kelu',
+          aiAskClear: 'Clear chat',
+          aiAskWelcome: 'Un active profile data pathi edhu venalum kelu — selavu, budget estimate, habits, streaks, goals, tasks, mood!',
+          aiSuggestedLabel: 'Suggested kelvigal',
+          aiPrintPdf: 'Print / Save PDF',
+          aiReportTitle: 'Monthly Intelligence Report',
+          aiReportEdition: 'Personal Intelligence & Productivity Platform · AI Edition',
+          aiFinancialOverview: 'Financial Overview',
+          aiHabitPerf: 'Habit Performance',
+          aiGoalAchieve: 'Goal Achievements',
+          aiTaskCompletion: 'Task & Journal Summary',
+          aiHighlights: 'Indha Maasam Highlights',
+          aiNextMonth: 'Next Month Suggestions',
+          themeLabel: 'Theme / Look',
+          themeDark: 'Obsidian Emerald (Dark)',
+          themeLight: 'Sage Light',
+          themeAuto: 'System Auto',
+          aboutBtn: 'About SAMORA',
+          aboutTitle: 'SAMORA Pathi',
+          aboutCategory: 'Personal Intelligence & Productivity Platform',
+          aboutEdition: 'AI Edition',
+          aboutCreatedBy: 'Created by Sammy',
+          aboutPrivacyNote: 'SAMORA 100% browser-laye local rule-driven JavaScript moolama work aagudhu. External AI API illa, API key illa, fake LLM claim illa — un data engayum veliya pogadhu.',
+          aboutThirdParty: 'Third-party notice: Styling utilities Tailwind CSS moolama (vendor/tailwindcss.min.js-la local bundle). Third-party library rights adha creators-ku sondham.',
+          aboutClose: 'Moodu',
+          toastThemeChanged: 'Theme maariyiduchu',
+          toastInstalled: 'SAMORA install aagiduchu!',
           toastAllExist: 'Indha maathathula ella habits-um already irukku',
           toastCopied: 'Copy aagiduchu:',
           toastSavedTo: 'Save aagiduchu:',
@@ -987,8 +1210,8 @@
           priorities: { High: 'High', Medium: 'Medium', Low: 'Low' }
         },
         ta: {
-          appTitle: 'மாதாந்திர டிராக்கர்',
-          appSubtitle: 'பழக்கங்கள், செலவுகள் & இலக்குகள் ஒரே இடத்தில்',
+          appTitle: 'SAMORA',
+          appSubtitle: 'Your Life. In Sync.',
           today: 'இன்று',
           quickAdd: 'சேர்',
           install: 'நிறுவு',
@@ -1141,7 +1364,7 @@
           clearAll: 'அனைத்து தரவும் நீக்கு',
           sure: 'உறுதியா?',
           confirm: 'உறுதி',
-          installTitle: 'Monthly Tracker நிறுவு',
+          installTitle: 'SAMORA நிறுவு',
           installSub: 'தொலைபேசி / கணினியில் ஆஃப்லைனில் முழுத் திரையில் இயங்கும்',
           installAndroidTitle: 'Android (Chrome / Edge)',
           installAndroidText: 'மெனுவை (⋮) திறந்து Install app அல்லது Add to Home screen தட்டவும்.',
@@ -1170,7 +1393,75 @@
           toastCsvExported: 'CSV ஏற்றுமதி செய்யப்பட்டது',
           toastNoTxExport: 'ஏற்றுமதி செய்யப் பதிவுகள் இல்லை',
           toastDeleted: 'நீக்கப்பட்டது:',
-          toastInstalled: 'Monthly Tracker நிறுவப்பட்டது!',
+          tabAi: 'SAMORA AI',
+          aiTitle: 'SAMORA நுண்ணறிவு',
+          aiSub: '100% உள்ளூர் விதி-அடிப்படை பகுப்பாய்வு — வெளிப்புற AI API இல்லை.',
+          aiBadgeLocal: 'உள்ளூர் AI',
+          aiSubCoach: 'AI வழிகாட்டி',
+          aiSubExpense: 'செலவு AI',
+          aiSubHabit: 'பழக்க AI',
+          aiSubAsk: 'Ask SAMORA',
+          aiSubReport: 'மாதாந்திர அறிக்கை',
+          aiSyncScore: 'ஒத்திசைவு மதிப்பெண்',
+          aiPillarHabits: 'பழக்கங்கள்',
+          aiPillarBudget: 'பட்ஜெட்',
+          aiPillarGoals: 'இலக்குகள்',
+          aiPillarRoutine: 'வழக்கம்',
+          aiWeeklyPerf: 'வாராந்திர செயல்திறன்',
+          aiPersonalizedTips: 'தனிப்பயன் ஆலோசனைகள்',
+          ai7DayPlan: '7 நாள் முன்னேற்றத் திட்டம்',
+          aiDayLabel: 'நாள்',
+          aiHabitChecks7d: 'பழக்கப் பதிவுகள் (7நாள்)',
+          aiSpend7d: 'செலவு (7நாள்)',
+          aiTasksDone: 'முடித்த பணிகள்',
+          aiJournalDays: 'நாட்குறிப்பு நாட்கள்',
+          aiSpentTotal: 'மொத்த செலவு',
+          aiDailyAvg: 'தினசரி சராசரி',
+          aiSafeDaily: 'பாதுகாப்பான தினசரி வரம்பு',
+          aiProjectedEnd: 'மாத இறுதி கணிப்பு',
+          aiExplainFormula: 'விளக்கப்பட்ட கணக்கீடு',
+          aiWeeklySpend: 'வாராந்திர செலவுப் போக்கு',
+          aiCategoryIntel: 'பிரிவு பட்ஜெட் ஆய்வு',
+          aiRemaining: 'மீதி',
+          aiOverBy: 'அதிகம்',
+          aiNoCap: 'வரம்பு இல்லை',
+          aiExpenseInsights: 'விளக்கப்பட்ட செலவுக் குறிப்புகள்',
+          aiConsistency: 'தொடர்ச்சி',
+          aiBestCurrent: 'தற்போதைய சிறந்த தொடர்',
+          aiBestEver: 'மிகச்சிறந்த தொடர்',
+          aiBestDay: 'சிறந்த கிழமை',
+          aiHabitTrend: '7 நாள் போக்கு',
+          aiHabitMatrix: 'பழக்கங்களின் நிலை & தவறவிட்டவை',
+          aiMissedTag: 'தவறியது',
+          aiHabitTips: 'பழக்க மேம்பாட்டு ஆலோசனைகள்',
+          aiAskPlaceholder: 'செலவு, பட்ஜெட், பழக்கம், இலக்கு அல்லது 7 நாள் திட்டம் கேளுங்கள்...',
+          aiAskSend: 'கேள்',
+          aiAskClear: 'அழி',
+          aiAskWelcome: 'உங்கள் செயலில் உள்ள சுயவிவரத் தரவு பற்றி எதையும் கேளுங்கள் — செலவு, பட்ஜெட், பழக்கம், இலக்கு, பணி, மனநிலை!',
+          aiSuggestedLabel: 'பரிந்துரைக்கப்பட்ட கேள்விகள்',
+          aiPrintPdf: 'அச்சிடு / PDF சேமி',
+          aiReportTitle: 'மாதாந்திர நுண்ணறிவு அறிக்கை',
+          aiReportEdition: 'Personal Intelligence & Productivity Platform · AI Edition',
+          aiFinancialOverview: 'நிதி நிலை சுருக்கம்',
+          aiHabitPerf: 'பழக்கங்களின் செயல்திறன்',
+          aiGoalAchieve: 'இலக்கு சாதனைகள்',
+          aiTaskCompletion: 'பணி & நாட்குறிப்பு சுருக்கம்',
+          aiHighlights: 'மாத முக்கிய அம்சங்கள்',
+          aiNextMonth: 'அடுத்த மாத ஆலோசனைகள்',
+          themeLabel: 'தோற்றம்',
+          themeDark: 'Obsidian Emerald (இருள்)',
+          themeLight: 'Sage Light (ஒளி)',
+          themeAuto: 'கணினி அமைப்பு',
+          aboutBtn: 'SAMORA பற்றி',
+          aboutTitle: 'SAMORA பற்றி',
+          aboutCategory: 'Personal Intelligence & Productivity Platform',
+          aboutEdition: 'AI Edition',
+          aboutCreatedBy: 'Created by Sammy',
+          aboutPrivacyNote: 'SAMORA உங்கள் உலாவியிலேயே 100% உள்ளூர் விதி-அடிப்படை JavaScript மூலம் இயங்குகிறது. வெளிப்புற AI API இல்லை; தரவு வெளியே செல்லாது.',
+          aboutThirdParty: 'மூன்றாம் தரப்பு அறிவிப்பு: வடிவமைப்பு உதவிகள் Tailwind CSS (vendor/tailwindcss.min.js) மூலம் வழங்கப்படுகின்றன.',
+          aboutClose: 'மூடு',
+          toastThemeChanged: 'தோற்றம் மாற்றப்பட்டது',
+          toastInstalled: 'SAMORA நிறுவப்பட்டது!',
           toastAllExist: 'அனைத்து பழக்கங்களும் இந்த மாதத்தில் ஏற்கனவே உள்ளன',
           toastCopied: 'நகலெடுக்கப்பட்டது:',
           toastSavedTo: 'சேமிக்கப்பட்டது:',
@@ -1752,7 +2043,7 @@
       let state = loadState();
       const ui = {
         currentMonth: TODAY_KEY,
-        activeTab: (['overview', 'habits', 'expenses', 'goals', 'daily'].includes(new URLSearchParams(window.location.search).get('tab'))
+        activeTab: (['overview', 'habits', 'expenses', 'goals', 'daily', 'ai'].includes(new URLSearchParams(window.location.search).get('tab'))
           ? new URLSearchParams(window.location.search).get('tab')
           : 'overview'),
         habitCategoryFilter: 'All',
@@ -1773,6 +2064,8 @@
         sessionExpSum: 0,
         sessionExpCount: 0,
         lastQuickCat: 'Groceries',
+        aiSubtab: 'coach',
+        samoraChat: [],
         undoStack: null
       };
 
@@ -4603,7 +4896,15 @@
             </div>
 
             <form id="settings-form" class="space-y-4">
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="space-y-1">
+                  <label for="set-theme" class="text-xs font-medium text-[var(--muted-foreground)]">${escapeHtml(t('themeLabel'))}</label>
+                  <select id="set-theme" name="theme" class="w-full px-3 py-2 rounded-lg border text-sm">
+                    <option value="dark" ${getThemePref() === 'dark' ? 'selected' : ''}>${escapeHtml(t('themeDark'))}</option>
+                    <option value="light" ${getThemePref() === 'light' ? 'selected' : ''}>${escapeHtml(t('themeLight'))}</option>
+                    <option value="auto" ${getThemePref() === 'auto' ? 'selected' : ''}>${escapeHtml(t('themeAuto'))}</option>
+                  </select>
+                </div>
                 <div class="space-y-1">
                   <label for="set-language" class="text-xs font-medium text-[var(--muted-foreground)]">${escapeHtml(t('language'))}</label>
                   <select id="set-language" name="language" class="w-full px-3 py-2 rounded-lg border text-sm">
@@ -4643,6 +4944,7 @@
                   <input id="input-import-json" type="file" accept="application/json" class="hidden" />
                 </label>
                 <button type="button" id="btn-copy-prev" class="px-3 py-2 rounded-lg text-xs font-medium border border-[var(--border)] surface-hover cursor-pointer">${escapeHtml(t('copyPrevHabits'))}</button>
+                <button type="button" id="btn-settings-about" class="px-3 py-2 rounded-lg text-xs font-medium border border-[var(--border)] surface-hover cursor-pointer">${escapeHtml(t('aboutBtn'))}</button>
               </div>
               <div class="flex flex-wrap items-center gap-2 pt-1">
                 <button type="button" id="btn-reset-demo" class="px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">${escapeHtml(t('resetDemo'))}</button>
@@ -4660,8 +4962,10 @@
           el.querySelector('#settings-form').addEventListener('submit', (e) => {
             e.preventDefault();
             const fd = new FormData(e.target);
+            state.settings.theme = String(fd.get('theme') || 'dark');
             state.settings.language = String(fd.get('language') || 'tanglish');
             state.settings.currency = String(fd.get('currency') || 'INR');
+            applyTheme();
             state.settings.monthlyBudget = Math.max(0, Number(fd.get('monthlyBudget')) || 0);
             const caps = {};
             el.querySelectorAll('[data-cat-budget]').forEach(inp => {
@@ -4675,9 +4979,12 @@
             showToast(t('toastSettingsSaved'));
           });
 
+          const setAboutBtn = el.querySelector('#btn-settings-about');
+          if (setAboutBtn) setAboutBtn.addEventListener('click', openAboutModal);
+
           el.querySelector('#btn-export-json').addEventListener('click', () => {
             downloadFile(
-              `monthly-tracker-${getActiveProfile().name.toLowerCase().replace(/[^a-z0-9]+/g, '-') || 'profile'}-${ui.currentMonth}.json`,
+              `samora-backup-${getActiveProfile().name.toLowerCase().replace(/[^a-z0-9]+/g, '-') || 'profile'}-${ui.currentMonth}.json`,
               JSON.stringify(state, null, 2),
               'application/json'
             );
@@ -4870,6 +5177,528 @@
       }
 
       // ============================================================
+      // SAMORA Theme, About & Local Intelligence Views
+      // ============================================================
+      function getThemePref() {
+        const pref = state?.settings?.theme;
+        return pref === 'light' || pref === 'auto' ? pref : 'dark';
+      }
+
+      function applyTheme() {
+        const pref = getThemePref();
+        document.documentElement.setAttribute('data-theme', pref);
+        const iconEl = document.getElementById('theme-toggle-icon');
+        if (iconEl) {
+          iconEl.textContent = pref === 'dark' ? '🌙' : (pref === 'light' ? '☀️' : '🌓');
+        }
+      }
+
+      function cycleTheme() {
+        const order = ['dark', 'light', 'auto'];
+        const next = order[(order.indexOf(getThemePref()) + 1) % order.length];
+        state.settings.theme = next;
+        saveState();
+        applyTheme();
+        showToast(`${t('toastThemeChanged')}: ${t(next === 'dark' ? 'themeDark' : next === 'light' ? 'themeLight' : 'themeAuto')}`);
+      }
+
+      function getSamoraSnapshot() {
+        const prevKey = shiftMonth(ui.currentMonth, -1);
+        const numDays = daysInMonth(ui.currentMonth);
+        const elapsedDays = ui.currentMonth === TODAY_KEY ? Math.min(TODAY_DAY, numDays) : (ui.currentMonth > TODAY_KEY ? 0 : numDays);
+        const curMeta = CURRENCIES[state.settings.currency] || CURRENCIES.INR;
+        const ap = getActiveProfile();
+        return {
+          lang: getLang(),
+          currencySymbol: curMeta.symbol,
+          locale: curMeta.locale,
+          profileName: ap.name || 'Personal',
+          monthKey: ui.currentMonth,
+          monthLabel: formatMonthLabel(ui.currentMonth),
+          prevMonthLabel: formatMonthLabel(prevKey),
+          numDays,
+          elapsedDays,
+          currentDay: ui.currentMonth === TODAY_KEY ? TODAY_DAY : Math.max(1, elapsedDays),
+          isCurrentMonth: ui.currentMonth === TODAY_KEY,
+          settings: state.settings,
+          monthData: getMonthData(ui.currentMonth),
+          prevMonthData: state.months[prevKey] || null,
+          prevNumDays: daysInMonth(prevKey),
+          catLabel: tCat
+        };
+      }
+
+      function openAboutModal() {
+        openModal(`
+          <div class="p-5 sm:p-6 space-y-4">
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <img src="./icons/samora-mark.svg" alt="SAMORA" class="w-12 h-12 rounded-2xl border border-[var(--border)] shadow-md" />
+                <div>
+                  <div class="flex items-center gap-2">
+                    <h2 class="samora-wordmark text-lg">SAMORA</h2>
+                    <span class="samora-gold-pill px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider">${escapeHtml(t('aboutEdition'))}</span>
+                  </div>
+                  <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Your Life. In Sync.</p>
+                  <p class="text-xs font-semibold mt-0.5" style="color: var(--gold);">${escapeHtml(t('aboutCreatedBy'))}</p>
+                </div>
+              </div>
+              <button type="button" data-close-modal aria-label="Close" class="p-1.5 rounded-lg text-[var(--muted-foreground)] surface-hover cursor-pointer">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              </button>
+            </div>
+            <div class="p-3.5 rounded-xl surface-muted border border-[var(--card-border)] space-y-1.5 text-xs">
+              <div class="font-semibold text-[var(--foreground)]">${escapeHtml(t('aboutCategory'))}</div>
+              <p class="text-[var(--muted-foreground)] leading-relaxed">${escapeHtml(t('aboutPrivacyNote'))}</p>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5 text-xs">
+              <div class="p-3 rounded-xl border border-[var(--card-border)]">
+                <div class="text-[var(--muted-foreground)]">AI Engine</div>
+                <div class="font-semibold mt-0.5">Local Rule-Driven v${escapeHtml(window.SamoraAI?.version || '1.0')}</div>
+              </div>
+              <div class="p-3 rounded-xl border border-[var(--card-border)]">
+                <div class="text-[var(--muted-foreground)]">Storage</div>
+                <div class="font-semibold mt-0.5">Isolated LocalStorage</div>
+              </div>
+            </div>
+            <p class="text-[11px] text-[var(--muted-foreground)] leading-relaxed">${escapeHtml(t('aboutThirdParty'))}</p>
+            <div class="flex justify-end pt-1">
+              <button type="button" data-close-modal class="px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer" style="background-color: var(--primary); color: var(--primary-foreground);">${escapeHtml(t('aboutClose'))}</button>
+            </div>
+          </div>
+        `, (el) => {
+          el.querySelectorAll('[data-close-modal]').forEach(b => b.addEventListener('click', closeModal));
+        });
+      }
+
+      function renderSyncScoreRingSVG(score) {
+        const r = 46;
+        const c = 2 * Math.PI * r;
+        const pct = clamp(Number(score) || 0, 0, 100);
+        const offset = c - (pct / 100) * c;
+        const strokeColor = pct >= 80 ? 'var(--primary)' : (pct >= 60 ? 'var(--gold)' : 'var(--error)');
+        return `
+          <svg width="118" height="118" viewBox="0 0 118 118" class="shrink-0" role="img" aria-label="Sync Score ${pct} out of 100">
+            <circle cx="59" cy="59" r="${r}" fill="none" stroke="color-mix(in srgb, var(--muted-foreground) 20%, transparent)" stroke-width="10"/>
+            <circle cx="59" cy="59" r="${r}" fill="none" stroke="${strokeColor}" stroke-width="10" stroke-linecap="round"
+                    stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${offset.toFixed(1)}"
+                    transform="rotate(-90 59 59)"/>
+            <text x="59" y="57" text-anchor="middle" font-size="24" font-weight="800" fill="var(--foreground)" class="tabular-nums">${pct}</text>
+            <text x="59" y="74" text-anchor="middle" font-size="11" font-weight="600" fill="var(--muted-foreground)">/ 100</text>
+          </svg>`;
+      }
+
+      function renderWeeklySpendBarsSVG(weeks) {
+        const w = 440, h = 148, padL = 16, padR = 16, padT = 22, padB = 26;
+        const innerW = w - padL - padR;
+        const innerH = h - padT - padB;
+        const maxV = Math.max(100, ...weeks.map(x => x.total || 0));
+        const slot = innerW / Math.max(1, weeks.length);
+        const bw = Math.min(48, slot * 0.56);
+        const bars = weeks.map((wk, i) => {
+          const bh = Math.max(4, (wk.total / maxV) * innerH);
+          const x = padL + i * slot + (slot - bw) / 2;
+          const y = padT + innerH - bh;
+          return `
+            <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="6" fill="var(--primary)" opacity="0.9"/>
+            <text x="${(x + bw / 2).toFixed(1)}" y="${(y - 6).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--foreground)" class="tabular-nums">${escapeHtml(formatMoney(wk.total, true))}</text>
+            <text x="${(x + bw / 2).toFixed(1)}" y="${h - 8}" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">${escapeHtml(wk.label)}</text>`;
+        }).join('');
+        return `<svg viewBox="0 0 ${w} ${h}" class="w-full h-auto" role="img" aria-label="Weekly spending trend">${bars}</svg>`;
+      }
+
+      function renderAiToneCard(item) {
+        const color = item.tone === 'error' ? 'var(--error)'
+          : item.tone === 'warning' ? 'var(--gold)'
+          : item.tone === 'success' ? 'var(--primary)'
+          : 'var(--chart-4)';
+        return `
+          <div class="p-3.5 rounded-xl bg-[var(--card)] border border-[var(--border)] flex items-start gap-3">
+            <span class="w-2 h-2 rounded-full mt-1.5 shrink-0" style="background-color: ${color};"></span>
+            <div class="min-w-0 space-y-0.5">
+              <div class="text-sm font-semibold">${escapeHtml(item.title)}</div>
+              <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${escapeHtml(item.detail)}</p>
+            </div>
+          </div>`;
+      }
+
+      function renderAiCoach(coach) {
+        const p = coach.pillars;
+        const wp = coach.weeklyPerformance;
+        const pillarRows = [
+          { lbl: t('aiPillarHabits'), val: p.habits, color: 'var(--primary)' },
+          { lbl: t('aiPillarBudget'), val: p.budget, color: 'var(--gold)' },
+          { lbl: t('aiPillarGoals'), val: p.goals, color: 'var(--chart-3)' },
+          { lbl: t('aiPillarRoutine'), val: p.routine, color: 'var(--chart-4)' }
+        ].map(row => `
+          <div class="space-y-1">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-medium">${escapeHtml(row.lbl)}</span>
+              <span class="tabular-nums font-semibold">${row.val}%</span>
+            </div>
+            <div class="h-2 rounded-full overflow-hidden surface-muted">
+              <div class="h-full rounded-full transition-all" style="width: ${row.val}%; background-color: ${row.color};"></div>
+            </div>
+          </div>`).join('');
+
+        return `
+          <div class="space-y-4">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+              <div class="lg:col-span-5 p-5 rounded-2xl bg-[var(--card)] border border-[var(--border)] flex items-center gap-5">
+                ${renderSyncScoreRingSVG(coach.syncScore)}
+                <div class="min-w-0 space-y-1.5">
+                  <div class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">${escapeHtml(t('aiSyncScore'))}</div>
+                  <div class="text-lg font-bold leading-tight">${escapeHtml(coach.statusLabel)}</div>
+                  <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${escapeHtml(t('aiPillarHabits'))} · ${escapeHtml(t('aiPillarBudget'))} · ${escapeHtml(t('aiPillarGoals'))} · ${escapeHtml(t('aiPillarRoutine'))}</p>
+                </div>
+              </div>
+              <div class="lg:col-span-7 p-5 rounded-2xl bg-[var(--card)] border border-[var(--border)] space-y-3">
+                <div class="text-sm font-semibold">${escapeHtml(t('aiWeeklyPerf'))}</div>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
+                  <div class="p-2.5 rounded-xl surface-muted">
+                    <div class="text-[var(--muted-foreground)]">${escapeHtml(t('aiHabitChecks7d'))}</div>
+                    <div class="text-base font-bold tabular-nums mt-0.5">${wp.habitChecks7d} <span class="text-[11px] font-medium" style="color: ${wp.habitDelta7d >= 0 ? 'var(--primary)' : 'var(--error)'};">${wp.habitDelta7d >= 0 ? '+' : ''}${wp.habitDelta7d}</span></div>
+                  </div>
+                  <div class="p-2.5 rounded-xl surface-muted">
+                    <div class="text-[var(--muted-foreground)]">${escapeHtml(t('aiSpend7d'))}</div>
+                    <div class="text-base font-bold tabular-nums mt-0.5">${escapeHtml(formatMoney(wp.spend7d, true))}</div>
+                  </div>
+                  <div class="p-2.5 rounded-xl surface-muted">
+                    <div class="text-[var(--muted-foreground)]">${escapeHtml(t('aiTasksDone'))}</div>
+                    <div class="text-base font-bold tabular-nums mt-0.5">${wp.tasksDone}/${wp.tasksTotal}</div>
+                  </div>
+                  <div class="p-2.5 rounded-xl surface-muted">
+                    <div class="text-[var(--muted-foreground)]">${escapeHtml(t('aiJournalDays'))}</div>
+                    <div class="text-base font-bold tabular-nums mt-0.5">${wp.journalDays}</div>
+                  </div>
+                </div>
+                <div class="grid grid-cols-2 gap-x-5 gap-y-2.5 pt-1">${pillarRows}</div>
+              </div>
+            </div>
+
+            <div class="space-y-2.5">
+              <h3 class="text-sm font-semibold">${escapeHtml(t('aiPersonalizedTips'))}</h3>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                ${coach.suggestions.map(s => renderAiToneCard({ tone: s.area === 'expense' ? 'warning' : (s.area === 'win' ? 'success' : 'info'), title: s.title, detail: s.detail })).join('')}
+              </div>
+            </div>
+
+            <div class="space-y-2.5">
+              <h3 class="text-sm font-semibold">${escapeHtml(t('ai7DayPlan'))}</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+                ${coach.sevenDayPlan.map(step => `
+                  <div class="p-3.5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1.5">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="samora-gold-pill px-2 py-0.5 rounded-md text-[10px] font-bold uppercase">${escapeHtml(t('aiDayLabel'))} ${step.day}</span>
+                      <span class="text-xs font-semibold truncate text-[var(--primary)]">${escapeHtml(step.focus)}</span>
+                    </div>
+                    <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${escapeHtml(step.action)}</p>
+                  </div>`).join('')}
+              </div>
+            </div>
+          </div>`;
+      }
+
+      function renderAiExpenses(exp) {
+        const overColor = exp.monthlyBudget > 0 && exp.projectedSpend > exp.monthlyBudget ? 'var(--error)' : 'var(--primary)';
+        return `
+          <div class="space-y-4">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+              <div class="p-4 rounded-2xl bg-[var(--card)] border border-[var(--border)]">
+                <div class="text-xs text-[var(--muted-foreground)]">${escapeHtml(t('aiSpentTotal'))}</div>
+                <div class="text-xl font-bold tabular-nums mt-1">${escapeHtml(formatMoney(exp.totalExpense, true))}</div>
+                <div class="text-xs text-[var(--muted-foreground)] mt-0.5 tabular-nums">${exp.monthlyBudget > 0 ? `${exp.budgetUtilization}% ${escapeHtml(t('ofWord'))} ${escapeHtml(formatMoney(exp.monthlyBudget, true))}` : escapeHtml(t('noBudgetSet'))}</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-[var(--card)] border border-[var(--border)]">
+                <div class="text-xs text-[var(--muted-foreground)]">${escapeHtml(t('aiDailyAvg'))}</div>
+                <div class="text-xl font-bold tabular-nums mt-1">${escapeHtml(formatMoney(exp.dailyAverage, true))}</div>
+                <div class="text-xs text-[var(--muted-foreground)] mt-0.5 tabular-nums">${escapeHtml(t('aiSpend7d'))}: ${escapeHtml(formatMoney(exp.last7, true))}</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-[var(--card)] border border-[var(--border)]">
+                <div class="text-xs text-[var(--muted-foreground)]">${escapeHtml(t('aiSafeDaily'))}</div>
+                <div class="text-xl font-bold tabular-nums mt-1" style="color: var(--primary);">${escapeHtml(formatMoney(exp.safeDailyRemaining, true))}</div>
+                <div class="text-xs text-[var(--muted-foreground)] mt-0.5 tabular-nums">${exp.daysLeft}d ${escapeHtml(t('aiRemaining'))}</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-[var(--card)] border border-[var(--border)]">
+                <div class="text-xs text-[var(--muted-foreground)]">${escapeHtml(t('aiProjectedEnd'))}</div>
+                <div class="text-xl font-bold tabular-nums mt-1" style="color: ${overColor};">${escapeHtml(formatMoney(exp.projectedSpend, true))}</div>
+                <div class="text-[11px] text-[var(--muted-foreground)] mt-0.5 tabular-nums leading-snug break-words">${escapeHtml(t('aiExplainFormula'))}: ${escapeHtml(exp.projectionFormula)}</div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+              <div class="lg:col-span-6 p-4 rounded-2xl bg-[var(--card)] border border-[var(--border)] space-y-2">
+                <div class="text-sm font-semibold">${escapeHtml(t('aiWeeklySpend'))}</div>
+                ${renderWeeklySpendBarsSVG(exp.weeks)}
+              </div>
+              <div class="lg:col-span-6 p-4 rounded-2xl bg-[var(--card)] border border-[var(--border)] space-y-2.5">
+                <div class="text-sm font-semibold">${escapeHtml(t('aiCategoryIntel'))}</div>
+                ${exp.categories.length === 0
+                  ? `<p class="text-xs text-[var(--muted-foreground)] py-4">${escapeHtml(t('noTx'))}</p>`
+                  : exp.categories.slice(0, 6).map(c => {
+                      const barPct = c.cap > 0 ? Math.min(100, c.capPct) : Math.min(100, c.share);
+                      const col = c.status === 'over' ? 'var(--error)' : c.status === 'warn' ? 'var(--gold)' : 'var(--primary)';
+                      return `
+                        <div class="space-y-1">
+                          <div class="flex items-center justify-between gap-2 text-xs">
+                            <span class="font-medium truncate">${escapeHtml(c.label)} <span class="text-[var(--muted-foreground)]">(${c.share}%)</span></span>
+                            <span class="tabular-nums font-semibold shrink-0">${escapeHtml(formatMoney(c.amount, true))}${c.cap > 0 ? ` <span style="color:${col};">· ${c.capPct}%</span>` : ` <span class="text-[var(--muted-foreground)]">(${escapeHtml(t('aiNoCap'))})</span>`}</span>
+                          </div>
+                          <div class="h-1.5 rounded-full overflow-hidden surface-muted">
+                            <div class="h-full rounded-full" style="width:${barPct}%; background-color:${col};"></div>
+                          </div>
+                        </div>`;
+                    }).join('')}
+              </div>
+            </div>
+
+            <div class="space-y-2.5">
+              <h3 class="text-sm font-semibold">${escapeHtml(t('aiExpenseInsights'))}</h3>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                ${exp.insights.map(renderAiToneCard).join('')}
+              </div>
+            </div>
+          </div>`;
+      }
+
+      function renderAiHabits(hab) {
+        return `
+          <div class="space-y-4">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+              <div class="p-4 rounded-2xl bg-[var(--card)] border border-[var(--border)]">
+                <div class="text-xs text-[var(--muted-foreground)]">${escapeHtml(t('aiConsistency'))}</div>
+                <div class="text-xl font-bold tabular-nums mt-1" style="color: var(--primary);">${hab.consistency}%</div>
+                <div class="text-xs text-[var(--muted-foreground)] mt-0.5 tabular-nums">${hab.totalChecks} ${escapeHtml(t('checkIns'))}</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-[var(--card)] border border-[var(--border)]">
+                <div class="text-xs text-[var(--muted-foreground)]">${escapeHtml(t('aiBestCurrent'))}</div>
+                <div class="text-xl font-bold tabular-nums mt-1">${hab.bestCurrentStreak}d</div>
+                <div class="text-xs text-[var(--muted-foreground)] mt-0.5">${escapeHtml(t('aiBestEver'))}: ${hab.bestStreakOverall}d</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-[var(--card)] border border-[var(--border)]">
+                <div class="text-xs text-[var(--muted-foreground)]">${escapeHtml(t('aiHabitTrend'))}</div>
+                <div class="text-xl font-bold tabular-nums mt-1" style="color: ${hab.trendDelta >= 0 ? 'var(--primary)' : 'var(--error)'};">${hab.trendDelta >= 0 ? '+' : ''}${hab.trendDelta}</div>
+                <div class="text-xs text-[var(--muted-foreground)] mt-0.5 tabular-nums">${hab.recent7Checks} vs ${hab.prev7Checks}</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-[var(--card)] border border-[var(--border)]">
+                <div class="text-xs text-[var(--muted-foreground)]">${escapeHtml(t('aiBestDay'))}</div>
+                <div class="text-xl font-bold mt-1">${hab.bestWeekday ? escapeHtml(hab.bestWeekday.day) : '—'}</div>
+                <div class="text-xs text-[var(--muted-foreground)] mt-0.5 tabular-nums">${hab.bestWeekday ? `${hab.bestWeekday.pct}%` : ''}</div>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-[var(--card)] border border-[var(--border)] space-y-2.5">
+              <div class="text-sm font-semibold">${escapeHtml(t('aiHabitMatrix'))}</div>
+              ${hab.habitStats.length === 0
+                ? `<p class="text-xs text-[var(--muted-foreground)] py-3">${escapeHtml(t('noHabits'))}</p>`
+                : `<div class="space-y-2">${hab.habitStats.map(h => {
+                    const lagging = h.consecutiveMissed >= 2;
+                    return `
+                      <div class="p-3 rounded-xl surface-muted flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div class="min-w-0">
+                          <div class="flex items-center gap-2 flex-wrap">
+                            <span class="font-semibold text-sm truncate">${escapeHtml(h.name)}</span>
+                            <span class="px-1.5 py-0.5 rounded text-[10px] font-medium border border-[var(--border)] text-[var(--muted-foreground)]">${escapeHtml(h.categoryLabel)}</span>
+                            ${lagging ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold" style="background: color-mix(in srgb, var(--error) 18%, transparent); color: var(--error);">${escapeHtml(t('aiMissedTag'))} ${h.consecutiveMissed}d</span>` : ''}
+                          </div>
+                          <div class="text-xs text-[var(--muted-foreground)] tabular-nums mt-0.5">${h.count}/${h.target} · 🔥 ${h.currentStreak}d (best ${h.bestStreak}d)</div>
+                        </div>
+                        <div class="flex items-center gap-2.5 shrink-0">
+                          <div class="w-24 h-2 rounded-full overflow-hidden bg-[var(--card)] border border-[var(--card-border)]">
+                            <div class="h-full rounded-full" style="width:${h.rate}%; background-color:${lagging ? 'var(--error)' : 'var(--primary)'};"></div>
+                          </div>
+                          <span class="text-xs font-bold tabular-nums w-9 text-right">${h.rate}%</span>
+                        </div>
+                      </div>`;
+                  }).join('')}</div>`}
+            </div>
+
+            <div class="space-y-2.5">
+              <h3 class="text-sm font-semibold">${escapeHtml(t('aiHabitTips'))}</h3>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                ${hab.suggestions.map(renderAiToneCard).join('')}
+              </div>
+            </div>
+          </div>`;
+      }
+
+      function renderAskSamora(snap) {
+        const chips = window.SamoraAI.getSuggestedQuestions(snap.lang);
+        const history = ui.samoraChat || [];
+        return `
+          <div class="p-4 sm:p-5 rounded-2xl bg-[var(--card)] border border-[var(--border)] space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--card-border)]">
+              <div class="flex items-center gap-2.5">
+                <img src="./icons/samora-mark.svg" alt="SAMORA" class="w-8 h-8 rounded-lg border border-[var(--border)]" />
+                <div>
+                  <div class="text-sm font-bold">Ask SAMORA</div>
+                  <div class="text-[11px] text-[var(--muted-foreground)]">${escapeHtml(t('aiBadgeLocal'))} · ${escapeHtml(snap.profileName)} · ${escapeHtml(snap.monthLabel)}</div>
+                </div>
+              </div>
+              ${history.length ? `<button type="button" id="btn-ask-clear" class="px-2.5 py-1.5 rounded-lg text-xs border border-[var(--border)] surface-hover text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">${escapeHtml(t('aiAskClear'))}</button>` : ''}
+            </div>
+
+            <div class="space-y-2">
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">${escapeHtml(t('aiSuggestedLabel'))}</div>
+              <div class="flex flex-wrap gap-1.5">
+                ${chips.map(ch => `<button type="button" data-ask-chip="${escapeHtml(ch)}" class="px-2.5 py-1.5 rounded-full text-xs border border-[var(--border)] surface-hover text-[var(--foreground)] transition-colors cursor-pointer">${escapeHtml(ch)}</button>`).join('')}
+              </div>
+            </div>
+
+            <div id="ask-samora-feed" class="space-y-2.5 max-h-[380px] overflow-y-auto thin-scroll pr-1">
+              ${history.length === 0 ? `
+                <div class="p-4 rounded-xl surface-muted border border-[var(--card-border)] text-xs text-[var(--muted-foreground)] leading-relaxed">
+                  ${escapeHtml(t('aiAskWelcome'))}
+                </div>` : history.map(msg => `
+                <div class="flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}">
+                  <div class="max-w-[90%] sm:max-w-[80%] px-3.5 py-2.5 rounded-2xl text-xs sm:text-sm leading-relaxed whitespace-pre-line ${msg.role === 'user' ? 'font-medium' : 'border border-[var(--card-border)] surface-muted'}"
+                       style="${msg.role === 'user' ? 'background-color: var(--primary); color: var(--primary-foreground);' : ''}">${escapeHtml(msg.text)}</div>
+                </div>`).join('')}
+            </div>
+
+            <form id="ask-samora-form" class="flex items-center gap-2 pt-2 border-t border-[var(--card-border)]">
+              <input id="ask-samora-input" type="text" placeholder="${escapeHtml(t('aiAskPlaceholder'))}"
+                     class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm" autocomplete="off" />
+              <button type="submit" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold shrink-0 cursor-pointer hover:opacity-90"
+                      style="background-color: var(--primary); color: var(--primary-foreground);">${escapeHtml(t('aiAskSend'))}</button>
+            </form>
+          </div>`;
+      }
+
+      function renderAiReport(report) {
+        return `
+          <div class="space-y-3">
+            <div class="flex items-center justify-end no-print">
+              <button type="button" id="btn-print-report" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer hover:opacity-90"
+                      style="background-color: var(--primary); color: var(--primary-foreground);">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                ${escapeHtml(t('aiPrintPdf'))}
+              </button>
+            </div>
+
+            <article class="print-report-sheet p-5 sm:p-7 rounded-2xl bg-[var(--card)] border border-[var(--border)] space-y-5">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[var(--border)] print-keep">
+                <div class="flex items-center gap-3">
+                  <img src="./icons/samora-mark.svg" alt="SAMORA" class="w-11 h-11 rounded-xl border border-[var(--border)]" />
+                  <div>
+                    <div class="flex items-center gap-2">
+                      <span class="samora-wordmark text-base">SAMORA</span>
+                      <span class="samora-gold-pill px-2 py-0.5 rounded text-[10px] font-bold uppercase">AI Edition</span>
+                    </div>
+                    <h2 class="text-lg font-bold leading-tight">${escapeHtml(t('aiReportTitle'))} — ${escapeHtml(report.monthLabel)}</h2>
+                    <p class="text-xs text-[var(--muted-foreground)]">${escapeHtml(report.profileName)} · Your Life. In Sync. · Created by Sammy</p>
+                  </div>
+                </div>
+                <div class="text-left sm:text-right">
+                  <div class="text-xs text-[var(--muted-foreground)]">${escapeHtml(t('aiSyncScore'))}</div>
+                  <div class="text-2xl font-extrabold tabular-nums" style="color: var(--primary);">${report.syncScore}<span class="text-sm font-medium text-[var(--muted-foreground)]">/100</span></div>
+                  <div class="text-xs font-semibold" style="color: var(--gold);">${escapeHtml(report.statusLabel)}</div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4 print-keep">
+                <div class="p-4 rounded-xl surface-muted border border-[var(--card-border)] space-y-2">
+                  <h3 class="text-sm font-bold">${escapeHtml(t('aiFinancialOverview'))}</h3>
+                  <div class="grid grid-cols-2 gap-2 text-xs tabular-nums">
+                    <div><span class="text-[var(--muted-foreground)] block">${escapeHtml(t('incomeWord'))}</span><strong>${escapeHtml(formatMoney(report.financial.income, true))}</strong></div>
+                    <div><span class="text-[var(--muted-foreground)] block">${escapeHtml(t('aiSpentTotal'))}</span><strong>${escapeHtml(formatMoney(report.financial.expense, true))}</strong></div>
+                    <div><span class="text-[var(--muted-foreground)] block">${escapeHtml(t('netCashFlow'))}</span><strong style="color:${report.financial.net >= 0 ? 'var(--primary)' : 'var(--error)'};">${escapeHtml(formatMoney(report.financial.net, true))}</strong></div>
+                    <div><span class="text-[var(--muted-foreground)] block">${escapeHtml(t('aiProjectedEnd'))}</span><strong>${escapeHtml(formatMoney(report.financial.projected, true))}</strong></div>
+                  </div>
+                </div>
+
+                <div class="p-4 rounded-xl surface-muted border border-[var(--card-border)] space-y-2">
+                  <h3 class="text-sm font-bold">${escapeHtml(t('aiHabitPerf'))}</h3>
+                  <div class="grid grid-cols-2 gap-2 text-xs tabular-nums">
+                    <div><span class="text-[var(--muted-foreground)] block">${escapeHtml(t('aiConsistency'))}</span><strong>${report.habits.consistency}%</strong></div>
+                    <div><span class="text-[var(--muted-foreground)] block">${escapeHtml(t('aiBestEver'))}</span><strong>${report.habits.bestStreak}d</strong></div>
+                    <div><span class="text-[var(--muted-foreground)] block">${escapeHtml(t('checkIns'))}</span><strong>${report.habits.checks}</strong></div>
+                    <div><span class="text-[var(--muted-foreground)] block">${escapeHtml(t('aiMissedTag'))}</span><strong>${report.habits.missedCount}</strong></div>
+                  </div>
+                </div>
+
+                <div class="p-4 rounded-xl surface-muted border border-[var(--card-border)] space-y-1.5 text-xs">
+                  <h3 class="text-sm font-bold">${escapeHtml(t('aiGoalAchieve'))}</h3>
+                  <div class="tabular-nums"><strong>${report.goals.completed}/${report.goals.total}</strong> completed · Avg progress <strong>${report.goals.avgProgress}%</strong></div>
+                  ${report.goals.items.slice(0, 4).map(g => `<div class="flex justify-between gap-2 text-[var(--muted-foreground)]"><span class="truncate">${escapeHtml(g.title)}</span><span class="tabular-nums font-semibold">${g.progress}%</span></div>`).join('')}
+                </div>
+
+                <div class="p-4 rounded-xl surface-muted border border-[var(--card-border)] space-y-1.5 text-xs">
+                  <h3 class="text-sm font-bold">${escapeHtml(t('aiTaskCompletion'))}</h3>
+                  <div class="tabular-nums">Tasks: <strong>${report.tasks.done}/${report.tasks.total}</strong> (${report.tasks.rate}%)</div>
+                  <div class="tabular-nums">Journal: <strong>${report.journal.days}</strong> days · Wins: <strong>${report.journal.totalWins}</strong></div>
+                  <div class="tabular-nums">Avg Energy: <strong>${report.journal.avgEnergy || '—'}/5</strong></div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4 print-keep">
+                <div class="space-y-1.5">
+                  <h3 class="text-sm font-bold">${escapeHtml(t('aiHighlights'))}</h3>
+                  <ul class="space-y-1 text-xs text-[var(--muted-foreground)]">
+                    ${report.highlights.map(h => `<li class="flex items-start gap-2"><span style="color: var(--primary);">▸</span><span>${escapeHtml(h)}</span></li>`).join('')}
+                  </ul>
+                </div>
+                <div class="space-y-1.5">
+                  <h3 class="text-sm font-bold">${escapeHtml(t('aiNextMonth'))}</h3>
+                  <ul class="space-y-1 text-xs text-[var(--muted-foreground)]">
+                    ${report.nextMonthSuggestions.map(s => `<li class="flex items-start gap-2"><span style="color: var(--gold);">▸</span><span>${escapeHtml(s)}</span></li>`).join('')}
+                  </ul>
+                </div>
+              </div>
+
+              <div class="pt-3 border-t border-[var(--card-border)] flex flex-wrap justify-between gap-2 text-[11px] text-[var(--muted-foreground)]">
+                <span>${escapeHtml(t('aiReportEdition'))} · ${escapeHtml(t('aiBadgeLocal'))}</span>
+                <span>Generated ${escapeHtml(report.generatedAt)} · Created by Sammy</span>
+              </div>
+            </article>
+          </div>`;
+      }
+
+      function renderSamoraAI() {
+        const snap = getSamoraSnapshot();
+        const sub = ui.aiSubtab || 'coach';
+        const subTabs = [
+          { id: 'coach', label: t('aiSubCoach') },
+          { id: 'expense', label: t('aiSubExpense') },
+          { id: 'habit', label: t('aiSubHabit') },
+          { id: 'ask', label: t('aiSubAsk') },
+          { id: 'report', label: t('aiSubReport') }
+        ];
+
+        let body = '';
+        if (window.SamoraAI) {
+          if (sub === 'expense') body = renderAiExpenses(window.SamoraAI.analyzeExpenses(snap));
+          else if (sub === 'habit') body = renderAiHabits(window.SamoraAI.analyzeHabits(snap));
+          else if (sub === 'ask') body = renderAskSamora(snap);
+          else if (sub === 'report') body = renderAiReport(window.SamoraAI.buildMonthlyReport(snap));
+          else body = renderAiCoach(window.SamoraAI.analyzeCoach(snap));
+        } else {
+          body = `<div class="p-6 rounded-2xl bg-[var(--card)] border border-[var(--border)] text-sm text-[var(--muted-foreground)]">SAMORA AI module could not load. Please refresh the app.</div>`;
+        }
+
+        return `
+          <div class="panel-enter space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 no-print">
+              <div>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <h2 class="text-lg font-bold tracking-tight">${escapeHtml(t('aiTitle'))}</h2>
+                  <span class="samora-gold-pill px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider">${escapeHtml(t('aiBadgeLocal'))}</span>
+                </div>
+                <p class="text-xs text-[var(--muted-foreground)] mt-0.5">${escapeHtml(t('aiSub'))}</p>
+              </div>
+              <div class="flex items-center gap-1 p-1 rounded-xl bg-[var(--card)] border border-[var(--border)] overflow-x-auto no-scrollbar whitespace-nowrap">
+                ${subTabs.map(st => {
+                  const active = st.id === sub;
+                  return `<button type="button" data-ai-subtab="${st.id}" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer"
+                    style="${active ? 'background-color: var(--primary); color: var(--primary-foreground);' : 'color: var(--muted-foreground);'}">${escapeHtml(st.label)}</button>`;
+                }).join('')}
+              </div>
+            </div>
+            ${body}
+          </div>`;
+      }
+
+      // ============================================================
       // Main Render & Event Binding
       // ============================================================
       function updateChrome(stats, md) {
@@ -4885,6 +5714,9 @@
         document.getElementById('nav-label-expenses').textContent = t('tabExpenses');
         document.getElementById('nav-label-goals').textContent = t('tabGoals');
         document.getElementById('nav-label-daily').textContent = t('tabDaily');
+        const aiLbl = document.getElementById('nav-label-ai');
+        if (aiLbl) aiLbl.textContent = t('tabAi');
+        applyTheme();
         const saveTxt = document.getElementById('save-indicator-text');
         if (saveTxt) saveTxt.textContent = t('savedLocally');
         const fNote = document.getElementById('footer-note');
@@ -4942,6 +5774,7 @@
         else if (ui.activeTab === 'expenses') main.innerHTML = renderExpenses(stats, md);
         else if (ui.activeTab === 'goals') main.innerHTML = renderGoals(stats, md);
         else if (ui.activeTab === 'daily') main.innerHTML = renderDaily(stats, md);
+        else if (ui.activeTab === 'ai') main.innerHTML = renderSamoraAI();
 
         bindDynamicEvents(main);
       }
@@ -4967,6 +5800,48 @@
             else if (act === 'copy-prev-habits') copyPreviousMonthHabits();
           });
         });
+
+        // SAMORA AI sub-tabs, Ask SAMORA & Print Report
+        root.querySelectorAll('[data-ai-subtab]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            ui.aiSubtab = btn.dataset.aiSubtab;
+            render();
+          });
+        });
+        const askForm = root.querySelector('#ask-samora-form');
+        const askInput = root.querySelector('#ask-samora-input');
+        const submitAsk = (rawQ) => {
+          const q = String(rawQ || '').trim();
+          if (!q || !window.SamoraAI) return;
+          ui.samoraChat.push({ role: 'user', text: q });
+          const res = window.SamoraAI.askSamora(q, getSamoraSnapshot());
+          ui.samoraChat.push({ role: 'samora', text: res.answer });
+          render();
+          const feed = document.getElementById('ask-samora-feed');
+          if (feed) feed.scrollTop = feed.scrollHeight;
+          const inp = document.getElementById('ask-samora-input');
+          if (inp) inp.focus();
+        };
+        if (askForm && askInput) {
+          askForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            submitAsk(askInput.value);
+          });
+        }
+        root.querySelectorAll('[data-ask-chip]').forEach(btn => {
+          btn.addEventListener('click', () => submitAsk(btn.dataset.askChip));
+        });
+        const askClear = root.querySelector('#btn-ask-clear');
+        if (askClear) {
+          askClear.addEventListener('click', () => {
+            ui.samoraChat = [];
+            render();
+          });
+        }
+        const printBtn = root.querySelector('#btn-print-report');
+        if (printBtn) {
+          printBtn.addEventListener('click', () => window.print());
+        }
 
         // Habit toggle & CRUD
         root.querySelectorAll('[data-toggle-habit]').forEach(btn => {
@@ -5431,6 +6306,10 @@
       document.getElementById('btn-quick-add').addEventListener('click', openQuickAddModal);
       document.getElementById('btn-calculator').addEventListener('click', () => openCalculatorModal());
       document.getElementById('btn-profiles').addEventListener('click', () => openProfilesModal(null));
+      const themeBtn = document.getElementById('btn-theme-toggle');
+      if (themeBtn) themeBtn.addEventListener('click', cycleTheme);
+      const aboutBtn = document.getElementById('btn-about');
+      if (aboutBtn) aboutBtn.addEventListener('click', openAboutModal);
       document.getElementById('btn-settings').addEventListener('click', openSettingsModal);
 
       document.querySelectorAll('.tab-btn').forEach(btn => {
@@ -5478,7 +6357,7 @@
           <div class="p-5 space-y-4">
             <div class="flex items-center justify-between gap-2">
               <div class="flex items-center gap-2.5">
-                <img src="./icons/icon-192.png" alt="Monthly Tracker icon" class="w-9 h-9 rounded-xl" />
+                <img src="./icons/samora-mark.svg" alt="SAMORA icon" class="w-9 h-9 rounded-xl border border-[var(--border)]" />
                 <div>
                   <h2 class="text-base font-semibold leading-tight">${escapeHtml(t('installTitle'))}</h2>
                   <p class="text-xs text-[var(--muted-foreground)]">${escapeHtml(t('installSub'))}</p>

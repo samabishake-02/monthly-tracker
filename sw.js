@@ -1,9 +1,11 @@
-const CACHE_NAME = 'monthly-tracker-pwa-v8';
+const CACHE_NAME = 'monthly-tracker-pwa-v9';
 const APP_ASSETS = [
   './',
   './index.html',
+  './samora-ai.js',
   './manifest.webmanifest',
   './vendor/tailwindcss.min.js',
+  './icons/samora-mark.svg',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/maskable-512.png',

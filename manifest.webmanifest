@@ -1,14 +1,14 @@
 {
-  "name": "Monthly Tracker — Habits, Expenses & Goals",
-  "short_name": "Monthly",
-  "description": "Track your daily habits, monthly expenses, budgets, and goals privately and offline.",
+  "name": "SAMORA — Your Life. In Sync.",
+  "short_name": "SAMORA",
+  "description": "Personal Intelligence & Productivity Platform — AI Edition. Track habits, expenses, budgets, goals, journal & local insights privately and offline. Created by Sammy.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "display_override": ["standalone", "window-controls-overlay"],
   "orientation": "any",
-  "background_color": "#111418",
-  "theme_color": "#2563eb",
+  "background_color": "#101C19",
+  "theme_color": "#42C99A",
   "categories": ["productivity", "lifestyle", "finance"],
   "icons": [
     {
@@ -31,6 +31,13 @@
     }
   ],
   "shortcuts": [
+    {
+      "name": "SAMORA AI",
+      "short_name": "AI",
+      "description": "Open AI Coach, Expense & Habit Intelligence, Ask SAMORA",
+      "url": "./?tab=ai",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }]
+    },
     {
       "name": "Habits",
       "short_name": "Habits",
