@@ -256,6 +256,13 @@
           <span id="install-btn-label" class="hidden sm:inline">Install</span>
         </button>
 
+        <button id="btn-profiles" type="button" aria-label="Switch or manage profiles"
+                class="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl border border-[var(--border)] bg-[var(--card)] text-xs font-medium text-[var(--foreground)] surface-hover transition-colors cursor-pointer max-w-[140px]">
+          <span id="profile-chip-avatar" class="text-sm leading-none shrink-0" aria-hidden="true">🧑</span>
+          <span id="profile-chip-name" class="truncate font-semibold hidden sm:inline">Personal</span>
+          <svg class="text-[var(--muted-foreground)] shrink-0" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+
         <button id="btn-settings" type="button" aria-label="Settings and backup"
                 class="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl border border-[var(--border)] bg-[var(--card)] text-xs font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] surface-hover transition-colors cursor-pointer">
           <span id="currency-badge" class="font-semibold text-[var(--foreground)]">₹</span>
@@ -338,6 +345,8 @@
       // Constants & Configuration
       // ============================================================
       const STORAGE_KEY = 'monthly_tracker_app_v1';
+      const PROFILES_META_KEY = 'monthly_tracker_profiles_v1';
+      const PROFILE_AVATARS = ['🧑', '👨', '👩', '🎓', '💼', '🏠', '🏃', '🌟'];
       const CHART_COLORS = [
         'var(--chart-1)',
         'var(--chart-2)',
@@ -615,6 +624,26 @@
           toastDailySaved: 'Daily update saved',
           toastDailyDeleted: 'Daily update deleted',
           moods: { great: 'Great', good: 'Good', okay: 'Okay', low: 'Low', stressed: 'Stressed' },
+          profilesTitle: 'Local Profiles',
+          profilesNote: 'No password needed — each profile keeps separate habits, expenses, goals & daily updates privately on this device. For password login & multi-device sync, connect Google Sign-In later.',
+          profilesActive: 'Active',
+          profilesSwitch: 'Switch',
+          profilesNewTitle: 'Create New Profile',
+          profilesEditTitle: 'Edit Profile',
+          profilesNameLabel: 'Profile Name',
+          profilesNamePh: 'e.g., Home, Work, Amma…',
+          profilesAvatarLabel: 'Avatar',
+          profilesSampleLabel: 'Start with sample demo data',
+          profilesCreateBtn: 'Create & Switch',
+          profilesSaveBtn: 'Save Profile',
+          profilesCountLabel: 'profiles on this device',
+          toastProfileSwitched: 'Switched to',
+          toastProfileCreated: 'Profile created:',
+          toastProfileUpdated: 'Profile updated',
+          toastProfileDeleted: 'Profile deleted',
+          profilesDefaultName: 'Personal',
+          profilesKeepOne: 'Keep at least 1 profile',
+          settingsProfileLabel: 'Active profile:',
           cats: {
             All: 'All',
             Health: 'Health', Focus: 'Focus', Mindfulness: 'Mindfulness', Learning: 'Learning', Lifestyle: 'Lifestyle',
@@ -848,6 +877,26 @@
           toastDailySaved: 'Daily update save aagiduchu',
           toastDailyDeleted: 'Daily update delete aagiduchu',
           moods: { great: 'Super', good: 'Nalla', okay: 'Paravala', low: 'Konjam Low', stressed: 'Stress' },
+          profilesTitle: 'Local Profiles',
+          profilesNote: 'Password illama use panradhukku device-local profiles — ovvoru profile-kum separate habits, selavugal, ilakkugal & daily updates indha browser-la save aagum. Real password login / multi-device sync venumna Google Sign-In later add pannalam.',
+          profilesActive: 'Active',
+          profilesSwitch: 'Maathu',
+          profilesNewTitle: 'Pudhu Profile Create Pannu',
+          profilesEditTitle: 'Profile Maathu',
+          profilesNameLabel: 'Profile Peyar',
+          profilesNamePh: 'e.g., Home, Office, Amma…',
+          profilesAvatarLabel: 'Avatar',
+          profilesSampleLabel: 'Sample demo data-oda start pannu',
+          profilesCreateBtn: 'Create & Switch',
+          profilesSaveBtn: 'Save Pannu',
+          profilesCountLabel: 'profiles indha device-la irukku',
+          toastProfileSwitched: 'Switch aagiduchu:',
+          toastProfileCreated: 'Pudhu profile ready:',
+          toastProfileUpdated: 'Profile update aagiduchu',
+          toastProfileDeleted: 'Profile delete aagiduchu',
+          profilesDefaultName: 'Personal',
+          profilesKeepOne: 'Kuraiva 1 profile irukkanum',
+          settingsProfileLabel: 'Active profile:',
           cats: {
             All: 'Ellam',
             Health: 'Udal Nalam', Focus: 'Focus', Mindfulness: 'Manamaidhi', Learning: 'Kattral', Lifestyle: 'Lifestyle',
@@ -926,7 +975,7 @@
           remainingBudget: 'மீதமுள்ள பட்ஜெட்',
           edit: 'திருத்து',
           delete: 'நீக்கு',
-          entriesWord: 'பதிவுகள்',
+          entriesWord: 'பரிவர்த்தனைகள்',
           budgetUsed: 'பயன்பாடு',
           cumSpendPace: 'மொத்த செலவு vs பட்ஜெட் வேகம்',
           paceHint: 'கோடு தினசரி சராசரி பட்ஜெட் வேகத்தைக் காட்டுகிறது',
@@ -1025,7 +1074,7 @@
           gotIt: 'புரிந்தது',
           undo: 'மீட்டமை',
           habitS: 'பழக்கம்', habitP: 'பழக்கங்கள்',
-          entryS: 'பதிவு', entryP: 'பதிவுகள்',
+          entryS: 'பரிவர்த்தனை', entryP: 'பரிவர்த்தனைகள்',
           goalS: 'இலக்கு', goalP: 'இலக்குகள்',
           toastHabitUpdated: 'பழக்கம் புதுப்பிக்கப்பட்டது',
           toastHabitAdded: 'புதிய பழக்கம் சேர்க்கப்பட்டது',
@@ -1081,6 +1130,26 @@
           toastDailySaved: 'தினசரி பதிவு சேமிக்கப்பட்டது',
           toastDailyDeleted: 'தினசரி பதிவு நீக்கப்பட்டது',
           moods: { great: 'மிகச்சிறப்பு', good: 'நல்லது', okay: 'பரவாயில்லை', low: 'சோர்வு', stressed: 'அழுத்தம்' },
+          profilesTitle: 'உள்ளூர் சுயவிவரங்கள்',
+          profilesNote: 'கடவுச்சொல் தேவையில்லை — ஒவ்வொரு சுயவிவரமும் தனித்தனி பழக்கங்கள், செலவுகள், இலக்குகள் & தினசரி பதிவுகளை இந்த சாதனத்தில் சேமிக்கும். பல சாதனங்களில் ஒத்திசைக்க பின்னர் Google Sign-In சேர்க்கலாம்.',
+          profilesActive: 'செயலில்',
+          profilesSwitch: 'மாற்று',
+          profilesNewTitle: 'புதிய சுயவிவரம் உருவாக்கு',
+          profilesEditTitle: 'சுயவிவரத்தைத் திருத்து',
+          profilesNameLabel: 'சுயவிவரப் பெயர்',
+          profilesNamePh: 'எ.கா., வீடு, அலுவலகம், அம்மா…',
+          profilesAvatarLabel: 'படம்',
+          profilesSampleLabel: 'மாதிரி தரவுடன் தொடங்கு',
+          profilesCreateBtn: 'உருவாக்கி மாற்று',
+          profilesSaveBtn: 'சேமி',
+          profilesCountLabel: 'சுயவிவரங்கள் இந்த சாதனத்தில் உள்ளன',
+          toastProfileSwitched: 'மாற்றப்பட்டது:',
+          toastProfileCreated: 'சுயவிவரம் உருவாக்கப்பட்டது:',
+          toastProfileUpdated: 'சுயவிவரம் புதுப்பிக்கப்பட்டது',
+          toastProfileDeleted: 'சுயவிவரம் நீக்கப்பட்டது',
+          profilesDefaultName: 'தனிப்பட்டவை',
+          profilesKeepOne: 'குறைந்தது 1 சுயவிவரம் அவசியம்',
+          settingsProfileLabel: 'தற்போதைய சுயவிவரம்:',
           cats: {
             All: 'அனைத்தும்',
             Health: 'ஆரோக்கியம்', Focus: 'கவனம்', Mindfulness: 'மன அமைதி', Learning: 'கற்றல்', Lifestyle: 'வாழ்க்கை முறை',
@@ -1410,11 +1479,64 @@
       }
 
       // ============================================================
-      // Storage Layer (localStorage + safe in-memory fallback)
+      // Local Multi-Profile Storage Layer (Zero Passwords / Private)
       // ============================================================
-      function loadState() {
+      function getProfileStorageKey(profileId) {
+        return profileId === 'default' ? STORAGE_KEY : `monthly_tracker_profile_${profileId}`;
+      }
+
+      function loadProfilesMeta() {
         try {
-          const raw = window.localStorage.getItem(STORAGE_KEY);
+          const raw = window.localStorage.getItem(PROFILES_META_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.profiles) && parsed.profiles.length > 0) {
+              if (!parsed.profiles.some(p => p.id === parsed.activeId)) {
+                parsed.activeId = parsed.profiles[0].id;
+              }
+              return parsed;
+            }
+          }
+        } catch (err) {}
+        const init = {
+          activeId: 'default',
+          profiles: [{ id: 'default', name: 'Personal', avatar: '🧑', color: 'var(--chart-1)', createdAt: TODAY_KEY }]
+        };
+        saveProfilesMeta(init);
+        return init;
+      }
+
+      function saveProfilesMeta(meta = profilesMeta) {
+        try {
+          window.localStorage.setItem(PROFILES_META_KEY, JSON.stringify(meta));
+        } catch (err) {}
+      }
+
+      function getActiveProfile() {
+        return profilesMeta.profiles.find(p => p.id === profilesMeta.activeId) || profilesMeta.profiles[0];
+      }
+
+      let profilesMeta = loadProfilesMeta();
+
+      function createBlankProfileData(baseLang = 'tanglish', baseCurrency = 'INR') {
+        return {
+          version: 1,
+          settings: {
+            language: baseLang,
+            currency: baseCurrency,
+            monthlyBudget: 0,
+            categoryBudgets: {}
+          },
+          months: {
+            [TODAY_KEY]: { habits: [], transactions: [], goals: [], dailyUpdates: {} }
+          }
+        };
+      }
+
+      function loadState(profileId = profilesMeta.activeId) {
+        const key = getProfileStorageKey(profileId);
+        try {
+          const raw = window.localStorage.getItem(key);
           if (raw) {
             const parsed = JSON.parse(raw);
             if (parsed && parsed.months && parsed.settings) {
@@ -1425,14 +1547,15 @@
         } catch (err) {
           // Storage blocked or unavailable; fall through to seed
         }
-        const seed = createSeedData();
-        saveState(seed);
+        const seed = profileId === 'default' ? createSeedData() : createBlankProfileData();
+        saveState(seed, profileId);
         return seed;
       }
 
-      function saveState(next = state) {
+      function saveState(next = state, profileId = profilesMeta.activeId) {
+        const key = getProfileStorageKey(profileId);
         try {
-          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+          window.localStorage.setItem(key, JSON.stringify(next));
         } catch (err) {
           // Silently continue in memory
         }
@@ -1440,6 +1563,40 @@
         if (ind) {
           ind.innerHTML = `<span class="w-1.5 h-1.5 rounded-full" style="background-color: var(--success);"></span>${escapeHtml(t('savedLocally'))}`;
         }
+      }
+
+      function getProfileQuickStats(profileId) {
+        try {
+          const raw = window.localStorage.getItem(getProfileStorageKey(profileId));
+          const data = raw ? JSON.parse(raw) : (profileId === profilesMeta.activeId ? state : null);
+          const md = data?.months?.[ui.currentMonth];
+          if (!md) return { habits: 0, entries: 0, daily: 0 };
+          return {
+            habits: Array.isArray(md.habits) ? md.habits.length : 0,
+            entries: Array.isArray(md.transactions) ? md.transactions.length : 0,
+            daily: md.dailyUpdates ? Object.keys(md.dailyUpdates).length : 0
+          };
+        } catch (err) {
+          return { habits: 0, entries: 0, daily: 0 };
+        }
+      }
+
+      function switchProfile(profileId) {
+        if (!profilesMeta.profiles.some(p => p.id === profileId)) return;
+        profilesMeta.activeId = profileId;
+        saveProfilesMeta();
+        state = loadState(profileId);
+        ui.txCategoryFilter = 'All';
+        ui.txSearch = '';
+        ui.habitCategoryFilter = 'All';
+        ui.goalFilter = 'all';
+        ui.dailySearch = '';
+        ui.dailyMoodFilter = 'all';
+        ui.dailySelectedDay = ui.currentMonth === TODAY_KEY ? TODAY_DAY : 1;
+        ui.dailyDraftKey = null;
+        render();
+        const active = getActiveProfile();
+        showToast(`${t('toastProfileSwitched')} ${active.avatar} ${active.name}`);
       }
 
       function getMonthData(key = ui.currentMonth) {
@@ -3346,6 +3503,211 @@
         });
       }
 
+
+      function openProfilesModal(editProfileId = null) {
+        const editing = editProfileId ? profilesMeta.profiles.find(p => p.id === editProfileId) : null;
+        const selectedAvatar = editing?.avatar || PROFILE_AVATARS[profilesMeta.profiles.length % PROFILE_AVATARS.length];
+        const selectedColor = editing?.color || CHART_COLORS[profilesMeta.profiles.length % CHART_COLORS.length];
+
+        const listHtml = profilesMeta.profiles.map(p => {
+          const isActive = p.id === profilesMeta.activeId;
+          const ps = getProfileQuickStats(p.id);
+          return `
+            <div class="flex items-center justify-between gap-2.5 p-3 rounded-xl border transition-colors ${isActive ? 'border-[var(--primary)] today-tint' : 'border-[var(--border)] surface-hover'}">
+              <button type="button" data-prof-switch="${escapeHtml(p.id)}" class="flex-1 flex items-center gap-3 min-w-0 text-left cursor-pointer">
+                <span class="w-9 h-9 rounded-xl flex items-center justify-center text-lg shrink-0"
+                      style="background: color-mix(in srgb, ${p.color || 'var(--primary)'} 18%, transparent);">
+                  ${escapeHtml(p.avatar || '🧑')}
+                </span>
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5">
+                    <span class="text-sm font-semibold truncate">${escapeHtml(p.name)}</span>
+                    ${isActive ? `<span class="px-1.5 py-0.5 rounded-full text-xs font-semibold" style="background: color-mix(in srgb, var(--primary) 16%, transparent); color: var(--primary);">${escapeHtml(t('profilesActive'))}</span>` : ''}
+                  </div>
+                  <div class="text-xs text-[var(--muted-foreground)] tabular-nums">${ps.habits} ${escapeHtml(t('habitP'))} · ${ps.entries} ${escapeHtml(t('entriesWord'))} · ${ps.daily} ${escapeHtml(t('dailyP'))}</div>
+                </div>
+              </button>
+              <div class="flex items-center gap-1 shrink-0">
+                <button type="button" data-prof-edit="${escapeHtml(p.id)}" aria-label="Edit profile"
+                        class="p-1.5 rounded-lg text-[var(--muted-foreground)] hover:text-[var(--foreground)] surface-hover cursor-pointer">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                </button>
+                ${profilesMeta.profiles.length > 1 ? `
+                  <button type="button" data-prof-del="${escapeHtml(p.id)}" aria-label="Delete profile"
+                          class="p-1.5 rounded-lg text-[var(--muted-foreground)] hover:text-[var(--error)] surface-hover cursor-pointer">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+                  </button>
+                ` : ''}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        openModal(`
+          <div class="p-5 space-y-4">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h2 class="text-base font-semibold">${escapeHtml(t('profilesTitle'))}</h2>
+                <p class="text-xs text-[var(--muted-foreground)] mt-0.5">${profilesMeta.profiles.length} ${escapeHtml(t('profilesCountLabel'))}</p>
+              </div>
+              <button type="button" data-close-modal aria-label="Close" class="p-1.5 rounded-lg text-[var(--muted-foreground)] surface-hover cursor-pointer">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              </button>
+            </div>
+
+            <div class="p-3 rounded-xl surface-muted text-xs text-[var(--muted-foreground)] leading-relaxed">
+              ${escapeHtml(t('profilesNote'))}
+            </div>
+
+            <div class="space-y-2 max-h-[220px] overflow-y-auto thin-scroll pr-0.5">
+              ${listHtml}
+            </div>
+
+            <div id="prof-del-confirm" class="hidden p-2.5 rounded-xl border border-[var(--border)] flex items-center justify-between gap-2 text-xs">
+              <span id="prof-del-msg" class="text-[var(--foreground)] truncate"></span>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" id="prof-del-yes" class="px-2.5 py-1 rounded-md font-semibold cursor-pointer" style="background-color: var(--error); color: var(--primary-foreground);">${escapeHtml(t('confirm'))}</button>
+                <button type="button" id="prof-del-no" class="px-2 py-1 rounded-md surface-hover cursor-pointer">${escapeHtml(t('cancel'))}</button>
+              </div>
+            </div>
+
+            <form id="profile-form" class="pt-3 border-t border-[var(--card-border)] space-y-3">
+              <div class="text-xs font-semibold">${escapeHtml(editing ? t('profilesEditTitle') : t('profilesNewTitle'))}</div>
+              <div class="space-y-1">
+                <label for="prof-name" class="text-xs font-medium text-[var(--muted-foreground)]">${escapeHtml(t('profilesNameLabel'))}</label>
+                <input id="prof-name" name="name" type="text" required maxlength="32" value="${escapeHtml(editing?.name || '')}"
+                       placeholder="${escapeHtml(t('profilesNamePh'))}" class="w-full px-3 py-2 rounded-lg border text-sm" />
+              </div>
+
+              <div class="space-y-1.5">
+                <span class="text-xs font-medium text-[var(--muted-foreground)]">${escapeHtml(t('profilesAvatarLabel'))}</span>
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  ${PROFILE_AVATARS.map(av => `
+                    <label class="cursor-pointer">
+                      <input type="radio" name="avatar" value="${av}" ${selectedAvatar === av ? 'checked' : ''} class="sr-only peer" />
+                      <span class="w-9 h-9 rounded-xl border border-[var(--border)] flex items-center justify-center text-base peer-checked:border-[var(--primary)] peer-checked:ring-2 peer-checked:ring-[var(--primary)] surface-hover transition-all">${av}</span>
+                    </label>
+                  `).join('')}
+                </div>
+              </div>
+
+              <div class="flex items-center gap-2.5">
+                ${CHART_COLORS.map((col, idx) => `
+                  <label class="cursor-pointer">
+                    <input type="radio" name="color" value="${col}" ${selectedColor === col ? 'checked' : ''} class="sr-only peer" />
+                    <span class="block w-6 h-6 rounded-full transition-transform peer-checked:scale-110 peer-checked:ring-2 peer-checked:ring-offset-2 peer-checked:ring-[var(--foreground)]"
+                          style="background-color: ${col}; --tw-ring-offset-color: var(--card);" aria-label="Color ${idx + 1}"></span>
+                  </label>
+                `).join('')}
+              </div>
+
+              ${editing ? '' : `
+                <label class="inline-flex items-center gap-2 text-xs text-[var(--muted-foreground)] cursor-pointer select-none">
+                  <input type="checkbox" name="withSample" class="accent-[var(--primary)] rounded" />
+                  <span>${escapeHtml(t('profilesSampleLabel'))}</span>
+                </label>
+              `}
+
+              <div class="flex items-center justify-end gap-2 pt-1">
+                ${editing ? `<button type="button" id="prof-cancel-edit" class="px-3 py-2 rounded-xl text-xs font-medium border border-[var(--border)] surface-hover cursor-pointer">${escapeHtml(t('cancel'))}</button>` : ''}
+                <button type="submit" class="px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer hover:opacity-90"
+                        style="background-color: var(--primary); color: var(--primary-foreground);">${escapeHtml(editing ? t('profilesSaveBtn') : t('profilesCreateBtn'))}</button>
+              </div>
+            </form>
+          </div>
+        `, (el) => {
+          el.querySelectorAll('[data-close-modal]').forEach(b => b.addEventListener('click', closeModal));
+          el.querySelectorAll('[data-prof-switch]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const id = btn.dataset.profSwitch;
+              closeModal();
+              if (id !== profilesMeta.activeId) switchProfile(id);
+            });
+          });
+          el.querySelectorAll('[data-prof-edit]').forEach(btn => {
+            btn.addEventListener('click', () => openProfilesModal(btn.dataset.profEdit));
+          });
+          const cancelEdit = el.querySelector('#prof-cancel-edit');
+          if (cancelEdit) cancelEdit.addEventListener('click', () => openProfilesModal(null));
+
+          let pendingDelId = null;
+          const delBox = el.querySelector('#prof-del-confirm');
+          const delMsg = el.querySelector('#prof-del-msg');
+          el.querySelectorAll('[data-prof-del]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              if (profilesMeta.profiles.length <= 1) {
+                showToast(t('profilesKeepOne'), { tone: 'warning' });
+                return;
+              }
+              const target = profilesMeta.profiles.find(p => p.id === btn.dataset.profDel);
+              if (!target) return;
+              pendingDelId = target.id;
+              delMsg.textContent = `${t('toastDeleted')} ${target.avatar} ${target.name}?`;
+              delBox.classList.remove('hidden');
+            });
+          });
+          el.querySelector('#prof-del-no').addEventListener('click', () => {
+            pendingDelId = null;
+            delBox.classList.add('hidden');
+          });
+          el.querySelector('#prof-del-yes').addEventListener('click', () => {
+            if (!pendingDelId || profilesMeta.profiles.length <= 1) return;
+            try { window.localStorage.removeItem(getProfileStorageKey(pendingDelId)); } catch (err) {}
+            profilesMeta.profiles = profilesMeta.profiles.filter(p => p.id !== pendingDelId);
+            const switched = profilesMeta.activeId === pendingDelId;
+            if (switched) profilesMeta.activeId = profilesMeta.profiles[0].id;
+            saveProfilesMeta();
+            if (switched) state = loadState(profilesMeta.activeId);
+            ui.dailyDraftKey = null;
+            showToast(t('toastProfileDeleted'));
+            openProfilesModal(null);
+            render();
+          });
+
+          el.querySelector('#profile-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const fd = new FormData(e.target);
+            const name = String(fd.get('name') || '').trim();
+            if (!name) return;
+            const avatar = String(fd.get('avatar') || '🧑');
+            const color = String(fd.get('color') || CHART_COLORS[0]);
+            if (editing) {
+              editing.name = name;
+              editing.avatar = avatar;
+              editing.color = color;
+              saveProfilesMeta();
+              showToast(t('toastProfileUpdated'));
+              render();
+              openProfilesModal(null);
+            } else {
+              const id = uid('prof');
+              const withSample = fd.get('withSample') === 'on';
+              const newData = withSample ? createSeedData() : createBlankProfileData(getLang(), state.settings.currency || 'INR');
+              if (withSample) {
+                newData.settings.language = getLang();
+                newData.settings.currency = state.settings.currency || 'INR';
+              }
+              profilesMeta.profiles.push({ id, name, avatar, color, createdAt: TODAY_KEY });
+              profilesMeta.activeId = id;
+              saveProfilesMeta();
+              saveState(newData, id);
+              state = newData;
+              ui.txCategoryFilter = 'All';
+              ui.txSearch = '';
+              ui.habitCategoryFilter = 'All';
+              ui.goalFilter = 'all';
+              ui.dailySearch = '';
+              ui.dailyMoodFilter = 'all';
+              ui.dailySelectedDay = ui.currentMonth === TODAY_KEY ? TODAY_DAY : 1;
+              ui.dailyDraftKey = null;
+              closeModal();
+              render();
+              showToast(`${t('toastProfileCreated')} ${avatar} ${name}`);
+            }
+          });
+        });
+      }
+
       function openSettingsModal() {
         const catInputs = EXPENSE_CATEGORIES.map(c => `
           <div class="flex items-center justify-between gap-2 text-xs">
@@ -3362,7 +3724,10 @@
         openModal(`
           <div class="p-5 space-y-5">
             <div class="flex items-center justify-between">
-              <h2 class="text-base font-semibold">${escapeHtml(t('settingsTitle'))}</h2>
+              <div>
+                <h2 class="text-base font-semibold">${escapeHtml(t('settingsTitle'))}</h2>
+                <p class="text-xs text-[var(--muted-foreground)]">${escapeHtml(t('settingsProfileLabel'))} <strong>${escapeHtml(getActiveProfile().avatar)} ${escapeHtml(getActiveProfile().name)}</strong></p>
+              </div>
               <button type="button" data-close-modal aria-label="Close" class="p-1.5 rounded-lg text-[var(--muted-foreground)] surface-hover cursor-pointer">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
               </button>
@@ -3443,7 +3808,7 @@
 
           el.querySelector('#btn-export-json').addEventListener('click', () => {
             downloadFile(
-              `monthly-tracker-backup-${ui.currentMonth}.json`,
+              `monthly-tracker-${getActiveProfile().name.toLowerCase().replace(/[^a-z0-9]+/g, '-') || 'profile'}-${ui.currentMonth}.json`,
               JSON.stringify(state, null, 2),
               'application/json'
             );
@@ -3658,6 +4023,11 @@
 
         document.getElementById('current-month-label').textContent = formatMonthLabel(ui.currentMonth);
         document.getElementById('currency-badge').textContent = (CURRENCIES[state.settings.currency] || CURRENCIES.INR).symbol;
+        const ap = getActiveProfile();
+        const chipAv = document.getElementById('profile-chip-avatar');
+        const chipNm = document.getElementById('profile-chip-name');
+        if (chipAv) chipAv.textContent = ap.avatar || '🧑';
+        if (chipNm) chipNm.textContent = ap.name || t('profilesDefaultName');
         const todayBtn = document.getElementById('btn-today-month');
         todayBtn.classList.toggle('hidden', ui.currentMonth === TODAY_KEY);
 
@@ -4086,6 +4456,7 @@
         render();
       });
       document.getElementById('btn-quick-add').addEventListener('click', openQuickAddModal);
+      document.getElementById('btn-profiles').addEventListener('click', () => openProfilesModal(null));
       document.getElementById('btn-settings').addEventListener('click', openSettingsModal);
 
       document.querySelectorAll('.tab-btn').forEach(btn => {
