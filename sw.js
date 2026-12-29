@@ -1,4 +1,4 @@
-const CACHE_NAME = 'monthly-tracker-pwa-v10';
+const CACHE_NAME = 'monthly-tracker-pwa-v11';
 const APP_ASSETS = [
   './',
   './index.html',
@@ -32,6 +32,22 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+
+  // Manifest requests: always network-first so app name & icon updates apply immediately
+  if (url.pathname.endsWith('manifest.webmanifest')) {
+    event.respondWith(
+      fetch(req, { cache: 'no-store' })
+        .then((res) => {
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+          }
+          return res;
+        })
+        .catch(() => caches.match(req).then((c) => c || caches.match('./manifest.webmanifest')))
+    );
+    return;
+  }
 
   // Navigation requests: network-first with offline index fallback
   if (req.mode === 'navigate') {
