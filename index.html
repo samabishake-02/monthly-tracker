@@ -246,6 +246,21 @@
           <span id="quick-add-label">Quick Add</span>
         </button>
 
+        <button id="btn-calculator" type="button" aria-label="Calculator" title="Calculator"
+                class="inline-flex items-center justify-center p-2 rounded-xl border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] surface-hover transition-colors cursor-pointer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="4" y="2" width="16" height="20" rx="2"/>
+            <line x1="8" y1="6" x2="16" y2="6"/>
+            <line x1="8" y1="10" x2="8" y2="10.01"/>
+            <line x1="12" y1="10" x2="12" y2="10.01"/>
+            <line x1="16" y1="10" x2="16" y2="10.01"/>
+            <line x1="8" y1="14" x2="8" y2="14.01"/>
+            <line x1="12" y1="14" x2="12" y2="14.01"/>
+            <line x1="16" y1="14" x2="16" y2="18"/>
+            <line x1="8" y1="18" x2="12" y2="18"/>
+          </svg>
+        </button>
+
         <button id="btn-install-app" type="button" aria-label="Install app"
                 class="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl border border-[var(--border)] bg-[var(--card)] text-xs font-medium text-[var(--foreground)] surface-hover transition-colors cursor-pointer">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -652,6 +667,15 @@
           profilesCreateBtn: 'Create & Switch',
           profilesSaveBtn: 'Save Profile',
           profilesCountLabel: 'profiles on this device',
+          calcTitle: 'Calculator',
+          calcUseExpense: 'Log Expense',
+          calcUseIncome: 'Log Income',
+          calcCopy: 'Copy',
+          calcHistory: 'Recent',
+          calcError: 'Error',
+          calcCopied: 'Copied to clipboard',
+          calcInvalidAmt: 'Calculate a positive amount first',
+          calcOpenTooltip: 'Calculate',
           toastProfileSwitched: 'Switched to',
           toastProfileCreated: 'Profile created:',
           toastProfileUpdated: 'Profile updated',
@@ -920,6 +944,15 @@
           profilesCreateBtn: 'Create & Switch',
           profilesSaveBtn: 'Save Pannu',
           profilesCountLabel: 'profiles indha device-la irukku',
+          calcTitle: 'Calculator',
+          calcUseExpense: 'Selavu-la podu',
+          calcUseIncome: 'Varumanam-la podu',
+          calcCopy: 'Copy',
+          calcHistory: 'Recent',
+          calcError: 'Error',
+          calcCopied: 'Clipboard-la copy aagiduchu',
+          calcInvalidAmt: 'First oru positive number calculate pannunga',
+          calcOpenTooltip: 'Calculate',
           toastProfileSwitched: 'Switch aagiduchu:',
           toastProfileCreated: 'Pudhu profile ready:',
           toastProfileUpdated: 'Profile update aagiduchu',
@@ -1188,6 +1221,15 @@
           profilesCreateBtn: 'உருவாக்கி மாற்று',
           profilesSaveBtn: 'சேமி',
           profilesCountLabel: 'சுயவிவரங்கள் இந்த சாதனத்தில் உள்ளன',
+          calcTitle: 'கால்குலேட்டர்',
+          calcUseExpense: 'செலவில் சேர்',
+          calcUseIncome: 'வருமானத்தில் சேர்',
+          calcCopy: 'நகலெடு',
+          calcHistory: 'சமீபத்தியவை',
+          calcError: 'பிழை',
+          calcCopied: 'நகலெடுக்கப்பட்டது',
+          calcInvalidAmt: 'முதலில் நேர்மறை தொகையைக் கணக்கிடுக',
+          calcOpenTooltip: 'கணக்கிடு',
           toastProfileSwitched: 'மாற்றப்பட்டது:',
           toastProfileCreated: 'சுயவிவரம் உருவாக்கப்பட்டது:',
           toastProfileUpdated: 'சுயவிவரம் புதுப்பிக்கப்பட்டது',
@@ -1900,6 +1942,7 @@
       }
 
       function closeModal() {
+        if (typeof cleanupCalcKeys === 'function') cleanupCalcKeys();
         modalRoot.classList.add('hidden');
         modalCard.innerHTML = '';
         document.body.style.overflow = '';
@@ -3596,10 +3639,11 @@
         });
       }
 
-      function openTxModal(txId = null) {
+      function openTxModal(txId = null, prefill = null) {
         const md = getMonthData();
         const existing = txId ? md.transactions.find(t => t.id === txId) : null;
-        const defaultType = existing?.type || 'expense';
+        const defaultType = existing?.type || prefill?.type || 'expense';
+        const prefillAmt = (!existing && prefill?.amount > 0) ? String(prefill.amount) : '';
         const defaultDate = existing?.date || (ui.currentMonth === TODAY_KEY
           ? `${ui.currentMonth}-${String(TODAY_DAY).padStart(2, '0')}`
           : `${ui.currentMonth}-01`);
@@ -3631,9 +3675,12 @@
 
             <div class="grid grid-cols-2 gap-3">
               <div class="space-y-1">
-                <label for="tx-amount" class="text-xs font-medium text-[var(--muted-foreground)]">${escapeHtml(t('amount'))} (${escapeHtml((CURRENCIES[state.settings.currency] || CURRENCIES.INR).symbol)})</label>
+                <div class="flex items-center justify-between gap-2">
+                  <label for="tx-amount" class="text-xs font-medium text-[var(--muted-foreground)]">${escapeHtml(t('amount'))} (${escapeHtml((CURRENCIES[state.settings.currency] || CURRENCIES.INR).symbol)})</label>
+                  <button type="button" id="btn-tx-open-calc" class="text-xs font-medium cursor-pointer hover:underline" style="color: var(--link);">${escapeHtml(t('calcOpenTooltip'))}</button>
+                </div>
                 <input id="tx-amount" name="amount" type="number" step="0.01" min="0.01" required
-                       value="${existing ? existing.amount : ''}" placeholder="0" class="w-full px-3 py-2 rounded-lg border text-sm tabular-nums" />
+                       value="${existing ? existing.amount : escapeHtml(prefillAmt)}" placeholder="0" class="w-full px-3 py-2 rounded-lg border text-sm tabular-nums" />
               </div>
               <div class="space-y-1">
                 <label for="tx-date" class="text-xs font-medium text-[var(--muted-foreground)]">${escapeHtml(t('colDate'))}</label>
@@ -3668,6 +3715,14 @@
           </form>
         `, (el) => {
           el.querySelectorAll('[data-close-modal]').forEach(b => b.addEventListener('click', closeModal));
+          const txCalcBtn = el.querySelector('#btn-tx-open-calc');
+          if (txCalcBtn) {
+            txCalcBtn.addEventListener('click', () => {
+              const curAmt = el.querySelector('#tx-amount')?.value || '';
+              const curType = el.querySelector('input[name="type"]:checked')?.value || defaultType;
+              openCalculatorModal({ initial: curAmt, preferredType: curType });
+            });
+          }
           const catSelect = el.querySelector('#tx-cat');
           el.querySelectorAll('input[name="type"]').forEach(r => {
             r.addEventListener('change', () => {
@@ -4008,6 +4063,379 @@
               showToast(`${t('toastProfileCreated')} ${avatar} ${name}`);
             }
           });
+        });
+      }
+
+
+      // ============================================================
+      // Safe Built-in Calculator (No eval / Shunting-Yard Parser)
+      // ============================================================
+      const calcState = {
+        history: [],
+        keyHandler: null
+      };
+
+      function cleanupCalcKeys() {
+        if (calcState.keyHandler) {
+          document.removeEventListener('keydown', calcState.keyHandler);
+          calcState.keyHandler = null;
+        }
+      }
+
+      function evaluateCalcExpr(rawExpr) {
+        const cleaned = String(rawExpr || '')
+          .replace(/×/g, '*')
+          .replace(/÷/g, '/')
+          .replace(/−/g, '-')
+          .replace(/,/g, '')
+          .replace(/\s+/g, '');
+        if (!cleaned) return 0;
+
+        const withPct = cleaned.replace(/(\d+(?:\.\d+)?)%/g, '($1/100)');
+
+        const tokens = [];
+        let i = 0;
+        while (i < withPct.length) {
+          const ch = withPct[i];
+          const prev = tokens[tokens.length - 1];
+          const isUnaryMinus = ch === '-' && (tokens.length === 0 || prev === '(' || ['+', '-', '*', '/'].includes(prev));
+          if (/[\d.]/.test(ch) || isUnaryMinus) {
+            let numStr = ch;
+            i++;
+            while (i < withPct.length && /[\d.]/.test(withPct[i])) {
+              numStr += withPct[i++];
+            }
+            if (numStr === '-' || numStr === '.' || numStr === '-.' || (numStr.match(/\./g) || []).length > 1) {
+              throw new Error('Syntax');
+            }
+            tokens.push(parseFloat(numStr));
+          } else if (['+', '-', '*', '/', '(', ')'].includes(ch)) {
+            tokens.push(ch);
+            i++;
+          } else {
+            throw new Error('Invalid token');
+          }
+        }
+
+        const prec = { '+': 1, '-': 1, '*': 2, '/': 2 };
+        const output = [];
+        const ops = [];
+        for (const tok of tokens) {
+          if (typeof tok === 'number') {
+            output.push(tok);
+          } else if (tok === '(') {
+            ops.push(tok);
+          } else if (tok === ')') {
+            while (ops.length && ops[ops.length - 1] !== '(') output.push(ops.pop());
+            if (!ops.length) throw new Error('Paren mismatch');
+            ops.pop();
+          } else {
+            while (ops.length && ops[ops.length - 1] !== '(' && prec[ops[ops.length - 1]] >= prec[tok]) {
+              output.push(ops.pop());
+            }
+            ops.push(tok);
+          }
+        }
+        while (ops.length) {
+          const op = ops.pop();
+          if (op === '(') throw new Error('Paren mismatch');
+          output.push(op);
+        }
+
+        const stack = [];
+        for (const tok of output) {
+          if (typeof tok === 'number') {
+            stack.push(tok);
+          } else {
+            if (stack.length < 2) throw new Error('Operand missing');
+            const b = stack.pop();
+            const a = stack.pop();
+            let r;
+            if (tok === '+') r = a + b;
+            else if (tok === '-') r = a - b;
+            else if (tok === '*') r = a * b;
+            else if (tok === '/') {
+              if (b === 0) throw new Error('Divide by zero');
+              r = a / b;
+            }
+            stack.push(r);
+          }
+        }
+        if (stack.length !== 1 || !Number.isFinite(stack[0])) throw new Error('Invalid');
+        return Math.round(stack[0] * 1e10) / 1e10;
+      }
+
+      function formatCalcDisplay(valStr) {
+        if (valStr === 'Error') return t('calcError');
+        return valStr;
+      }
+
+      function openCalculatorModal(opts = {}) {
+        cleanupCalcKeys();
+        let expr = opts?.initial ? String(opts.initial).replace(/[^0-9.]/g, '') : '';
+        let display = expr || '0';
+        let justEvaluated = false;
+
+        const keyRows = [
+          [
+            { label: 'C', act: 'clear', style: 'muted' },
+            { label: '⌫', act: 'back', style: 'muted' },
+            { label: '%', act: 'val', val: '%', style: 'muted' },
+            { label: '÷', act: 'op', val: '÷', style: 'op' }
+          ],
+          [
+            { label: '7', act: 'val', val: '7' },
+            { label: '8', act: 'val', val: '8' },
+            { label: '9', act: 'val', val: '9' },
+            { label: '×', act: 'op', val: '×', style: 'op' }
+          ],
+          [
+            { label: '4', act: 'val', val: '4' },
+            { label: '5', act: 'val', val: '5' },
+            { label: '6', act: 'val', val: '6' },
+            { label: '−', act: 'op', val: '-', style: 'op' }
+          ],
+          [
+            { label: '1', act: 'val', val: '1' },
+            { label: '2', act: 'val', val: '2' },
+            { label: '3', act: 'val', val: '3' },
+            { label: '+', act: 'op', val: '+', style: 'op' }
+          ],
+          [
+            { label: '±', act: 'neg' },
+            { label: '0', act: 'val', val: '0' },
+            { label: '.', act: 'dot' },
+            { label: '=', act: 'eq', style: 'primary' }
+          ]
+        ];
+
+        const btnClass = (s) => {
+          if (s === 'primary') return 'font-bold text-base';
+          if (s === 'op') return 'font-semibold text-base surface-muted';
+          if (s === 'muted') return 'font-semibold text-sm surface-muted text-[var(--muted-foreground)]';
+          return 'font-semibold text-base bg-[var(--background)] border border-[var(--border)] surface-hover';
+        };
+        const btnStyle = (s) => {
+          if (s === 'primary') return 'background-color: var(--primary); color: var(--primary-foreground);';
+          if (s === 'op') return 'color: var(--primary);';
+          return '';
+        };
+
+        openModal(`
+          <div class="p-4 sm:p-5 space-y-3.5">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="text-base font-semibold">${escapeHtml(t('calcTitle'))}</h2>
+              <button type="button" data-close-modal aria-label="Close" class="p-1.5 rounded-lg text-[var(--muted-foreground)] surface-hover cursor-pointer">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              </button>
+            </div>
+
+            <div class="rounded-2xl border border-[var(--border)] bg-[var(--background)] px-4 py-3 text-right space-y-0.5 min-h-[78px] flex flex-col justify-end overflow-hidden">
+              <div id="calc-expr" class="text-xs text-[var(--muted-foreground)] tabular-nums truncate min-h-[18px]"></div>
+              <div id="calc-display" class="text-3xl font-bold tabular-nums tracking-tight truncate">0</div>
+            </div>
+
+            <div class="grid grid-cols-4 gap-2">
+              ${keyRows.flat().map(k => `
+                <button type="button" data-calc-act="${k.act}" ${k.val ? `data-calc-val="${escapeHtml(k.val)}"` : ''}
+                        class="h-12 rounded-xl transition-transform active:scale-95 cursor-pointer flex items-center justify-center ${btnClass(k.style)}"
+                        style="${btnStyle(k.style)}">${k.label}</button>
+              `).join('')}
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 pt-1">
+              <button type="button" id="btn-calc-copy"
+                      class="py-2 px-2 rounded-xl border border-[var(--border)] text-xs font-medium surface-hover cursor-pointer">
+                ${escapeHtml(t('calcCopy'))}
+              </button>
+              <button type="button" id="btn-calc-expense"
+                      class="py-2 px-2 rounded-xl border border-[var(--border)] text-xs font-semibold surface-hover cursor-pointer"
+                      style="color: var(--warning);">
+                ${escapeHtml(t('calcUseExpense'))}
+              </button>
+              <button type="button" id="btn-calc-income"
+                      class="py-2 px-2 rounded-xl border border-[var(--border)] text-xs font-semibold surface-hover cursor-pointer"
+                      style="color: var(--success);">
+                ${escapeHtml(t('calcUseIncome'))}
+              </button>
+            </div>
+
+            <div id="calc-history-wrap" class="pt-2 border-t border-[var(--card-border)] ${calcState.history.length === 0 ? 'hidden' : ''} space-y-1">
+              <div class="text-xs font-medium text-[var(--muted-foreground)]">${escapeHtml(t('calcHistory'))}</div>
+              <div id="calc-history-list" class="space-y-1 max-h-[112px] overflow-y-auto thin-scroll"></div>
+            </div>
+          </div>
+        `, (el) => {
+          const exprEl = el.querySelector('#calc-expr');
+          const dispEl = el.querySelector('#calc-display');
+          const histWrap = el.querySelector('#calc-history-wrap');
+          const histList = el.querySelector('#calc-history-list');
+
+          function syncDisplay() {
+            exprEl.textContent = expr;
+            dispEl.textContent = formatCalcDisplay(display);
+          }
+
+          function renderHistory() {
+            if (calcState.history.length === 0) {
+              histWrap.classList.add('hidden');
+              return;
+            }
+            histWrap.classList.remove('hidden');
+            histList.innerHTML = calcState.history.map(item => `
+              <button type="button" data-calc-hist="${escapeHtml(String(item.result))}"
+                      class="w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg text-xs surface-hover cursor-pointer tabular-nums">
+                <span class="text-[var(--muted-foreground)] truncate">${escapeHtml(item.expr)}</span>
+                <span class="font-semibold shrink-0">= ${escapeHtml(String(item.result))}</span>
+              </button>
+            `).join('');
+            histList.querySelectorAll('[data-calc-hist]').forEach(hb => {
+              hb.addEventListener('click', () => {
+                expr = hb.dataset.calcHist;
+                display = hb.dataset.calcHist;
+                justEvaluated = true;
+                syncDisplay();
+              });
+            });
+          }
+
+          function getNumericResult() {
+            try {
+              const target = (justEvaluated || !expr) ? display : expr;
+              const val = evaluateCalcExpr(target);
+              return Number.isFinite(val) ? Math.round(val * 100) / 100 : NaN;
+            } catch (err) {
+              return NaN;
+            }
+          }
+
+          function handleAction(act, val) {
+            if (act === 'clear') {
+              expr = '';
+              display = '0';
+              justEvaluated = false;
+            } else if (act === 'back') {
+              if (justEvaluated || display === 'Error') {
+                expr = '';
+                display = '0';
+                justEvaluated = false;
+              } else {
+                expr = expr.slice(0, -1);
+                display = expr || '0';
+              }
+            } else if (act === 'val') {
+              if (justEvaluated && val !== '%') {
+                expr = val;
+                justEvaluated = false;
+              } else if (display === 'Error') {
+                expr = val;
+                justEvaluated = false;
+              } else {
+                expr += val;
+              }
+              display = expr || '0';
+            } else if (act === 'dot') {
+              if (justEvaluated || display === 'Error') {
+                expr = '0.';
+                justEvaluated = false;
+              } else {
+                const lastPart = expr.split(/[+\-×÷]/).pop() || '';
+                if (!lastPart.includes('.')) expr += lastPart === '' ? '0.' : '.';
+              }
+              display = expr || '0';
+            } else if (act === 'op') {
+              if (display === 'Error') {
+                expr = '0' + val;
+              } else if (!expr) {
+                expr = display + val;
+              } else if (/[+\-×÷]$/.test(expr)) {
+                expr = expr.slice(0, -1) + val;
+              } else {
+                expr += val;
+              }
+              justEvaluated = false;
+              display = expr;
+            } else if (act === 'neg') {
+              if (display === 'Error') return;
+              if (justEvaluated || !/[+\-×÷]/.test(expr.slice(1))) {
+                const n = parseFloat(display);
+                if (Number.isFinite(n)) {
+                  const flipped = String(-n);
+                  expr = flipped;
+                  display = flipped;
+                }
+              }
+            } else if (act === 'eq') {
+              if (!expr) return;
+              try {
+                const res = evaluateCalcExpr(expr);
+                const prettyExpr = expr;
+                display = String(res);
+                expr = display;
+                justEvaluated = true;
+                calcState.history.unshift({ expr: prettyExpr, result: res });
+                if (calcState.history.length > 5) calcState.history.pop();
+                renderHistory();
+              } catch (err) {
+                display = 'Error';
+                justEvaluated = true;
+              }
+            }
+            syncDisplay();
+          }
+
+          el.querySelectorAll('[data-close-modal]').forEach(b => b.addEventListener('click', () => {
+            cleanupCalcKeys();
+            closeModal();
+          }));
+          el.querySelectorAll('[data-calc-act]').forEach(btn => {
+            btn.addEventListener('click', () => handleAction(btn.dataset.calcAct, btn.dataset.calcVal));
+          });
+
+          el.querySelector('#btn-calc-copy').addEventListener('click', async () => {
+            const num = getNumericResult();
+            const text = Number.isFinite(num) ? String(num) : dispEl.textContent;
+            try {
+              await navigator.clipboard.writeText(text);
+              showToast(t('calcCopied'));
+            } catch (err) {
+              showToast(text);
+            }
+          });
+
+          const sendToTx = (type) => {
+            const num = getNumericResult();
+            if (!Number.isFinite(num) || Math.abs(num) <= 0) {
+              showToast(t('calcInvalidAmt'), { tone: 'warning' });
+              return;
+            }
+            cleanupCalcKeys();
+            openTxModal(null, { type, amount: Math.abs(num) });
+          };
+          el.querySelector('#btn-calc-expense').addEventListener('click', () => sendToTx('expense'));
+          el.querySelector('#btn-calc-income').addEventListener('click', () => sendToTx('income'));
+
+          calcState.keyHandler = (e) => {
+            if (modalRoot.classList.contains('hidden')) {
+              cleanupCalcKeys();
+              return;
+            }
+            if (e.key === 'Escape') { cleanupCalcKeys(); return; }
+            if (/^[0-9]$/.test(e.key)) { e.preventDefault(); handleAction('val', e.key); }
+            else if (e.key === '%') { e.preventDefault(); handleAction('val', '%'); }
+            else if (e.key === '.') { e.preventDefault(); handleAction('dot'); }
+            else if (e.key === '+') { e.preventDefault(); handleAction('op', '+'); }
+            else if (e.key === '-') { e.preventDefault(); handleAction('op', '-'); }
+            else if (e.key === '*') { e.preventDefault(); handleAction('op', '×'); }
+            else if (e.key === '/') { e.preventDefault(); handleAction('op', '÷'); }
+            else if (e.key === 'Enter' || e.key === '=') { e.preventDefault(); handleAction('eq'); }
+            else if (e.key === 'Backspace') { e.preventDefault(); handleAction('back'); }
+            else if (e.key.toLowerCase() === 'c') { e.preventDefault(); handleAction('clear'); }
+          };
+          document.addEventListener('keydown', calcState.keyHandler);
+
+          syncDisplay();
+          renderHistory();
         });
       }
 
@@ -4821,6 +5249,7 @@
         render();
       });
       document.getElementById('btn-quick-add').addEventListener('click', openQuickAddModal);
+      document.getElementById('btn-calculator').addEventListener('click', () => openCalculatorModal());
       document.getElementById('btn-profiles').addEventListener('click', () => openProfilesModal(null));
       document.getElementById('btn-settings').addEventListener('click', openSettingsModal);
 
