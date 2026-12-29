@@ -590,6 +590,21 @@
           toastCopied: 'Copied',
           toastSavedTo: 'Saved to',
           dailyS: 'update', dailyP: 'updates',
+          calView: 'Calendar',
+          journalView: 'Journal',
+          calWeekdays: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+          tasksDoneCard: 'Tasks done',
+          dayTasksTitle: 'Daily Tasks',
+          addTaskPh: 'Add a task for this day…',
+          taskTimePh: 'Time',
+          noTasksDay: 'No tasks scheduled for this day yet.',
+          moreTasksLabel: 'more',
+          writeJournalBtn: 'Write Journal',
+          editJournalBtn: 'Edit Journal',
+          noJournalDay: 'No mood or journal note yet.',
+          toastTaskAdded: 'Task added',
+          toastTaskDeleted: 'Task deleted',
+          tasksWord: 'tasks',
           dailyLogsMonth: 'Logs this month',
           dailyStreak: 'Update streak',
           dailyTopMood: 'Top mood',
@@ -843,6 +858,21 @@
           toastCopied: 'Copy aagiduchu:',
           toastSavedTo: 'Save aagiduchu:',
           dailyS: 'update', dailyP: 'updates',
+          calView: 'Calendar',
+          journalView: 'Journal',
+          calWeekdays: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+          tasksDoneCard: 'Mudincha tasks',
+          dayTasksTitle: 'Daily Tasks',
+          addTaskPh: 'Indha naalukku task serkka…',
+          taskTimePh: 'Time',
+          noTasksDay: 'Indha naalukku innum tasks podala.',
+          moreTasksLabel: 'melum',
+          writeJournalBtn: 'Journal Ezhudhu',
+          editJournalBtn: 'Journal Maathu',
+          noJournalDay: 'Innum note podala.',
+          toastTaskAdded: 'Task serkkapattuchu',
+          toastTaskDeleted: 'Task delete aagiduchu',
+          tasksWord: 'tasks',
           dailyLogsMonth: 'Indha maadha logs',
           dailyStreak: 'Update streak',
           dailyTopMood: 'Top mood',
@@ -1096,6 +1126,21 @@
           toastCopied: 'நகலெடுக்கப்பட்டது:',
           toastSavedTo: 'சேமிக்கப்பட்டது:',
           dailyS: 'பதிவு', dailyP: 'பதிவுகள்',
+          calView: 'நாட்காட்டி',
+          journalView: 'நாட்குறிப்பு',
+          calWeekdays: ['ஞா', 'தி', 'செ', 'பு', 'வி', 'வெ', 'ச'],
+          tasksDoneCard: 'முடிந்த பணிகள்',
+          dayTasksTitle: 'தினசரி பணிகள்',
+          addTaskPh: 'இந்த நாளுக்கான பணி சேர்…',
+          taskTimePh: 'நேரம்',
+          noTasksDay: 'இந்த நாளுக்குப் பணிகள் இல்லை.',
+          moreTasksLabel: 'மேலும்',
+          writeJournalBtn: 'நாட்குறிப்பு எழுது',
+          editJournalBtn: 'நாட்குறிப்பு திருத்து',
+          noJournalDay: 'இன்னும் மனநிலை / குறிப்பு இல்லை.',
+          toastTaskAdded: 'பணி சேர்க்கப்பட்டது',
+          toastTaskDeleted: 'பணி நீக்கப்பட்டது',
+          tasksWord: 'பணிகள்',
           dailyLogsMonth: 'இந்த மாத பதிவுகள்',
           dailyStreak: 'தொடர் பதிவு',
           dailyTopMood: 'முக்கிய மனநிலை',
@@ -1439,6 +1484,27 @@
         mk(2, 'good', 4, 'Balanced weekend reset', 'Cleaned up workspace folders and reviewed monthly budget pace.', ['Inbox zero', 'Budget on track'], 'Plan next week priorities');
         mk(1, 'good', 4, 'Relaxed Sunday & reading milestone', 'Finished book 1 summary and prepped meals for the week ahead.', ['Meal prep ready', 'Walked 8k steps'], 'Start the week strong on Monday');
 
+        const curDailyTasks = {};
+        const addSeedTask = (day, text, done, priority, time) => {
+          if (day < 1 || day > curDays) return;
+          if (!curDailyTasks[day]) curDailyTasks[day] = [];
+          curDailyTasks[day].push({ id: uid('tk'), text, done, priority, time: time || '' });
+        };
+        addSeedTask(Math.max(1, dNow - 4), 'Pay electricity bill', true, 'High', '10:00');
+        addSeedTask(Math.max(1, dNow - 2), 'Weekly grocery haul', true, 'Medium', '17:30');
+        addSeedTask(Math.max(1, dNow - 2), 'Review monthly budget pace', true, 'Medium', '');
+        addSeedTask(Math.max(1, dNow - 1), 'Finish book 1 notes', true, 'Low', '20:00');
+        addSeedTask(dNow, 'Morning walk & stretch', true, 'Medium', '07:00');
+        addSeedTask(dNow, 'Deep work sprint (90m)', false, 'High', '10:30');
+        addSeedTask(dNow, 'Log evening expenses', false, 'Low', '21:00');
+        if (dNow + 1 <= curDays) {
+          addSeedTask(dNow + 1, 'Top up emergency fund', false, 'High', '09:00');
+          addSeedTask(dNow + 1, 'Plan next month goals', false, 'Medium', '19:00');
+        }
+        if (dNow + 2 <= curDays) {
+          addSeedTask(dNow + 2, 'Year-end desk reset', false, 'Low', '18:00');
+        }
+
         const prevDaily = {};
         if (prevDays >= 25) {
           prevDaily[25] = {
@@ -1472,7 +1538,7 @@
             }
           },
           months: {
-            [curKey]: { habits: curHabits, transactions: curTx, goals: curGoals, dailyUpdates: curDaily },
+            [curKey]: { habits: curHabits, transactions: curTx, goals: curGoals, dailyUpdates: curDaily, dailyTasks: curDailyTasks },
             [prevKey]: { habits: prevHabits, transactions: prevTx, goals: prevGoals, dailyUpdates: prevDaily }
           }
         };
@@ -1528,7 +1594,7 @@
             categoryBudgets: {}
           },
           months: {
-            [TODAY_KEY]: { habits: [], transactions: [], goals: [], dailyUpdates: {} }
+            [TODAY_KEY]: { habits: [], transactions: [], goals: [], dailyUpdates: {}, dailyTasks: {} }
           }
         };
       }
@@ -1606,6 +1672,9 @@
         if (!state.months[key].dailyUpdates || typeof state.months[key].dailyUpdates !== 'object') {
           state.months[key].dailyUpdates = {};
         }
+        if (!state.months[key].dailyTasks || typeof state.months[key].dailyTasks !== 'object') {
+          state.months[key].dailyTasks = {};
+        }
         return state.months[key];
       }
 
@@ -1625,6 +1694,7 @@
         txSearch: '',
         txSort: 'date-desc',
         goalFilter: 'all',
+        dailyViewMode: 'calendar',
         dailySelectedDay: TODAY_DAY,
         dailyMoodFilter: 'all',
         dailySearch: '',
@@ -2085,6 +2155,216 @@
         }
       }
 
+
+      function getDayTasks(md, day) {
+        const list = md.dailyTasks?.[day];
+        return Array.isArray(list) ? list : [];
+      }
+
+      function computeMonthTaskStats(md, totalDays) {
+        let total = 0;
+        let done = 0;
+        for (let d = 1; d <= totalDays; d++) {
+          const list = getDayTasks(md, d);
+          total += list.length;
+          done += list.filter(item => item.done).length;
+        }
+        return { total, done };
+      }
+
+      function renderDailyCalendarContent(stats, md, selDay, dayDateLabel, isToday, existing, snap) {
+        const { year, monthIdx } = parseMonthKey(ui.currentMonth);
+        const maxDays = stats.numDays;
+        const firstDow = new Date(year, monthIdx, 1).getDay();
+        const weekdays = I18N[getLang()].calWeekdays || I18N.en.calWeekdays;
+        const prioColor = p => p === 'High' ? 'var(--error)' : (p === 'Medium' ? 'var(--warning)' : 'var(--chart-4)');
+
+        const blankCells = Array.from({ length: firstDow }, () =>
+          `<div class="min-h-[60px] sm:min-h-[92px] rounded-xl surface-muted opacity-40"></div>`
+        ).join('');
+
+        const dayCells = [];
+        for (let d = 1; d <= maxDays; d++) {
+          const tasks = getDayTasks(md, d);
+          const tDone = tasks.filter(item => item.done).length;
+          const upd = md.dailyUpdates?.[d] || null;
+          const mMeta = upd ? getMoodMeta(upd.mood) : null;
+          const isSelected = d === selDay;
+          const isDayToday = ui.currentMonth === TODAY_KEY && d === TODAY_DAY;
+          const dow = new Date(year, monthIdx, d).getDay();
+          const isWeekend = dow === 0 || dow === 6;
+
+          const desktopPills = tasks.slice(0, 2).map(tk => `
+            <div class="hidden sm:flex items-center gap-1 px-1.5 py-0.5 rounded-md text-xs truncate ${tk.done ? 'line-through opacity-65' : ''}"
+                 style="background: color-mix(in srgb, ${tk.done ? 'var(--success)' : prioColor(tk.priority)} 15%, transparent); color: ${tk.done ? 'var(--success)' : 'var(--foreground)'};">
+              <span class="w-1.5 h-1.5 rounded-full shrink-0" style="background-color: ${tk.done ? 'var(--success)' : prioColor(tk.priority)};"></span>
+              <span class="truncate">${escapeHtml(tk.text)}</span>
+            </div>
+          `).join('');
+
+          const mobileDots = tasks.length > 0 ? `
+            <div class="sm:hidden flex items-center gap-0.5 flex-wrap mt-1">
+              ${tasks.slice(0, 3).map(tk => `<span class="w-1.5 h-1.5 rounded-full" style="background-color: ${tk.done ? 'var(--success)' : prioColor(tk.priority)};"></span>`).join('')}
+              ${tasks.length > 3 ? `<span class="text-xs leading-none text-[var(--muted-foreground)]">+</span>` : ''}
+            </div>
+          ` : '';
+
+          dayCells.push(`
+            <button type="button" data-daily-day="${d}"
+                    class="min-h-[60px] sm:min-h-[92px] p-1.5 sm:p-2 rounded-xl border text-left flex flex-col gap-1 transition-all cursor-pointer min-w-0 ${isSelected ? 'border-[var(--primary)] today-tint ring-1 ring-[var(--primary)]' : (isWeekend ? 'border-[var(--card-border)] weekend-tint surface-hover' : 'border-[var(--card-border)] surface-hover')}">
+              <div class="flex items-center justify-between gap-1 w-full">
+                <span class="inline-flex items-center justify-center w-6 h-6 rounded-full text-xs tabular-nums ${isDayToday ? 'font-bold' : 'font-semibold'}"
+                      style="${isDayToday ? 'background-color: var(--primary); color: var(--primary-foreground);' : ''}">${d}</span>
+                <span class="flex items-center gap-1 shrink-0">
+                  ${mMeta ? `<span class="text-xs leading-none" title="${escapeHtml(tMood(mMeta.id))}">${mMeta.emoji}</span>` : ''}
+                  ${tasks.length > 0 ? `<span class="hidden md:inline text-xs tabular-nums text-[var(--muted-foreground)]">${tDone}/${tasks.length}</span>` : ''}
+                </span>
+              </div>
+              <div class="space-y-0.5 min-w-0 w-full">
+                ${desktopPills}
+                ${tasks.length > 2 ? `<div class="hidden sm:block text-xs text-[var(--muted-foreground)] px-1">+${tasks.length - 2} ${escapeHtml(t('moreTasksLabel'))}</div>` : ''}
+                ${mobileDots}
+              </div>
+            </button>
+          `);
+        }
+
+        const selTasks = getDayTasks(md, selDay)
+          .slice()
+          .sort((a, b) => Number(a.done) - Number(b.done) || (a.time || '99:99').localeCompare(b.time || '99:99'));
+        const selDone = selTasks.filter(item => item.done).length;
+        const selPct = selTasks.length ? Math.round((selDone / selTasks.length) * 100) : 0;
+        const exMood = existing ? getMoodMeta(existing.mood) : null;
+
+        return `
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+            <!-- Monthly Calendar Grid -->
+            <section class="lg:col-span-2 rounded-2xl bg-[var(--card)] border border-[var(--border)] p-3 sm:p-4 space-y-2.5 min-w-0">
+              <div class="flex items-center justify-between gap-2 px-1">
+                <h2 class="text-sm font-semibold">${escapeHtml(formatMonthLabel(ui.currentMonth))}</h2>
+                <div class="flex items-center gap-2 text-xs text-[var(--muted-foreground)]">
+                  <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full" style="background-color: var(--error);"></span>${escapeHtml(tPrio('High'))}</span>
+                  <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full" style="background-color: var(--success);"></span>${escapeHtml(t('completed'))}</span>
+                </div>
+              </div>
+              <div class="grid grid-cols-7 gap-1 sm:gap-1.5 text-center">
+                ${weekdays.map(w => `<div class="text-xs font-semibold text-[var(--muted-foreground)] py-1">${escapeHtml(w)}</div>`).join('')}
+              </div>
+              <div class="grid grid-cols-7 gap-1 sm:gap-1.5">
+                ${blankCells}
+                ${dayCells.join('')}
+              </div>
+            </section>
+
+            <!-- Selected Day Tasks & Quick Update Panel -->
+            <section id="selected-day-panel" class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-4 min-w-0 flex flex-col">
+              <div class="flex items-start justify-between gap-2 pb-3 border-b border-[var(--card-border)]">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <h2 class="text-base font-semibold">${escapeHtml(dayDateLabel)}</h2>
+                    ${isToday ? `<span class="px-2 py-0.5 rounded-full text-xs font-semibold" style="background: color-mix(in srgb, var(--primary) 14%, transparent); color: var(--primary);">${escapeHtml(t('today'))}</span>` : ''}
+                  </div>
+                  <p class="text-xs text-[var(--muted-foreground)] tabular-nums mt-0.5">
+                    ${selDone}/${selTasks.length} ${escapeHtml(t('tasksWord'))} · ${snap.habitsDone}/${snap.totalHabits} ${escapeHtml(t('habitP'))} · ${escapeHtml(formatMoney(snap.spent))}
+                  </p>
+                </div>
+                <div class="flex items-center gap-1 shrink-0">
+                  <button type="button" data-daily-shift="-1" aria-label="Previous day" class="p-1.5 rounded-lg border border-[var(--border)] surface-hover cursor-pointer">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+                  </button>
+                  <button type="button" data-daily-shift="1" aria-label="Next day" class="p-1.5 rounded-lg border border-[var(--border)] surface-hover cursor-pointer">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Daily Tasks List -->
+              <div class="space-y-3 flex-1">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-semibold">${escapeHtml(t('dayTasksTitle'))}</span>
+                  ${selTasks.length > 0 ? `<span class="text-xs font-semibold tabular-nums" style="color: ${selPct >= 100 ? 'var(--success)' : 'var(--muted-foreground)'};">${selPct}%</span>` : ''}
+                </div>
+                ${selTasks.length > 0 ? `
+                  <div class="w-full h-1.5 rounded-full overflow-hidden surface-muted">
+                    <div class="h-full rounded-full transition-all duration-300" style="width: ${selPct}%; background-color: ${selPct >= 100 ? 'var(--success)' : 'var(--primary)'};"></div>
+                  </div>
+                ` : ''}
+
+                <!-- Add Task Form -->
+                <form id="daily-task-form" class="space-y-2">
+                  <input id="daily-task-text" type="text" required maxlength="90"
+                         placeholder="${escapeHtml(t('addTaskPh'))}"
+                         class="w-full px-3 py-2 rounded-lg border text-xs" />
+                  <div class="flex items-center gap-2">
+                    <input id="daily-task-time" type="time" aria-label="${escapeHtml(t('taskTimePh'))}"
+                           class="px-2 py-1.5 rounded-lg border text-xs tabular-nums w-[108px]" />
+                    <select id="daily-task-prio" aria-label="${escapeHtml(t('priority'))}" class="flex-1 min-w-0 px-2 py-1.5 rounded-lg border text-xs">
+                      <option value="Medium">${escapeHtml(tPrio('Medium'))}</option>
+                      <option value="High">${escapeHtml(tPrio('High'))}</option>
+                      <option value="Low">${escapeHtml(tPrio('Low'))}</option>
+                    </select>
+                    <button type="submit" class="px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer hover:opacity-90 shrink-0"
+                            style="background-color: var(--primary); color: var(--primary-foreground);">${escapeHtml(t('addBtn'))}</button>
+                  </div>
+                </form>
+
+                ${selTasks.length === 0 ? `
+                  <div class="py-6 text-center text-xs text-[var(--muted-foreground)]">
+                    ${escapeHtml(t('noTasksDay'))}
+                  </div>
+                ` : `
+                  <ul class="space-y-1.5 max-h-[300px] overflow-y-auto thin-scroll pr-0.5">
+                    ${selTasks.map(tk => `
+                      <li class="flex items-center gap-2 p-2 rounded-xl border border-[var(--card-border)] surface-hover group">
+                        <button type="button" data-toggle-task="${escapeHtml(tk.id)}" data-task-day="${selDay}"
+                                aria-label="Toggle task"
+                                class="flex-1 flex items-center gap-2.5 min-w-0 text-left cursor-pointer">
+                          <span class="w-4 h-4 rounded flex items-center justify-center shrink-0 transition-all"
+                                style="${tk.done ? 'background-color: var(--success); color: var(--primary-foreground);' : `border: 1.5px solid ${prioColor(tk.priority)};`}">
+                            ${tk.done ? '<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>' : ''}
+                          </span>
+                          <div class="min-w-0 flex-1">
+                            <div class="text-xs font-medium truncate ${tk.done ? 'line-through text-[var(--muted-foreground)]' : ''}">${escapeHtml(tk.text)}</div>
+                            ${(tk.time || tk.priority === 'High') ? `
+                              <div class="flex items-center gap-1.5 text-xs text-[var(--muted-foreground)] tabular-nums">
+                                ${tk.time ? `<span>${escapeHtml(tk.time)}</span>` : ''}
+                                ${tk.priority === 'High' ? `<span style="color: var(--error);">${escapeHtml(tPrio('High'))}</span>` : ''}
+                              </div>
+                            ` : ''}
+                          </div>
+                        </button>
+                        <button type="button" data-del-task="${escapeHtml(tk.id)}" data-task-day="${selDay}" aria-label="Delete task"
+                                class="p-1 rounded-md text-[var(--muted-foreground)] hover:text-[var(--error)] opacity-75 sm:opacity-0 sm:group-hover:opacity-100 cursor-pointer shrink-0">
+                          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                        </button>
+                      </li>
+                    `).join('')}
+                  </ul>
+                `}
+              </div>
+
+              <!-- Quick Journal Link Card -->
+              <div class="pt-3 border-t border-[var(--card-border)] flex items-center justify-between gap-2.5">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="w-8 h-8 rounded-lg flex items-center justify-center text-base shrink-0"
+                        style="background: color-mix(in srgb, ${exMood ? exMood.color : 'var(--primary)'} 14%, transparent);">
+                    ${exMood ? exMood.emoji : '✍️'}
+                  </span>
+                  <div class="min-w-0">
+                    <div class="text-xs font-semibold truncate">${existing ? escapeHtml(existing.headline || tMood(existing.mood)) : escapeHtml(t('journalView'))}</div>
+                    <div class="text-xs text-[var(--muted-foreground)] truncate">${existing ? escapeHtml(existing.notes || `${tMood(existing.mood)} · ⚡${existing.energy || 4}/5`) : escapeHtml(t('noJournalDay'))}</div>
+                  </div>
+                </div>
+                <button type="button" data-daily-view="journal"
+                        class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] text-xs font-medium surface-hover cursor-pointer shrink-0">
+                  ${escapeHtml(existing ? t('editJournalBtn') : t('writeJournalBtn'))}
+                </button>
+              </div>
+            </section>
+          </div>
+        `;
+      }
+
       function renderDaily(stats, md) {
         const { year, monthIdx } = parseMonthKey(ui.currentMonth);
         const maxDays = stats.numDays;
@@ -2131,26 +2411,65 @@
           .sort((a, b) => Number(b.day) - Number(a.day));
 
         const topMoodMeta = dStats.topMood ? getMoodMeta(dStats.topMood) : null;
+        const mTasks = computeMonthTaskStats(md, maxDays);
+
+        const viewSwitcher = `
+          <div class="flex items-center justify-between gap-3 flex-wrap">
+            <div class="inline-flex p-0.5 rounded-xl border border-[var(--border)] bg-[var(--card)]">
+              <button type="button" data-daily-view="calendar"
+                      class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold cursor-pointer transition-colors"
+                      style="${ui.dailyViewMode === 'calendar' ? 'background-color: var(--primary); color: var(--primary-foreground);' : 'color: var(--muted-foreground);'}">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                ${escapeHtml(t('calView'))}
+              </button>
+              <button type="button" data-daily-view="journal"
+                      class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold cursor-pointer transition-colors"
+                      style="${ui.dailyViewMode === 'journal' ? 'background-color: var(--primary); color: var(--primary-foreground);' : 'color: var(--muted-foreground);'}">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                ${escapeHtml(t('journalView'))}
+              </button>
+            </div>
+            ${ui.currentMonth === TODAY_KEY && selDay !== TODAY_DAY ? `<button type="button" data-daily-day="${TODAY_DAY}" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs font-medium surface-hover cursor-pointer">${escapeHtml(t('today'))}</button>` : ''}
+          </div>
+        `;
+
+        const summaryStrip = `
+          <section class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4">
+              <div class="text-xs font-medium text-[var(--muted-foreground)]">${escapeHtml(t('tasksDoneCard'))}</div>
+              <div class="text-2xl font-bold tabular-nums mt-1">${mTasks.done} <span class="text-sm font-normal text-[var(--muted-foreground)]">/ ${mTasks.total}</span></div>
+            </div>
+            <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4">
+              <div class="text-xs font-medium text-[var(--muted-foreground)]">${escapeHtml(t('dailyLogsMonth'))}</div>
+              <div class="text-2xl font-bold tabular-nums mt-1">${dStats.count} <span class="text-sm font-normal text-[var(--muted-foreground)]">/ ${maxDays}</span></div>
+            </div>
+            <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4">
+              <div class="text-xs font-medium text-[var(--muted-foreground)]">${escapeHtml(t('dailyStreak'))}</div>
+              <div class="text-2xl font-bold tabular-nums mt-1" style="color: ${dStats.streak > 0 ? 'var(--success)' : 'var(--foreground)'};">${dStats.streak} <span class="text-sm font-normal text-[var(--muted-foreground)]">${escapeHtml(t('daysWord'))}</span></div>
+            </div>
+            <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4">
+              <div class="text-xs font-medium text-[var(--muted-foreground)]">${escapeHtml(t('dailyTopMood'))}</div>
+              <div class="text-2xl font-bold mt-1 flex items-center gap-2">
+                ${topMoodMeta ? `<span>${topMoodMeta.emoji}</span><span class="text-base font-semibold">${escapeHtml(tMood(topMoodMeta.id))}</span>` : '<span class="text-sm font-normal text-[var(--muted-foreground)]">—</span>'}
+              </div>
+            </div>
+          </section>
+        `;
+
+        if (ui.dailyViewMode === 'calendar') {
+          return `
+            <div class="space-y-4 panel-enter">
+              ${summaryStrip}
+              ${viewSwitcher}
+              ${renderDailyCalendarContent(stats, md, selDay, dayDateLabel, isToday, existing, snap)}
+            </div>
+          `;
+        }
 
         return `
           <div class="space-y-4 panel-enter">
-            <!-- Summary Strip -->
-            <section class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-              <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4">
-                <div class="text-xs font-medium text-[var(--muted-foreground)]">${escapeHtml(t('dailyLogsMonth'))}</div>
-                <div class="text-2xl font-bold tabular-nums mt-1">${dStats.count} <span class="text-sm font-normal text-[var(--muted-foreground)]">/ ${maxDays}</span></div>
-              </div>
-              <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4">
-                <div class="text-xs font-medium text-[var(--muted-foreground)]">${escapeHtml(t('dailyStreak'))}</div>
-                <div class="text-2xl font-bold tabular-nums mt-1" style="color: ${dStats.streak > 0 ? 'var(--success)' : 'var(--foreground)'};">${dStats.streak} <span class="text-sm font-normal text-[var(--muted-foreground)]">${escapeHtml(t('daysWord'))}</span></div>
-              </div>
-              <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4">
-                <div class="text-xs font-medium text-[var(--muted-foreground)]">${escapeHtml(t('dailyTopMood'))}</div>
-                <div class="text-2xl font-bold mt-1 flex items-center gap-2">
-                  ${topMoodMeta ? `<span>${topMoodMeta.emoji}</span><span class="text-base font-semibold">${escapeHtml(tMood(topMoodMeta.id))}</span>` : '<span class="text-sm font-normal text-[var(--muted-foreground)]">—</span>'}
-                </div>
-              </div>
-            </section>
+            ${summaryStrip}
+            ${viewSwitcher}
 
             <!-- Day Picker Strip -->
             <section class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-3.5 sm:p-4 space-y-3">
@@ -2445,7 +2764,12 @@
                         ${tdMood ? `<span class="text-xs font-medium" style="color: ${tdMood.color};">${escapeHtml(tMood(tdMood.id))} · ⚡${td.energy || 4}/5</span>` : ''}
                       </div>
                       <p class="text-xs text-[var(--muted-foreground)] truncate">
-                        ${td ? escapeHtml(td.headline || td.notes || td.tomorrow || '') : escapeHtml(t('dailyTodayStripEmpty'))}
+                        ${(() => {
+                          const tkList = getDayTasks(md, checkDay);
+                          const tkDone = tkList.filter(item => item.done).length;
+                          const tkPrefix = tkList.length > 0 ? `${tkDone}/${tkList.length} ${t('tasksWord')} · ` : '';
+                          return escapeHtml(tkPrefix + (td ? (td.headline || td.notes || td.tomorrow || '') : t('dailyTodayStripEmpty')));
+                        })()}
                       </p>
                     </div>
                   </div>
@@ -3202,6 +3526,7 @@
               if (kind === 'daily') {
                 closeModal();
                 ui.activeTab = 'daily';
+                ui.dailyViewMode = 'calendar';
                 ui.dailySelectedDay = ui.currentMonth === TODAY_KEY ? TODAY_DAY : 1;
                 ui.dailyDraftKey = null;
                 render();
@@ -3860,7 +4185,7 @@
               render();
               showToast(t('toastSampleRestored'));
             } else if (pendingDanger === 'clear') {
-              state.months = { [ui.currentMonth]: { habits: [], transactions: [], goals: [], dailyUpdates: {} } };
+              state.months = { [ui.currentMonth]: { habits: [], transactions: [], goals: [], dailyUpdates: {}, dailyTasks: {} } };
               saveState();
               closeModal();
               render();
@@ -4239,6 +4564,67 @@
           });
         });
 
+
+
+        // Calendar view switcher & Daily Tasks events
+        root.querySelectorAll('[data-daily-view]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            ui.dailyViewMode = btn.dataset.dailyView;
+            render();
+          });
+        });
+        const taskForm = root.querySelector('#daily-task-form');
+        if (taskForm) {
+          taskForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const textInp = taskForm.querySelector('#daily-task-text');
+            const text = String(textInp?.value || '').trim();
+            if (!text) return;
+            const time = String(taskForm.querySelector('#daily-task-time')?.value || '').trim();
+            const priority = String(taskForm.querySelector('#daily-task-prio')?.value || 'Medium');
+            const md = getMonthData();
+            const day = clamp(ui.dailySelectedDay || 1, 1, daysInMonth(ui.currentMonth));
+            if (!Array.isArray(md.dailyTasks[day])) md.dailyTasks[day] = [];
+            md.dailyTasks[day].push({ id: uid('tk'), text, done: false, priority, time });
+            saveState();
+            render();
+            showToast(t('toastTaskAdded'));
+            document.getElementById('daily-task-text')?.focus();
+          });
+        }
+        root.querySelectorAll('[data-toggle-task]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const md = getMonthData();
+            const day = parseInt(btn.dataset.taskDay, 10);
+            const tk = getDayTasks(md, day).find(item => item.id === btn.dataset.toggleTask);
+            if (!tk) return;
+            tk.done = !tk.done;
+            saveState();
+            render();
+          });
+        });
+        root.querySelectorAll('[data-del-task]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const md = getMonthData();
+            const day = parseInt(btn.dataset.taskDay, 10);
+            const list = md.dailyTasks[day];
+            if (!Array.isArray(list)) return;
+            const idx = list.findIndex(item => item.id === btn.dataset.delTask);
+            if (idx === -1) return;
+            const [removed] = list.splice(idx, 1);
+            if (list.length === 0) delete md.dailyTasks[day];
+            saveState();
+            render();
+            showToast(t('toastTaskDeleted'), {
+              undo: () => {
+                if (!Array.isArray(md.dailyTasks[day])) md.dailyTasks[day] = [];
+                md.dailyTasks[day].splice(idx, 0, removed);
+                saveState();
+                render();
+              }
+            });
+          });
+        });
 
         // Daily Updates events
         root.querySelectorAll('[data-open-daily-day]').forEach(btn => {
