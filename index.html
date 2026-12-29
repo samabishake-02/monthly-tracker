@@ -2747,38 +2747,16 @@
               </div>
             </section>
 
-            <!-- Today's Daily Update Strip -->
+            <!-- Main Dashboard Calendar & Daily Tasks -->
             ${(() => {
-              const td = md.dailyUpdates?.[checkDay] || null;
-              const tdMood = td ? getMoodMeta(td.mood) : null;
-              return `
-                <section class="rounded-2xl bg-[var(--card)] border border-[var(--border)] px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <div class="flex items-center gap-3 min-w-0">
-                    <span class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 text-base"
-                          style="background: color-mix(in srgb, ${tdMood ? tdMood.color : 'var(--primary)'} 14%, transparent);">
-                      ${tdMood ? tdMood.emoji : '✍️'}
-                    </span>
-                    <div class="min-w-0">
-                      <div class="flex items-center gap-2 flex-wrap">
-                        <span class="text-xs font-semibold">${escapeHtml(dayLabel)} · ${escapeHtml(t('dailyTodayStripTitle'))}</span>
-                        ${tdMood ? `<span class="text-xs font-medium" style="color: ${tdMood.color};">${escapeHtml(tMood(tdMood.id))} · ⚡${td.energy || 4}/5</span>` : ''}
-                      </div>
-                      <p class="text-xs text-[var(--muted-foreground)] truncate">
-                        ${(() => {
-                          const tkList = getDayTasks(md, checkDay);
-                          const tkDone = tkList.filter(item => item.done).length;
-                          const tkPrefix = tkList.length > 0 ? `${tkDone}/${tkList.length} ${t('tasksWord')} · ` : '';
-                          return escapeHtml(tkPrefix + (td ? (td.headline || td.notes || td.tomorrow || '') : t('dailyTodayStripEmpty')));
-                        })()}
-                      </p>
-                    </div>
-                  </div>
-                  <button type="button" data-open-daily-day="${checkDay}"
-                          class="px-3.5 py-2 rounded-xl text-xs font-semibold shrink-0 cursor-pointer border border-[var(--border)] surface-hover transition-colors">
-                    ${escapeHtml(td ? t('dailyOpenDaily') : t('dailyWriteUpdate'))}
-                  </button>
-                </section>
-              `;
+              const { year, monthIdx } = parseMonthKey(ui.currentMonth);
+              const selDay = clamp(ui.dailySelectedDay || checkDay, 1, stats.numDays);
+              ui.dailySelectedDay = selDay;
+              const existing = md.dailyUpdates?.[selDay] || null;
+              const snap = getDaySnapshot(md, ui.currentMonth, selDay);
+              const dayDateLabel = `${SHORT_MONTH_NAMES[monthIdx]} ${selDay}, ${year}`;
+              const isToday = ui.currentMonth === TODAY_KEY && selDay === TODAY_DAY;
+              return renderDailyCalendarContent(stats, md, selDay, dayDateLabel, isToday, existing, snap);
             })()}
 
             <!-- Charts Row -->
@@ -4570,6 +4548,7 @@
         root.querySelectorAll('[data-daily-view]').forEach(btn => {
           btn.addEventListener('click', () => {
             ui.dailyViewMode = btn.dataset.dailyView;
+            if (btn.dataset.dailyView === 'journal') ui.activeTab = 'daily';
             render();
           });
         });
