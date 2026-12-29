@@ -12,19 +12,19 @@
   "categories": ["productivity", "lifestyle", "finance"],
   "icons": [
     {
-      "src": "./icons/icon-192.png",
+      "src": "./icons/icon-192.png?v=samora10",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "./icons/icon-512.png",
+      "src": "./icons/icon-512.png?v=samora10",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "./icons/maskable-512.png",
+      "src": "./icons/maskable-512.png?v=samora10",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
@@ -36,35 +36,35 @@
       "short_name": "AI",
       "description": "Open AI Coach, Expense & Habit Intelligence, Ask SAMORA",
       "url": "./?tab=ai",
-      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }]
+      "icons": [{ "src": "./icons/icon-192.png?v=samora10", "sizes": "192x192" }]
     },
     {
       "name": "Habits",
       "short_name": "Habits",
       "description": "Check off today's habits",
       "url": "./?tab=habits",
-      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }]
+      "icons": [{ "src": "./icons/icon-192.png?v=samora10", "sizes": "192x192" }]
     },
     {
       "name": "Expenses",
       "short_name": "Expenses",
       "description": "Log an expense or check budget pace",
       "url": "./?tab=expenses",
-      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }]
+      "icons": [{ "src": "./icons/icon-192.png?v=samora10", "sizes": "192x192" }]
     },
     {
       "name": "Goals",
       "short_name": "Goals",
       "description": "Update monthly goals and milestones",
       "url": "./?tab=goals",
-      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }]
+      "icons": [{ "src": "./icons/icon-192.png?v=samora10", "sizes": "192x192" }]
     },
     {
       "name": "Daily Updates",
       "short_name": "Daily",
       "description": "Write today's mood, wins, and notes",
       "url": "./?tab=daily",
-      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }]
+      "icons": [{ "src": "./icons/icon-192.png?v=samora10", "sizes": "192x192" }]
     }
   ]
 }

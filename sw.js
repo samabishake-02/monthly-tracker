@@ -1,4 +1,4 @@
-const CACHE_NAME = 'monthly-tracker-pwa-v9';
+const CACHE_NAME = 'monthly-tracker-pwa-v10';
 const APP_ASSETS = [
   './',
   './index.html',
