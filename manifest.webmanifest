@@ -51,6 +51,13 @@
       "description": "Update monthly goals and milestones",
       "url": "./?tab=goals",
       "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Daily Updates",
+      "short_name": "Daily",
+      "description": "Write today's mood, wins, and notes",
+      "url": "./?tab=daily",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }]
     }
   ]
 }
