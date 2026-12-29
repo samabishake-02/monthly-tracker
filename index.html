@@ -668,6 +668,14 @@
           profilesSaveBtn: 'Save Profile',
           profilesCountLabel: 'profiles on this device',
           calcTitle: 'Calculator',
+          quickExpTitle: 'Quick Add Expense',
+          quickExpDescPh: 'What did you spend on? (e.g., Tea, Auto)',
+          liveCurrentTotal: 'Current Total',
+          liveNewTotal: 'New Total',
+          liveLeftBudget: 'Budget left',
+          saveAndAddNext: 'Save & Add Next',
+          sessionAdded: 'Added now:',
+          quickAddHint: 'Press Enter to keep adding expenses continuously.',
           calcUseExpense: 'Log Expense',
           calcUseIncome: 'Log Income',
           calcCopy: 'Copy',
@@ -945,6 +953,14 @@
           profilesSaveBtn: 'Save Pannu',
           profilesCountLabel: 'profiles indha device-la irukku',
           calcTitle: 'Calculator',
+          quickExpTitle: 'Quick Expense Podu',
+          quickExpDescPh: 'Enna selavu? (e.g., Tea, Auto)',
+          liveCurrentTotal: 'Ippo Total',
+          liveNewTotal: 'Pudhu Total',
+          liveLeftBudget: 'Micha budget',
+          saveAndAddNext: 'Save & Innoru Podu',
+          sessionAdded: 'Ippo serthadhu:',
+          quickAddHint: 'Enter press panni thodarnthu selavugal add pannikite irukkalam.',
           calcUseExpense: 'Selavu-la podu',
           calcUseIncome: 'Varumanam-la podu',
           calcCopy: 'Copy',
@@ -1222,6 +1238,14 @@
           profilesSaveBtn: 'சேமி',
           profilesCountLabel: 'சுயவிவரங்கள் இந்த சாதனத்தில் உள்ளன',
           calcTitle: 'கால்குலேட்டர்',
+          quickExpTitle: 'விரைவு செலவு சேர்',
+          quickExpDescPh: 'என்ன செலவு? (எ.கா., டீ, ஆட்டோ)',
+          liveCurrentTotal: 'தற்போதைய மொத்தம்',
+          liveNewTotal: 'புதிய மொத்தம்',
+          liveLeftBudget: 'மீதமுள்ள பட்ஜெட்',
+          saveAndAddNext: 'சேமி & அடுத்தது',
+          sessionAdded: 'இப்போது சேர்த்தது:',
+          quickAddHint: 'தொடர்ந்து செலவுகளைச் சேர்க்க Enter அழுத்தவும்.',
           calcUseExpense: 'செலவில் சேர்',
           calcUseIncome: 'வருமானத்தில் சேர்',
           calcCopy: 'நகலெடு',
@@ -1698,6 +1722,8 @@
         ui.txSearch = '';
         ui.habitCategoryFilter = 'All';
         ui.goalFilter = 'all';
+        ui.sessionExpSum = 0;
+        ui.sessionExpCount = 0;
         ui.dailySearch = '';
         ui.dailyMoodFilter = 'all';
         ui.dailySelectedDay = ui.currentMonth === TODAY_KEY ? TODAY_DAY : 1;
@@ -1744,6 +1770,9 @@
         dailyDraftKey: null,
         dailyDraftMood: null,
         dailyDraftEnergy: null,
+        sessionExpSum: 0,
+        sessionExpCount: 0,
+        lastQuickCat: 'Groceries',
         undoStack: null
       };
 
@@ -3241,6 +3270,36 @@
               </div>
             </section>
 
+            <!-- Inline Quick Add Expense Bar (Continuous Entry with Live Total) -->
+            <section class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-3.5 sm:p-4 space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-semibold">${escapeHtml(t('quickExpTitle'))}</span>
+                <div class="flex items-center gap-2 flex-wrap text-xs tabular-nums">
+                  ${ui.sessionExpCount > 0 ? `<span class="px-2 py-0.5 rounded-full font-semibold" style="background: color-mix(in srgb, var(--success) 14%, transparent); color: var(--success);">${escapeHtml(t('sessionAdded'))} +${escapeHtml(formatMoney(ui.sessionExpSum, true))} (${ui.sessionExpCount})</span>` : ''}
+                  <span id="quick-exp-preview" class="text-[var(--muted-foreground)]">${escapeHtml(t('liveCurrentTotal'))}: <strong class="text-[var(--foreground)]">${escapeHtml(formatMoney(stats.expense, true))}</strong></span>
+                </div>
+              </div>
+              <form id="quick-exp-form" class="grid grid-cols-2 sm:grid-cols-12 gap-2">
+                <input id="quick-exp-amount" type="number" step="0.01" min="0.01" required
+                       placeholder="${escapeHtml((CURRENCIES[state.settings.currency] || CURRENCIES.INR).symbol)} 0"
+                       aria-label="${escapeHtml(t('amount'))}"
+                       class="col-span-1 sm:col-span-2 px-3 py-2 rounded-lg border text-xs tabular-nums font-semibold" />
+                <input id="quick-exp-desc" type="text" maxlength="80"
+                       placeholder="${escapeHtml(t('quickExpDescPh'))}"
+                       aria-label="${escapeHtml(t('description'))}"
+                       class="col-span-2 sm:col-span-5 px-3 py-2 rounded-lg border text-xs order-3 sm:order-none" />
+                <select id="quick-exp-cat" aria-label="${escapeHtml(t('colCategory'))}"
+                        class="col-span-1 sm:col-span-3 px-2.5 py-2 rounded-lg border text-xs">
+                  ${EXPENSE_CATEGORIES.map(c => `<option value="${escapeHtml(c.name)}" ${ui.lastQuickCat === c.name ? 'selected' : ''}>${escapeHtml(tCat(c.name))}</option>`).join('')}
+                </select>
+                <button type="submit" class="col-span-2 sm:col-span-2 px-3 py-2 rounded-lg text-xs font-semibold cursor-pointer hover:opacity-90 transition-opacity order-4 sm:order-none"
+                        style="background-color: var(--primary); color: var(--primary-foreground);">
+                  + ${escapeHtml(t('addBtn'))}
+                </button>
+              </form>
+              <p class="text-xs text-[var(--muted-foreground)]">${escapeHtml(t('quickAddHint'))}</p>
+            </section>
+
             <!-- Ledger Toolbar -->
             <section class="rounded-2xl bg-[var(--card)] border border-[var(--border)] overflow-hidden">
               <div class="p-3.5 sm:p-4 border-b border-[var(--card-border)] flex flex-col gap-3">
@@ -3707,8 +3766,17 @@
                      value="${escapeHtml(existing?.notes || '')}" placeholder="${escapeHtml(t('notesPh'))}" class="w-full px-3 py-2 rounded-lg border text-sm" />
             </div>
 
-            <div class="flex items-center justify-end gap-2 pt-2 border-t border-[var(--card-border)]">
+            ${existing ? '' : `
+              <div id="tx-live-total" class="rounded-xl surface-muted px-3 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs tabular-nums"></div>
+              <div id="tx-session-chip" class="hidden text-xs font-medium tabular-nums" style="color: var(--success);"></div>
+            `}
+
+            <div class="flex items-center justify-end gap-2 pt-2 border-t border-[var(--card-border)] flex-wrap">
               <button type="button" data-close-modal class="px-3.5 py-2 rounded-xl text-xs font-medium border border-[var(--border)] surface-hover cursor-pointer">${escapeHtml(t('cancel'))}</button>
+              ${existing ? '' : `
+                <button type="button" id="btn-tx-save-next" class="px-3.5 py-2 rounded-xl text-xs font-semibold border border-[var(--primary)] cursor-pointer surface-hover"
+                        style="color: var(--primary);">${escapeHtml(t('saveAndAddNext'))}</button>
+              `}
               <button type="submit" class="px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer hover:opacity-90"
                       style="background-color: var(--primary); color: var(--primary-foreground);">${escapeHtml(existing ? t('saveChanges') : t('addBtn'))}</button>
             </div>
@@ -3724,40 +3792,110 @@
             });
           }
           const catSelect = el.querySelector('#tx-cat');
+          const amtInput = el.querySelector('#tx-amount');
+          const dateInput = el.querySelector('#tx-date');
+          const descInput = el.querySelector('#tx-desc');
+          const notesInput = el.querySelector('#tx-notes');
+          const liveBox = el.querySelector('#tx-live-total');
+          const sessionChip = el.querySelector('#tx-session-chip');
+          let modalSessionSum = 0;
+          let modalSessionCount = 0;
+
+          function updateLivePreview() {
+            if (!liveBox || existing) return;
+            const curType = el.querySelector('input[name="type"]:checked')?.value || 'expense';
+            const dateVal = String(dateInput?.value || defaultDate);
+            const targetKey = dateVal.slice(0, 7) || ui.currentMonth;
+            const mStats = computeMonthStats(targetKey);
+            const addVal = Math.max(0, parseFloat(amtInput?.value) || 0);
+            if (curType === 'expense') {
+              const newTot = mStats.expense + addVal;
+              const left = mStats.budget > 0 ? mStats.budget - newTot : null;
+              const over = left !== null && left < 0;
+              liveBox.innerHTML = `
+                <span class="text-[var(--muted-foreground)]">${escapeHtml(t('liveCurrentTotal'))}: <strong class="text-[var(--foreground)]">${escapeHtml(formatMoney(mStats.expense, true))}</strong></span>
+                <span class="font-semibold" style="color: ${over ? 'var(--error)' : 'var(--primary)'};">
+                  ${escapeHtml(t('liveNewTotal'))}: ${escapeHtml(formatMoney(newTot, true))}
+                  ${left !== null ? ` <span class="text-[var(--muted-foreground)] font-normal">(${escapeHtml(t('liveLeftBudget'))}: <span style="color: ${over ? 'var(--error)' : 'var(--foreground)'};">${escapeHtml(formatMoney(left))}</span>)</span>` : ''}
+                </span>
+              `;
+            } else {
+              const newInc = mStats.income + addVal;
+              liveBox.innerHTML = `
+                <span class="text-[var(--muted-foreground)]">${escapeHtml(t('totalIncome'))}: <strong class="text-[var(--foreground)]">${escapeHtml(formatMoney(mStats.income, true))}</strong></span>
+                <span class="font-semibold" style="color: var(--success);">${escapeHtml(t('liveNewTotal'))}: ${escapeHtml(formatMoney(newInc, true))}</span>
+              `;
+            }
+          }
+
           el.querySelectorAll('input[name="type"]').forEach(r => {
             r.addEventListener('change', () => {
               catSelect.innerHTML = catOptions(r.value, '');
+              updateLivePreview();
             });
           });
-          el.querySelector('#tx-form').addEventListener('submit', (e) => {
-            e.preventDefault();
-            const fd = new FormData(e.target);
-            const type = String(fd.get('type') || 'expense');
-            const amount = parseFloat(fd.get('amount'));
-            const date = String(fd.get('date') || defaultDate);
-            const description = String(fd.get('description') || '').trim();
-            const category = String(fd.get('category') || 'Other');
-            const notes = String(fd.get('notes') || '').trim();
-            if (!description || !(amount > 0)) return;
+          if (amtInput) amtInput.addEventListener('input', updateLivePreview);
+          if (dateInput) dateInput.addEventListener('change', updateLivePreview);
+          updateLivePreview();
+
+          function persistTx(keepOpen) {
+            const type = el.querySelector('input[name="type"]:checked')?.value || 'expense';
+            const amount = parseFloat(amtInput?.value);
+            const date = String(dateInput?.value || defaultDate);
+            const description = String(descInput?.value || '').trim();
+            const category = String(catSelect?.value || 'Other');
+            const notes = String(notesInput?.value || '').trim();
+            if (!(amount > 0)) { amtInput?.focus(); return false; }
+            const finalDesc = description || (keepOpen ? tCat(category) : '');
+            if (!finalDesc) { descInput?.focus(); return false; }
 
             const targetMonthKey = date.slice(0, 7);
             const targetMd = getMonthData(targetMonthKey);
 
             if (existing) {
               if (targetMonthKey !== ui.currentMonth) {
-                md.transactions = md.transactions.filter(t => t.id !== existing.id);
-                targetMd.transactions.push({ ...existing, type, amount, date, description, category, notes });
+                md.transactions = md.transactions.filter(item => item.id !== existing.id);
+                targetMd.transactions.push({ ...existing, type, amount, date, description: finalDesc, category, notes });
               } else {
-                Object.assign(existing, { type, amount, date, description, category, notes });
+                Object.assign(existing, { type, amount, date, description: finalDesc, category, notes });
               }
               showToast(t('toastEntryUpdated'));
             } else {
-              targetMd.transactions.push({ id: uid('tx'), type, amount, date, description, category, notes });
-              showToast(targetMonthKey === ui.currentMonth ? t('toastEntryAdded') : `${t('toastSavedTo')} ${formatMonthLabel(targetMonthKey)}`);
+              targetMd.transactions.push({ id: uid('tx'), type, amount, date, description: finalDesc, category, notes });
+              if (type === 'expense') {
+                ui.sessionExpSum = Math.round((ui.sessionExpSum + amount) * 100) / 100;
+                ui.sessionExpCount += 1;
+              }
+              modalSessionSum = Math.round((modalSessionSum + amount) * 100) / 100;
+              modalSessionCount += 1;
+              showToast(targetMonthKey === ui.currentMonth ? `+${formatMoney(amount, true)} · ${t('toastEntryAdded')}` : `${t('toastSavedTo')} ${formatMonthLabel(targetMonthKey)}`);
             }
             saveState();
-            closeModal();
             render();
+
+            if (keepOpen && !existing) {
+              if (amtInput) amtInput.value = '';
+              if (descInput) descInput.value = '';
+              if (notesInput) notesInput.value = '';
+              if (sessionChip) {
+                sessionChip.classList.remove('hidden');
+                sessionChip.textContent = `✓ ${t('sessionAdded')} +${formatMoney(modalSessionSum, true)} (${modalSessionCount})`;
+              }
+              updateLivePreview();
+              amtInput?.focus();
+            } else {
+              closeModal();
+            }
+            return true;
+          }
+
+          const saveNextBtn = el.querySelector('#btn-tx-save-next');
+          if (saveNextBtn) {
+            saveNextBtn.addEventListener('click', () => persistTx(true));
+          }
+          el.querySelector('#tx-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            persistTx(false);
           });
         });
       }
@@ -4883,6 +5021,48 @@
         root.querySelectorAll('[data-delete-tx]').forEach(btn => {
           btn.addEventListener('click', () => deleteTx(btn.dataset.deleteTx));
         });
+
+
+        const qExpForm = root.querySelector('#quick-exp-form');
+        if (qExpForm) {
+          const qAmt = qExpForm.querySelector('#quick-exp-amount');
+          const qDesc = qExpForm.querySelector('#quick-exp-desc');
+          const qCat = qExpForm.querySelector('#quick-exp-cat');
+          const qPrev = root.querySelector('#quick-exp-preview');
+          const baseStats = computeMonthStats();
+          if (qAmt && qPrev) {
+            qAmt.addEventListener('input', () => {
+              const v = parseFloat(qAmt.value);
+              if (v > 0) {
+                const nextTot = baseStats.expense + v;
+                const over = baseStats.budget > 0 && nextTot > baseStats.budget;
+                qPrev.innerHTML = `${escapeHtml(formatMoney(baseStats.expense, true))} + ${escapeHtml(formatMoney(v, true))} → <strong style="color: ${over ? 'var(--error)' : 'var(--primary)'};">${escapeHtml(formatMoney(nextTot, true))}</strong>`;
+              } else {
+                qPrev.innerHTML = `${escapeHtml(t('liveCurrentTotal'))}: <strong class="text-[var(--foreground)]">${escapeHtml(formatMoney(baseStats.expense, true))}</strong>`;
+              }
+            });
+          }
+          qExpForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const amount = parseFloat(qAmt?.value);
+            if (!(amount > 0)) { qAmt?.focus(); return; }
+            const category = String(qCat?.value || 'Other');
+            const description = String(qDesc?.value || '').trim() || tCat(category);
+            const date = ui.currentMonth === TODAY_KEY
+              ? `${ui.currentMonth}-${String(TODAY_DAY).padStart(2, '0')}`
+              : `${ui.currentMonth}-01`;
+            const md = getMonthData();
+            md.transactions.push({ id: uid('tx'), type: 'expense', amount, date, description, category, notes: '' });
+            ui.sessionExpSum = Math.round((ui.sessionExpSum + amount) * 100) / 100;
+            ui.sessionExpCount += 1;
+            ui.lastQuickCat = category;
+            saveState();
+            render();
+            showToast(`+${formatMoney(amount, true)} · ${t('toastEntryAdded')}`);
+            const nextAmt = document.getElementById('quick-exp-amount');
+            if (nextAmt) nextAmt.focus();
+          });
+        }
 
         const searchEl = root.querySelector('#tx-search-input');
         if (searchEl) {
