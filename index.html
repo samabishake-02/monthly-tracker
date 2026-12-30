@@ -124,7 +124,7 @@
         color: #101C19 !important;
         padding: 0 !important;
       }
-      header, nav, footer, #toast-root, #modal-root, #chart-tooltip, .no-print {
+      header, nav, footer, #samora-splash, #toast-root, #modal-root, #chart-tooltip, .no-print {
         display: none !important;
       }
       #app {
@@ -171,13 +171,117 @@
 
     .tabular-nums { font-variant-numeric: tabular-nums; }
 
+    /* SAMORA Opening Launch Splash Animation */
+    #samora-splash {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(circle at 50% 42%, color-mix(in srgb, var(--primary) 16%, transparent) 0%, transparent 56%),
+        var(--background);
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+      user-select: none;
+    }
+    #samora-splash.splash-exit {
+      opacity: 0;
+      transform: scale(1.035);
+      pointer-events: none;
+    }
+    .splash-glow {
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(66, 201, 154, 0.26) 0%, rgba(16, 28, 25, 0) 70%);
+      animation: splashAura 1.5s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+    @keyframes splashAura {
+      from { transform: scale(0.92); opacity: 0.65; }
+      to { transform: scale(1.12); opacity: 1; }
+    }
+    .splash-s-path {
+      stroke-dasharray: 900;
+      stroke-dashoffset: 900;
+      animation: drawStroke 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
+    }
+    .splash-arc {
+      stroke-dasharray: 320;
+      stroke-dashoffset: 320;
+      animation: drawStroke 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.32s forwards;
+    }
+    .splash-node {
+      transform-origin: center;
+      transform-box: fill-box;
+      opacity: 0;
+      transform: scale(0);
+      animation: nodePop 0.42s cubic-bezier(0.34, 1.56, 0.64, 1) 0.62s forwards;
+    }
+    @keyframes drawStroke {
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes nodePop {
+      to { opacity: 1; transform: scale(1); }
+    }
+    .splash-wordmark {
+      opacity: 0;
+      letter-spacing: 0.32em;
+      transform: translateY(10px);
+      animation: wordmarkIn 0.62s cubic-bezier(0.22, 1, 0.36, 1) 0.42s forwards;
+    }
+    @keyframes wordmarkIn {
+      to { opacity: 1; letter-spacing: 0.18em; transform: translateY(0); }
+    }
+    .splash-fade-1 {
+      opacity: 0;
+      transform: translateY(6px);
+      animation: fadeSlideUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.64s forwards;
+    }
+    .splash-fade-2 {
+      opacity: 0;
+      transform: translateY(5px);
+      animation: fadeSlideUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.78s forwards;
+    }
+    .splash-bar-fill {
+      width: 0%;
+      background: linear-gradient(90deg, #42C99A 0%, #D6B879 100%);
+      animation: splashFill 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.18s forwards;
+    }
+    @keyframes splashFill {
+      to { width: 100%; }
+    }
+    @keyframes appReveal {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    #app.app-revealed {
+      animation: appReveal 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .sync-ring-anim {
+      animation: ringDraw 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @keyframes ringDraw {
+      from { stroke-dashoffset: 289; }
+    }
+
     /* Micro-interactions */
     @keyframes fadeSlideUp {
-      from { opacity: 0; transform: translateY(6px); }
+      from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
     }
     .panel-enter {
-      animation: fadeSlideUp 0.2s ease-out both;
+      animation: fadeSlideUp 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #samora-splash, #samora-splash *, .panel-enter, .modal-card, .cell-pop, .sync-ring-anim, #app.app-revealed {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
     }
     @keyframes popIn {
       0% { transform: scale(0.75); }
@@ -272,6 +376,42 @@
   </style>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased">
+  <!-- SAMORA Opening Splash Screen (click anywhere to skip) -->
+  <div id="samora-splash" role="status" aria-label="Loading SAMORA">
+    <div class="relative flex flex-col items-center justify-center px-6 text-center">
+      <div class="splash-glow"></div>
+      <svg width="96" height="96" viewBox="0 0 512 512" class="relative mb-5" aria-hidden="true">
+        <defs>
+          <linearGradient id="spBg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#1D382E"/>
+            <stop offset="100%" stop-color="#0D1714"/>
+          </linearGradient>
+          <linearGradient id="spS" x1="150" y1="115" x2="362" y2="398" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#7AF0C5"/>
+            <stop offset="50%" stop-color="#42C99A"/>
+            <stop offset="100%" stop-color="#1E966E"/>
+          </linearGradient>
+        </defs>
+        <rect width="512" height="512" rx="112" fill="url(#spBg)" stroke="#42C99A" stroke-opacity="0.32" stroke-width="6"/>
+        <path class="splash-arc" d="M 122 162 A 164 164 0 0 1 364 128" fill="none" stroke="#D6B879" stroke-width="11" stroke-linecap="round"/>
+        <path class="splash-arc" d="M 390 350 A 164 164 0 0 1 148 384" fill="none" stroke="#42C99A" stroke-opacity="0.72" stroke-width="11" stroke-linecap="round"/>
+        <path class="splash-s-path" d="M 326 168 C 314 122, 188 120, 178 182 C 169 238, 344 234, 336 318 C 328 388, 196 392, 182 342"
+              fill="none" stroke="url(#spS)" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle class="splash-node" cx="384" cy="144" r="17" fill="#D6B879"/>
+        <circle class="splash-node" cx="128" cy="368" r="12" fill="#D6B879"/>
+      </svg>
+      <div class="flex items-center gap-2.5 splash-wordmark">
+        <span class="text-2xl sm:text-3xl font-extrabold text-[var(--foreground)]">SAMORA</span>
+        <span class="samora-gold-pill px-2 py-0.5 rounded-md text-[11px] font-bold uppercase tracking-wider">AI</span>
+      </div>
+      <p class="splash-fade-1 text-sm font-semibold mt-2" style="color: var(--primary);">Your Life. In Sync.</p>
+      <p class="splash-fade-2 text-xs font-medium mt-1" style="color: var(--gold);">Created by Sammy</p>
+      <div class="splash-fade-1 w-40 h-1 rounded-full overflow-hidden mt-5" style="background: color-mix(in srgb, var(--foreground) 12%, transparent);">
+        <div class="splash-bar-fill h-full rounded-full"></div>
+      </div>
+    </div>
+  </div>
+
   <div id="app" class="max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-5 min-w-0">
 
     <!-- Header -->
@@ -801,7 +941,7 @@
           guideAiRepText: 'Monthly financial, habit, goal, task & journal summary with Print / Save PDF formatted cleanly for white-paper export.',
           guideBackupExportTitle: 'Backups & Data Safety',
           guideBackupExportText: 'Go to Settings → Export JSON to save a full profile backup (backward-compatible with older Monthly Tracker JSON files). Export CSV for Excel/Sheets anytime.',
-          guideOfflineTitle: 'Offline & Service Worker (v12)',
+          guideOfflineTitle: 'Offline & Service Worker (v13)',
           guideOfflineText: 'All 10 core assets (including Tailwind JS & samora-ai.js) are pre-cached locally. manifest.webmanifest uses Network-First so app name/icon updates stay fresh.',
           guideOldIconTitle: 'Still Seeing Old "Monthly" Icon?',
           guideOldIconText: '1) Export JSON backup first. 2) Android Settings → Apps → Monthly → Uninstall. 3) In Chrome, clear site data for this page. 4) Refresh, install SAMORA, and Import JSON if needed.',
@@ -1199,7 +1339,7 @@
           guideAiRepText: 'Financial, habit, goal, task & journal summary — Print / Save PDF click pannina clean white-paper report ready.',
           guideBackupExportTitle: 'Backup & Data Safety',
           guideBackupExportText: 'Settings → Export JSON panni full profile backup eduthukkalam (old Monthly Tracker JSON-um support!). Excel/Sheets-ku CSV export ready.',
-          guideOfflineTitle: 'Offline & Service Worker (v12)',
+          guideOfflineTitle: 'Offline & Service Worker (v13)',
           guideOfflineText: '10 core assets (Tailwind + samora-ai.js) local cache-la irukku. manifest.webmanifest network-first — updates clean-aa varum.',
           guideOldIconTitle: 'Innum Old "Monthly" Icon Kaattudhaa?',
           guideOldIconText: '1) First Export JSON pannu. 2) Phone Settings → Apps → Monthly → Uninstall. 3) Chrome-la indha site data clear pannu. 4) Refresh panni SAMORA install pannitu Import JSON panniko.',
@@ -1597,7 +1737,7 @@
           guideAiRepText: 'நிதி, பழக்கம், இலக்கு, பணி & நாட்குறிப்பு சுருக்கம் — அச்சிடு / PDF சேமி மூலம் தெளிவான அறிக்கை.',
           guideBackupExportTitle: 'காப்பு & தரவு பாதுகாப்பு',
           guideBackupExportText: 'அமைப்புகள் → Export JSON மூலம் முழு காப்பு எடுக்கலாம் (பழைய JSON கோப்புகளும் ஏற்கப்படும்). CSV ஏற்றுமதியும் உள்ளது.',
-          guideOfflineTitle: 'ஆஃப்லைன் & Service Worker (v12)',
+          guideOfflineTitle: 'ஆஃப்லைன் & Service Worker (v13)',
           guideOfflineText: '10 முக்கிய கோப்புகளும் உள்ளூரில் சேமிக்கப்பட்டுள்ளன. manifest.webmanifest network-first முறையில் புதுப்பிக்கப்படும்.',
           guideOldIconTitle: 'பழைய "Monthly" ஐகான் இன்னும் உள்ளதா?',
           guideOldIconText: '1) முதலில் Export JSON எடுக்கவும். 2) Settings → Apps → Monthly → Uninstall. 3) Chrome site data அழித்து மீண்டும் புதுப்பித்து SAMORA நிறுவவும்.',
@@ -5485,7 +5625,7 @@
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                 <div class="p-3 rounded-xl border border-[var(--card-border)]">
                   <div class="text-[var(--muted-foreground)]">Release</div>
-                  <div class="font-semibold mt-0.5">PWA v12</div>
+                  <div class="font-semibold mt-0.5">PWA v13</div>
                 </div>
                 <div class="p-3 rounded-xl border border-[var(--card-border)]">
                   <div class="text-[var(--muted-foreground)]">AI Engine</div>
@@ -5532,7 +5672,7 @@
               <div class="max-h-[54vh] overflow-y-auto thin-scroll pr-1">${renderBody(curTab)}</div>
 
               <div class="flex items-center justify-between gap-2 pt-2 border-t border-[var(--card-border)]">
-                <span class="text-[11px] text-[var(--muted-foreground)]">SAMORA · v12 · ${escapeHtml(t('aboutCreatedBy'))}</span>
+                <span class="text-[11px] text-[var(--muted-foreground)]">SAMORA · v13 · ${escapeHtml(t('aboutCreatedBy'))}</span>
                 <button type="button" data-close-modal class="px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer" style="background-color: var(--primary); color: var(--primary-foreground);">${escapeHtml(t('aboutClose'))}</button>
               </div>
             </div>`;
@@ -5564,7 +5704,7 @@
             <circle cx="59" cy="59" r="${r}" fill="none" stroke="color-mix(in srgb, var(--muted-foreground) 20%, transparent)" stroke-width="10"/>
             <circle cx="59" cy="59" r="${r}" fill="none" stroke="${strokeColor}" stroke-width="10" stroke-linecap="round"
                     stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${offset.toFixed(1)}"
-                    transform="rotate(-90 59 59)"/>
+                    class="sync-ring-anim" transform="rotate(-90 59 59)"/>
             <text x="59" y="57" text-anchor="middle" font-size="24" font-weight="800" fill="var(--foreground)" class="tabular-nums">${pct}</text>
             <text x="59" y="74" text-anchor="middle" font-size="11" font-weight="600" fill="var(--muted-foreground)">/ 100</text>
           </svg>`;
@@ -6703,8 +6843,25 @@
         });
       }
 
-      // Initial render
+      // Initial render + smooth opening splash controller
       render();
+      (function initSamoraSplash() {
+        const splash = document.getElementById('samora-splash');
+        const appEl = document.getElementById('app');
+        if (!splash) return;
+        const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let done = false;
+        const dismiss = () => {
+          if (done) return;
+          done = true;
+          splash.classList.add('splash-exit');
+          if (appEl) appEl.classList.add('app-revealed');
+          setTimeout(() => { splash.remove(); }, reduced ? 20 : 480);
+        };
+        splash.addEventListener('click', dismiss);
+        splash.addEventListener('keydown', dismiss);
+        setTimeout(dismiss, reduced ? 80 : 1480);
+      })();
     })();
   </script>
 </body>
