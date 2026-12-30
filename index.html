@@ -345,6 +345,15 @@
           <svg class="text-[var(--muted-foreground)] shrink-0" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
 
+        <button id="btn-guide" type="button" aria-label="Guide and About" title="Guide &amp; About"
+                class="inline-flex items-center justify-center p-2 rounded-xl border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] surface-hover transition-colors cursor-pointer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+            <line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+        </button>
+
         <button id="btn-theme-toggle" type="button" aria-label="Toggle theme" title="Theme"
                 class="inline-flex items-center justify-center p-2 rounded-xl border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] surface-hover transition-colors cursor-pointer">
           <span id="theme-toggle-icon" class="text-sm leading-none" aria-hidden="true">🌙</span>
@@ -754,6 +763,51 @@
           aboutPrivacyNote: 'SAMORA runs 100% locally in your browser using rule-driven JavaScript intelligence. No external AI APIs, no API keys, no LLM claims, and zero data leaves your device.',
           aboutThirdParty: 'Third-party notice: Styling utilities are powered by Tailwind CSS, bundled locally in vendor/tailwindcss.min.js. Original icons and code belong to their respective creators.',
           aboutClose: 'Close',
+          guideFooterLabel: 'Guide & About',
+          guideModalTitle: 'SAMORA Guide & About',
+          guideTabStart: 'Quick Start',
+          guideTabFeatures: 'Features',
+          guideTabAi: 'SAMORA AI',
+          guideTabBackup: 'Backup & Offline',
+          guideTabAbout: 'About',
+          guideStartIntro: 'Get started in under a minute — everything saves privately right inside your browser.',
+          guideStep1Title: '1. Install like an App (PWA)',
+          guideStep1Text: 'Android Chrome: tap Install or ⋮ → Install app. iPhone Safari: Share → Add to Home Screen. Desktop: click the address-bar Install icon. Long-press the SAMORA icon for 5 instant shortcuts.',
+          guideStep2Title: '2. Theme & 3 Languages',
+          guideStep2Text: 'Tap the moon icon to switch Obsidian Emerald (Dark), Sage Light, or System Auto. Use the header pill anytime to switch Tanglish, தமிழ், and EN.',
+          guideStep3Title: '3. Local Profiles (No Passwords)',
+          guideStep3Text: 'Tap the profile chip (e.g., Personal) to create separate profiles for Home, Work, or Family. Each profile uses isolated localStorage so data never mixes.',
+          guideStep4Title: '4. Daily Tracking & AI Insights',
+          guideStep4Text: 'Check off habits, log quick expenses with live totals, plan tasks on the Overview Calendar, then open SAMORA AI for scores, projections, and a 7-day plan.',
+          guideGoOverview: 'Go to Overview',
+          guideGoAi: 'Open SAMORA AI',
+          guideFeatCalendarTitle: 'Overview & Calendar',
+          guideFeatCalendarText: '4 live KPI cards, 3 interactive SVG charts, and an inline monthly calendar to manage daily tasks with time, priority, progress bar & Undo.',
+          guideFeatHabitsTitle: 'Habits Grid & Streaks',
+          guideFeatHabitsText: 'Monthly sticky grid (desktop) or cards (mobile), category filters, live completion %, current & best streaks, plus Copy Previous Month Habits.',
+          guideFeatExpTitle: 'Expenses & Quick Entry',
+          guideFeatExpText: 'Quick Expense bar shows live running totals while typing and tracks your session sum. Save & Add Another keeps the modal open for rapid logging.',
+          guideFeatCalcTitle: 'Safe Calculator',
+          guideFeatCalcText: 'Pure shunting-yard parser (zero eval() risk), keyboard support, %, (), last-5 history, Copy, and one-tap Log Expense / Log Income pre-fill.',
+          guideFeatGoalsTitle: 'Goals & Milestones',
+          guideFeatGoalsText: 'Track monthly goals with categories, priorities, 0–100% sliders (5% step), auto-calculated sub-milestones, and Active / Completed filters.',
+          guideFeatJournalTitle: 'Daily Updates & Journal',
+          guideFeatJournalText: 'Log mood, energy (1–5), headline, notes, wins chips, and tomorrow’s #1 priority with live day snapshots, search & mood filters.',
+          guideAiLocalBanner: '100% Local Rule-Driven Intelligence · Zero external AI APIs · Zero API keys · Read-only snapshots.',
+          guideAiCoachText: 'Weighted Sync Score (0–100) across Habits (35%), Budget (25%), Goals (20%) & Routine (20%), weekly deltas, tips & a practical 7-day improvement plan.',
+          guideAiExpText: 'Total, daily avg, safe daily limit, weekly SVG bars (W1–W5), category cap alerts, and explainable projection formula: Spent ÷ Elapsed Days × Month Days.',
+          guideAiHabText: 'Consistency %, current & best streaks, 7-day trend, strongest weekday, missed-habit alerts (2+ days) & simple habit-recovery tips.',
+          guideAiAskText: 'Interactive local Q&A in English, Tanglish, or Tamil with 6 suggested chips. Reads real active-profile data; chat stays session-only.',
+          guideAiRepText: 'Monthly financial, habit, goal, task & journal summary with Print / Save PDF formatted cleanly for white-paper export.',
+          guideBackupExportTitle: 'Backups & Data Safety',
+          guideBackupExportText: 'Go to Settings → Export JSON to save a full profile backup (backward-compatible with older Monthly Tracker JSON files). Export CSV for Excel/Sheets anytime.',
+          guideOfflineTitle: 'Offline & Service Worker (v12)',
+          guideOfflineText: 'All 10 core assets (including Tailwind JS & samora-ai.js) are pre-cached locally. manifest.webmanifest uses Network-First so app name/icon updates stay fresh.',
+          guideOldIconTitle: 'Still Seeing Old "Monthly" Icon?',
+          guideOldIconText: '1) Export JSON backup first. 2) Android Settings → Apps → Monthly → Uninstall. 3) In Chrome, clear site data for this page. 4) Refresh, install SAMORA, and Import JSON if needed.',
+          guideFaqTitle: 'Quick FAQ',
+          guideFaq1: 'Does any data leave my phone? — No. Everything stays strictly inside your browser’s isolated localStorage.',
+          guideFaq2: 'Can I use SAMORA offline? — Yes. Once opened online, the full app and AI engine work without internet.',
           toastThemeChanged: 'Theme updated',
           toastInstalled: 'SAMORA installed!',
           toastAllExist: 'All habits already exist in this month',
@@ -1107,6 +1161,51 @@
           aboutPrivacyNote: 'SAMORA 100% browser-laye local rule-driven JavaScript moolama work aagudhu. External AI API illa, API key illa, fake LLM claim illa — un data engayum veliya pogadhu.',
           aboutThirdParty: 'Third-party notice: Styling utilities Tailwind CSS moolama (vendor/tailwindcss.min.js-la local bundle). Third-party library rights adha creators-ku sondham.',
           aboutClose: 'Moodu',
+          guideFooterLabel: 'Guide & About',
+          guideModalTitle: 'SAMORA Guide & About',
+          guideTabStart: 'Quick Start',
+          guideTabFeatures: 'Features',
+          guideTabAi: 'SAMORA AI',
+          guideTabBackup: 'Backup & Offline',
+          guideTabAbout: 'About',
+          guideStartIntro: '1 minute-la start pannalam — ella data-vum un browser-laye private-aa save aagum.',
+          guideStep1Title: '1. App maari Install pannu (PWA)',
+          guideStep1Text: 'Android Chrome: Install illa ⋮ → Install app. iPhone Safari: Share → Add to Home Screen. Desktop: address bar Install icon. SAMORA icon long-press pannina 5 direct shortcuts varum.',
+          guideStep2Title: '2. Theme & 3 Mozhi',
+          guideStep2Text: 'Header moon icon click panni Obsidian Emerald (Dark), Sage Light, illa System Auto mathikkalam. Pill switcher-la Tanglish, தமிழ், EN udane maarum.',
+          guideStep3Title: '3. Local Profiles (Password Illa)',
+          guideStep3Text: 'Top bar profile chip (e.g., Personal) click panni Home, Work, Family nu thani profiles create pannalam. Isolated localStorage — data mix aagadhu.',
+          guideStep4Title: '4. Daily Tracking & AI Insights',
+          guideStep4Text: 'Habits tick pannu, Quick Expense-la live total-oda selavu podu, Overview Calendar-la tasks plan pannu, aprom SAMORA AI-la 7-day plan & estimates paaru.',
+          guideGoOverview: 'Overview Po',
+          guideGoAi: 'SAMORA AI Open',
+          guideFeatCalendarTitle: 'Overview & Calendar',
+          guideFeatCalendarText: '4 live KPI cards, 3 SVG charts, and main dashboard Calendar-la daily tasks (time, priority, progress bar & Undo).',
+          guideFeatHabitsTitle: 'Habits Grid & Streaks',
+          guideFeatHabitsText: 'Desktop sticky grid / mobile cards, category filters, completion %, 🔥 current & best streaks, Copy Previous Month Habits.',
+          guideFeatExpTitle: 'Expenses & Quick Entry',
+          guideFeatExpText: 'Quick Expense bar live running total + session chip kaattum. Save & Innoru Podu click pannina modal open-laye adutha entry podalam.',
+          guideFeatCalcTitle: 'Safe Calculator',
+          guideFeatCalcText: 'Zero eval() shunting-yard parser, keyboard support, %, (), last-5 history, Copy, direct Selavu-la / Varavu-la podu pre-fill.',
+          guideFeatGoalsTitle: 'Goals & Milestones',
+          guideFeatGoalsText: 'Categories, priorities, 0–100% sliders (step 5%), auto-calculated milestones & Active / Completed filters.',
+          guideFeatJournalTitle: 'Daily Updates & Journal',
+          guideFeatJournalText: 'Mood, energy (1–5), headline, notes, wins chips & naalaiku #1 priority — live day snapshot, search & mood filter.',
+          guideAiLocalBanner: '100% Local Rule-Driven AI · External API illa · API key illa · Read-only snapshot.',
+          guideAiCoachText: 'Habits (35%), Budget (25%), Goals (20%) & Routine (20%) vachu Sync Score (0–100), weekly performance, tips & Practical 7-Day Plan.',
+          guideAiExpText: 'Total selavu, daily avg, safe daily limit, weekly SVG bars (W1–W5), category cap alerts & formula: Selavu ÷ Elapsed Naal × Month Naal.',
+          guideAiHabText: 'Consistency %, current/best streaks, 7-day trend, best weekday, 2+ naal miss panna habit flags & simple recovery tips.',
+          guideAiAskText: 'Tanglish, English, Tamil-la interactive Q&A + 6 suggested chips. Active profile local data read-only; chat session-only.',
+          guideAiRepText: 'Financial, habit, goal, task & journal summary — Print / Save PDF click pannina clean white-paper report ready.',
+          guideBackupExportTitle: 'Backup & Data Safety',
+          guideBackupExportText: 'Settings → Export JSON panni full profile backup eduthukkalam (old Monthly Tracker JSON-um support!). Excel/Sheets-ku CSV export ready.',
+          guideOfflineTitle: 'Offline & Service Worker (v12)',
+          guideOfflineText: '10 core assets (Tailwind + samora-ai.js) local cache-la irukku. manifest.webmanifest network-first — updates clean-aa varum.',
+          guideOldIconTitle: 'Innum Old "Monthly" Icon Kaattudhaa?',
+          guideOldIconText: '1) First Export JSON pannu. 2) Phone Settings → Apps → Monthly → Uninstall. 3) Chrome-la indha site data clear pannu. 4) Refresh panni SAMORA install pannitu Import JSON panniko.',
+          guideFaqTitle: 'Quick FAQ',
+          guideFaq1: 'Data engayavadhu veliya pogudhaa? — Illa. Ellaam un browser localStorage-laye private-aa irukku.',
+          guideFaq2: 'Internet illama work aagumaa? — Aama! Oru thadava open pannina full app & AI engine offline-layum run aagum.',
           toastThemeChanged: 'Theme maariyiduchu',
           toastInstalled: 'SAMORA install aagiduchu!',
           toastAllExist: 'Indha maathathula ella habits-um already irukku',
@@ -1460,6 +1559,51 @@
           aboutPrivacyNote: 'SAMORA உங்கள் உலாவியிலேயே 100% உள்ளூர் விதி-அடிப்படை JavaScript மூலம் இயங்குகிறது. வெளிப்புற AI API இல்லை; தரவு வெளியே செல்லாது.',
           aboutThirdParty: 'மூன்றாம் தரப்பு அறிவிப்பு: வடிவமைப்பு உதவிகள் Tailwind CSS (vendor/tailwindcss.min.js) மூலம் வழங்கப்படுகின்றன.',
           aboutClose: 'மூடு',
+          guideFooterLabel: 'வழிகாட்டி & பற்றி',
+          guideModalTitle: 'SAMORA வழிகாட்டி & பற்றி',
+          guideTabStart: 'தொடக்கம்',
+          guideTabFeatures: 'வசதிகள்',
+          guideTabAi: 'SAMORA AI',
+          guideTabBackup: 'காப்பு & ஆஃப்லைன்',
+          guideTabAbout: 'பற்றி',
+          guideStartIntro: 'ஒரு நிமிடத்தில் தொடங்குங்கள் — உங்கள் அனைத்துத் தரவும் உலாவியிலேயே பாதுகாப்பாக இருக்கும்.',
+          guideStep1Title: '1. செயலியாக நிறுவுங்கள் (PWA)',
+          guideStep1Text: 'Android Chrome: Install அல்லது ⋮ → Install app. iPhone Safari: Share → Add to Home Screen. கணினி: முகவரிப் பட்டை Install ஐகான். ஐகானை அழுத்திப் பிடித்தால் 5 குறுக்குவழிகள் திறக்கும்.',
+          guideStep2Title: '2. தோற்றம் & 3 மொழிகள்',
+          guideStep2Text: 'நிலா ஐகானை அழுத்தி Obsidian Emerald (இருள்), Sage Light, அல்லது கணினி அமைப்பை மாற்றலாம். மேலே Tanglish, தமிழ், EN உடனடியாக மாற்றலாம்.',
+          guideStep3Title: '3. உள்ளூர் சுயவிவரங்கள் (கடவுச்சொல் இல்லை)',
+          guideStep3Text: 'சுயவிவரப் பெயரை அழுத்தி வீடு, அலுவலகம், குடும்பம் எனத் தனித்தனி சுயவிவரங்களை உருவாக்கலாம். தரவு ஒன்றோடு ஒன்று கலக்காது.',
+          guideStep4Title: '4. தினசரிப் பதிவு & AI ஆய்வு',
+          guideStep4Text: 'பழக்கங்கள், உடனடி செலவு, நாட்காட்டிப் பணிகளைப் பதிவு செய்து SAMORA AI-இல் மதிப்பெண் மற்றும் 7 நாள் திட்டத்தைப் பாருங்கள்.',
+          guideGoOverview: 'முகப்புப் பலகை',
+          guideGoAi: 'SAMORA AI திற',
+          guideFeatCalendarTitle: 'முகப்பு & நாட்காட்டி',
+          guideFeatCalendarText: '4 முக்கிய அளவீடுகள், 3 SVG வரைபடங்கள் மற்றும் முகப்பிலேயே தினசரிப் பணிகளை நிர்வகிக்கும் நாட்காட்டி.',
+          guideFeatHabitsTitle: 'பழக்கங்கள் & தொடர்ச்சி',
+          guideFeatHabitsText: 'கட்டம்/அட்டை காட்சி, பிரிவு வடிகட்டி, நிறைவு %, தொடர் (streak) மற்றும் முந்தைய மாதப் பழக்கங்களை நகலெடுத்தல்.',
+          guideFeatExpTitle: 'செலவுகள் & உடனடிப் பதிவு',
+          guideFeatExpText: 'உடனடி செலவுப் பட்டையில் நேரடி மொத்தம் & அமர்வுக் கணக்கு தெரியும். சேமி & மேலும் சேர் தொடர்ந்து பதிவு செய்ய உதவும்.',
+          guideFeatCalcTitle: 'பாதுகாப்பான கணிப்பான்',
+          guideFeatCalcText: 'eval() இன்றி பாதுகாப்பான கணக்கீடு, விசைப்பலகை, %, (), கடைசி 5 வரலாறு, நகலெடு & செலவு/வரவில் நேரடி நிரப்புதல்.',
+          guideFeatGoalsTitle: 'இலக்குகள் & மைல்கற்கள்',
+          guideFeatGoalsText: 'பிரிவுகள், முன்னுரிமைகள், 0–100% ஸ்லைடர் (5% படி), தானியங்கி மைல்கற்கள் மற்றும் வடிகட்டிகள்.',
+          guideFeatJournalTitle: 'தினசரி பதிவு & நாட்குறிப்பு',
+          guideFeatJournalText: 'மனநிலை, ஆற்றல் (1–5), தலைப்பு, குறிப்பு, வெற்றிகள், நாளைய முதல் பணி மற்றும் தேடல் வசதி.',
+          guideAiLocalBanner: '100% உள்ளூர் விதி-அடிப்படை AI · வெளிப்புற API இல்லை · API திறவுகோல் இல்லை.',
+          guideAiCoachText: 'பழக்கம் (35%), பட்ஜெட் (25%), இலக்கு (20%), வழக்கம் (20%) அடிப்படையில் Sync Score (0–100), ஆலோசனைகள் & 7 நாள் திட்டம்.',
+          guideAiExpText: 'மொத்த செலவு, தினசரி சராசரி, பாதுகாப்பான வரம்பு, வாராந்திர SVG (W1–W5) & விளக்கப்பட்ட மாத இறுதி கணிப்பு சூத்திரம்.',
+          guideAiHabText: 'தொடர்ச்சி %, தொடர் கணக்கு, 7 நாள் போக்கு, சிறந்த கிழமை & 2+ நாட்கள் தவறிய பழக்கங்களுக்கான குறிப்புகள்.',
+          guideAiAskText: 'தமிழ், Tanglish, English கேள்வி–பதில் & 6 பரிந்துரைக்கப்பட்ட கேள்விகள். உள்ளூர் தரவு மட்டும் படிக்கப்படும்.',
+          guideAiRepText: 'நிதி, பழக்கம், இலக்கு, பணி & நாட்குறிப்பு சுருக்கம் — அச்சிடு / PDF சேமி மூலம் தெளிவான அறிக்கை.',
+          guideBackupExportTitle: 'காப்பு & தரவு பாதுகாப்பு',
+          guideBackupExportText: 'அமைப்புகள் → Export JSON மூலம் முழு காப்பு எடுக்கலாம் (பழைய JSON கோப்புகளும் ஏற்கப்படும்). CSV ஏற்றுமதியும் உள்ளது.',
+          guideOfflineTitle: 'ஆஃப்லைன் & Service Worker (v12)',
+          guideOfflineText: '10 முக்கிய கோப்புகளும் உள்ளூரில் சேமிக்கப்பட்டுள்ளன. manifest.webmanifest network-first முறையில் புதுப்பிக்கப்படும்.',
+          guideOldIconTitle: 'பழைய "Monthly" ஐகான் இன்னும் உள்ளதா?',
+          guideOldIconText: '1) முதலில் Export JSON எடுக்கவும். 2) Settings → Apps → Monthly → Uninstall. 3) Chrome site data அழித்து மீண்டும் புதுப்பித்து SAMORA நிறுவவும்.',
+          guideFaqTitle: 'அடிக்கடி கேட்கப்படும் கேள்விகள்',
+          guideFaq1: 'தரவு வெளியே செல்லுமா? — இல்லை. அனைத்தும் உங்கள் உலாவியிலேயே தனிப்பட்டதாக இருக்கும்.',
+          guideFaq2: 'இணையம் இல்லாமல் இயங்குமா? — ஆம்! ஒருமுறை திறந்த பிறகு முழுவதும் ஆஃப்லைனில் இயங்கும்.',
           toastThemeChanged: 'தோற்றம் மாற்றப்பட்டது',
           toastInstalled: 'SAMORA நிறுவப்பட்டது!',
           toastAllExist: 'அனைத்து பழக்கங்களும் இந்த மாதத்தில் ஏற்கனவே உள்ளன',
@@ -2265,6 +2409,8 @@
 
       function closeModal() {
         if (typeof cleanupCalcKeys === 'function') cleanupCalcKeys();
+        modalCard.classList.remove('max-w-2xl');
+        modalCard.classList.add('max-w-lg');
         modalRoot.classList.add('hidden');
         modalCard.innerHTML = '';
         document.body.style.overflow = '';
@@ -4980,7 +5126,7 @@
           });
 
           const setAboutBtn = el.querySelector('#btn-settings-about');
-          if (setAboutBtn) setAboutBtn.addEventListener('click', openAboutModal);
+          if (setAboutBtn) setAboutBtn.addEventListener('click', () => openAboutModal('about'));
 
           el.querySelector('#btn-export-json').addEventListener('click', () => {
             downloadFile(
@@ -5228,47 +5374,183 @@
         };
       }
 
-      function openAboutModal() {
-        openModal(`
-          <div class="p-5 sm:p-6 space-y-4">
-            <div class="flex items-start justify-between gap-3">
-              <div class="flex items-center gap-3">
-                <img src="./icons/samora-mark.svg" alt="SAMORA" class="w-12 h-12 rounded-2xl border border-[var(--border)] shadow-md" />
-                <div>
-                  <div class="flex items-center gap-2">
-                    <h2 class="samora-wordmark text-lg">SAMORA</h2>
-                    <span class="samora-gold-pill px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider">${escapeHtml(t('aboutEdition'))}</span>
+      function openAboutModal(initialTab = 'about') {
+        const tabs = [
+          { id: 'start', label: t('guideTabStart') },
+          { id: 'features', label: t('guideTabFeatures') },
+          { id: 'ai', label: t('guideTabAi') },
+          { id: 'backup', label: t('guideTabBackup') },
+          { id: 'about', label: t('guideTabAbout') }
+        ];
+        const validTab = tabs.some(x => x.id === initialTab) ? initialTab : 'start';
+
+        const renderBody = (active) => {
+          if (active === 'start') {
+            return `
+              <div class="space-y-3 text-xs">
+                <p class="text-[var(--muted-foreground)] leading-relaxed">${escapeHtml(t('guideStartIntro'))}</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <div class="p-3 rounded-xl surface-muted border border-[var(--card-border)] space-y-1">
+                    <div class="font-semibold text-[var(--foreground)]">${escapeHtml(t('guideStep1Title'))}</div>
+                    <p class="text-[var(--muted-foreground)] leading-relaxed">${escapeHtml(t('guideStep1Text'))}</p>
                   </div>
-                  <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Your Life. In Sync.</p>
-                  <p class="text-xs font-semibold mt-0.5" style="color: var(--gold);">${escapeHtml(t('aboutCreatedBy'))}</p>
+                  <div class="p-3 rounded-xl surface-muted border border-[var(--card-border)] space-y-1">
+                    <div class="font-semibold text-[var(--foreground)]">${escapeHtml(t('guideStep2Title'))}</div>
+                    <p class="text-[var(--muted-foreground)] leading-relaxed">${escapeHtml(t('guideStep2Text'))}</p>
+                  </div>
+                  <div class="p-3 rounded-xl surface-muted border border-[var(--card-border)] space-y-1">
+                    <div class="font-semibold text-[var(--foreground)]">${escapeHtml(t('guideStep3Title'))}</div>
+                    <p class="text-[var(--muted-foreground)] leading-relaxed">${escapeHtml(t('guideStep3Text'))}</p>
+                  </div>
+                  <div class="p-3 rounded-xl surface-muted border border-[var(--card-border)] space-y-1">
+                    <div class="font-semibold text-[var(--foreground)]">${escapeHtml(t('guideStep4Title'))}</div>
+                    <p class="text-[var(--muted-foreground)] leading-relaxed">${escapeHtml(t('guideStep4Text'))}</p>
+                  </div>
+                </div>
+                <div class="flex flex-wrap gap-2 pt-1">
+                  <button type="button" data-guide-jump="overview" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] surface-hover cursor-pointer">${escapeHtml(t('guideGoOverview'))}</button>
+                  <button type="button" data-guide-jump="ai" class="px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer" style="background-color: var(--primary); color: var(--primary-foreground);">${escapeHtml(t('guideGoAi'))}</button>
+                </div>
+              </div>`;
+          }
+          if (active === 'features') {
+            const items = [
+              { title: t('guideFeatCalendarTitle'), text: t('guideFeatCalendarText') },
+              { title: t('guideFeatHabitsTitle'), text: t('guideFeatHabitsText') },
+              { title: t('guideFeatExpTitle'), text: t('guideFeatExpText') },
+              { title: t('guideFeatCalcTitle'), text: t('guideFeatCalcText') },
+              { title: t('guideFeatGoalsTitle'), text: t('guideFeatGoalsText') },
+              { title: t('guideFeatJournalTitle'), text: t('guideFeatJournalText') }
+            ];
+            return `
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+                ${items.map(it => `
+                  <div class="p-3 rounded-xl surface-muted border border-[var(--card-border)] space-y-1">
+                    <div class="font-semibold text-[var(--foreground)]">${escapeHtml(it.title)}</div>
+                    <p class="text-[var(--muted-foreground)] leading-relaxed">${escapeHtml(it.text)}</p>
+                  </div>`).join('')}
+              </div>`;
+          }
+          if (active === 'ai') {
+            const modules = [
+              { code: 'A', title: t('aiSubCoach'), text: t('guideAiCoachText') },
+              { code: 'B', title: t('aiSubExpense'), text: t('guideAiExpText') },
+              { code: 'C', title: t('aiSubHabit'), text: t('guideAiHabText') },
+              { code: 'D', title: t('aiSubAsk'), text: t('guideAiAskText') },
+              { code: 'E', title: t('aiSubReport'), text: t('guideAiRepText') }
+            ];
+            return `
+              <div class="space-y-2.5 text-xs">
+                <div class="p-2.5 rounded-xl samora-gold-pill font-medium leading-relaxed">${escapeHtml(t('guideAiLocalBanner'))}</div>
+                <div class="space-y-2">
+                  ${modules.map(m => `
+                    <div class="p-3 rounded-xl surface-muted border border-[var(--card-border)] flex items-start gap-2.5">
+                      <span class="w-5 h-5 rounded-md flex items-center justify-center text-[11px] font-bold shrink-0" style="background-color: var(--primary); color: var(--primary-foreground);">${m.code}</span>
+                      <div class="min-w-0 space-y-0.5">
+                        <div class="font-semibold text-[var(--foreground)]">${escapeHtml(m.title)}</div>
+                        <p class="text-[var(--muted-foreground)] leading-relaxed">${escapeHtml(m.text)}</p>
+                      </div>
+                    </div>`).join('')}
+                </div>
+              </div>`;
+          }
+          if (active === 'backup') {
+            return `
+              <div class="space-y-2.5 text-xs">
+                <div class="p-3 rounded-xl surface-muted border border-[var(--card-border)] space-y-1">
+                  <div class="font-semibold text-[var(--foreground)]">${escapeHtml(t('guideBackupExportTitle'))}</div>
+                  <p class="text-[var(--muted-foreground)] leading-relaxed">${escapeHtml(t('guideBackupExportText'))}</p>
+                </div>
+                <div class="p-3 rounded-xl surface-muted border border-[var(--card-border)] space-y-1">
+                  <div class="font-semibold text-[var(--foreground)]">${escapeHtml(t('guideOfflineTitle'))}</div>
+                  <p class="text-[var(--muted-foreground)] leading-relaxed">${escapeHtml(t('guideOfflineText'))}</p>
+                </div>
+                <div class="p-3 rounded-xl border border-[var(--border)] space-y-1" style="background: color-mix(in srgb, var(--gold) 10%, transparent);">
+                  <div class="font-semibold" style="color: var(--gold);">${escapeHtml(t('guideOldIconTitle'))}</div>
+                  <p class="text-[var(--muted-foreground)] leading-relaxed">${escapeHtml(t('guideOldIconText'))}</p>
+                </div>
+                <div class="p-3 rounded-xl surface-muted border border-[var(--card-border)] space-y-1">
+                  <div class="font-semibold text-[var(--foreground)]">${escapeHtml(t('guideFaqTitle'))}</div>
+                  <p class="text-[var(--muted-foreground)] leading-relaxed">• ${escapeHtml(t('guideFaq1'))}</p>
+                  <p class="text-[var(--muted-foreground)] leading-relaxed">• ${escapeHtml(t('guideFaq2'))}</p>
+                </div>
+              </div>`;
+          }
+          return `
+            <div class="space-y-3.5 text-xs">
+              <div class="p-4 rounded-xl surface-muted border border-[var(--card-border)] space-y-1.5">
+                <div class="font-semibold text-[var(--foreground)]">${escapeHtml(t('aboutCategory'))}</div>
+                <p class="text-[var(--muted-foreground)] leading-relaxed">${escapeHtml(t('aboutPrivacyNote'))}</p>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                <div class="p-3 rounded-xl border border-[var(--card-border)]">
+                  <div class="text-[var(--muted-foreground)]">Release</div>
+                  <div class="font-semibold mt-0.5">PWA v12</div>
+                </div>
+                <div class="p-3 rounded-xl border border-[var(--card-border)]">
+                  <div class="text-[var(--muted-foreground)]">AI Engine</div>
+                  <div class="font-semibold mt-0.5">Local Rule-Driven v${escapeHtml(window.SamoraAI?.version || '1.0')}</div>
+                </div>
+                <div class="p-3 rounded-xl border border-[var(--card-border)]">
+                  <div class="text-[var(--muted-foreground)]">Storage</div>
+                  <div class="font-semibold mt-0.5">Isolated LocalStorage</div>
                 </div>
               </div>
-              <button type="button" data-close-modal aria-label="Close" class="p-1.5 rounded-lg text-[var(--muted-foreground)] surface-hover cursor-pointer">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-              </button>
-            </div>
-            <div class="p-3.5 rounded-xl surface-muted border border-[var(--card-border)] space-y-1.5 text-xs">
-              <div class="font-semibold text-[var(--foreground)]">${escapeHtml(t('aboutCategory'))}</div>
-              <p class="text-[var(--muted-foreground)] leading-relaxed">${escapeHtml(t('aboutPrivacyNote'))}</p>
-            </div>
-            <div class="grid grid-cols-2 gap-2.5 text-xs">
-              <div class="p-3 rounded-xl border border-[var(--card-border)]">
-                <div class="text-[var(--muted-foreground)]">AI Engine</div>
-                <div class="font-semibold mt-0.5">Local Rule-Driven v${escapeHtml(window.SamoraAI?.version || '1.0')}</div>
+              <p class="text-[11px] text-[var(--muted-foreground)] leading-relaxed">${escapeHtml(t('aboutThirdParty'))}</p>
+            </div>`;
+        };
+
+        let curTab = validTab;
+        const paint = (container) => {
+          container.innerHTML = `
+            <div class="p-5 sm:p-6 space-y-4">
+              <div class="flex items-start justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                  <img src="./icons/samora-mark.svg" alt="SAMORA" class="w-11 h-11 rounded-2xl border border-[var(--border)] shadow-md shrink-0" />
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-2 flex-wrap">
+                      <h2 class="samora-wordmark text-base sm:text-lg">SAMORA</h2>
+                      <span class="samora-gold-pill px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider">${escapeHtml(t('aboutEdition'))}</span>
+                    </div>
+                    <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Your Life. In Sync. · <span class="font-semibold" style="color: var(--gold);">${escapeHtml(t('aboutCreatedBy'))}</span></p>
+                  </div>
+                </div>
+                <button type="button" data-close-modal aria-label="Close" class="p-1.5 rounded-lg text-[var(--muted-foreground)] surface-hover cursor-pointer shrink-0">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
               </div>
-              <div class="p-3 rounded-xl border border-[var(--card-border)]">
-                <div class="text-[var(--muted-foreground)]">Storage</div>
-                <div class="font-semibold mt-0.5">Isolated LocalStorage</div>
+
+              <div role="tablist" aria-label="${escapeHtml(t('guideModalTitle'))}" class="flex items-center gap-1 p-1 rounded-xl surface-muted border border-[var(--card-border)] overflow-x-auto no-scrollbar whitespace-nowrap">
+                ${tabs.map(tb => {
+                  const active = tb.id === curTab;
+                  return `<button type="button" role="tab" aria-selected="${active}" data-guide-tab="${tb.id}"
+                    class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer"
+                    style="${active ? 'background-color: var(--primary); color: var(--primary-foreground);' : 'color: var(--muted-foreground);'}">${escapeHtml(tb.label)}</button>`;
+                }).join('')}
               </div>
-            </div>
-            <p class="text-[11px] text-[var(--muted-foreground)] leading-relaxed">${escapeHtml(t('aboutThirdParty'))}</p>
-            <div class="flex justify-end pt-1">
-              <button type="button" data-close-modal class="px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer" style="background-color: var(--primary); color: var(--primary-foreground);">${escapeHtml(t('aboutClose'))}</button>
-            </div>
-          </div>
-        `, (el) => {
-          el.querySelectorAll('[data-close-modal]').forEach(b => b.addEventListener('click', closeModal));
-        });
+
+              <div class="max-h-[54vh] overflow-y-auto thin-scroll pr-1">${renderBody(curTab)}</div>
+
+              <div class="flex items-center justify-between gap-2 pt-2 border-t border-[var(--card-border)]">
+                <span class="text-[11px] text-[var(--muted-foreground)]">SAMORA · v12 · ${escapeHtml(t('aboutCreatedBy'))}</span>
+                <button type="button" data-close-modal class="px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer" style="background-color: var(--primary); color: var(--primary-foreground);">${escapeHtml(t('aboutClose'))}</button>
+              </div>
+            </div>`;
+          container.querySelectorAll('[data-close-modal]').forEach(b => b.addEventListener('click', closeModal));
+          container.querySelectorAll('[data-guide-tab]').forEach(b => b.addEventListener('click', () => {
+            curTab = b.dataset.guideTab;
+            paint(container);
+          }));
+          container.querySelectorAll('[data-guide-jump]').forEach(b => b.addEventListener('click', () => {
+            ui.activeTab = b.dataset.guideJump;
+            closeModal();
+            render();
+          }));
+        };
+
+        modalCard.classList.remove('max-w-lg');
+        modalCard.classList.add('max-w-2xl');
+        openModal('<div></div>', (el) => paint(el));
       }
 
       function renderSyncScoreRingSVG(score) {
@@ -5721,6 +6003,10 @@
         if (saveTxt) saveTxt.textContent = t('savedLocally');
         const fNote = document.getElementById('footer-note');
         if (fNote) fNote.textContent = t('footerNote');
+        const aboutLbl = document.getElementById('btn-about');
+        if (aboutLbl) aboutLbl.textContent = t('guideFooterLabel');
+        const guideBtnEl = document.getElementById('btn-guide');
+        if (guideBtnEl) { guideBtnEl.title = t('guideModalTitle'); guideBtnEl.setAttribute('aria-label', t('guideModalTitle')); }
 
         document.getElementById('current-month-label').textContent = formatMonthLabel(ui.currentMonth);
         document.getElementById('currency-badge').textContent = (CURRENCIES[state.settings.currency] || CURRENCIES.INR).symbol;
@@ -6308,8 +6594,10 @@
       document.getElementById('btn-profiles').addEventListener('click', () => openProfilesModal(null));
       const themeBtn = document.getElementById('btn-theme-toggle');
       if (themeBtn) themeBtn.addEventListener('click', cycleTheme);
+      const guideBtn = document.getElementById('btn-guide');
+      if (guideBtn) guideBtn.addEventListener('click', () => openAboutModal('start'));
       const aboutBtn = document.getElementById('btn-about');
-      if (aboutBtn) aboutBtn.addEventListener('click', openAboutModal);
+      if (aboutBtn) aboutBtn.addEventListener('click', () => openAboutModal('start'));
       document.getElementById('btn-settings').addEventListener('click', openSettingsModal);
 
       document.querySelectorAll('.tab-btn').forEach(btn => {
