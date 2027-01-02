@@ -940,14 +940,31 @@
           guideAiAskText: 'Interactive local Q&A in English, Tanglish, or Tamil with 6 suggested chips. Reads real active-profile data; chat stays session-only.',
           guideAiRepText: 'Monthly financial, habit, goal, task & journal summary with Print / Save PDF formatted cleanly for white-paper export.',
           guideBackupExportTitle: 'Backups & Data Safety',
-          guideBackupExportText: 'Go to Settings → Export JSON to save a full profile backup (backward-compatible with older Monthly Tracker JSON files). Export CSV for Excel/Sheets anytime.',
-          guideOfflineTitle: 'Offline & Service Worker (v13)',
+          guideBackupExportText: 'Go to Settings → Export JSON or Share Backup to send to another device, then use Smart Merge Sync (with preview & Undo) so both devices combine without losing or duplicating data. CSV export is ready for Excel/Sheets.',
+          guideOfflineTitle: 'Offline & Service Worker (v14)',
           guideOfflineText: 'All 10 core assets (including Tailwind JS & samora-ai.js) are pre-cached locally. manifest.webmanifest uses Network-First so app name/icon updates stay fresh.',
           guideOldIconTitle: 'Still Seeing Old "Monthly" Icon?',
           guideOldIconText: '1) Export JSON backup first. 2) Android Settings → Apps → Monthly → Uninstall. 3) In Chrome, clear site data for this page. 4) Refresh, install SAMORA, and Import JSON if needed.',
           guideFaqTitle: 'Quick FAQ',
           guideFaq1: 'Does any data leave my phone? — No. Everything stays strictly inside your browser’s isolated localStorage.',
           guideFaq2: 'Can I use SAMORA offline? — Yes. Once opened online, the full app and AI engine work without internet.',
+          smartMergeBtn: 'Smart Merge Sync',
+          shareBackupBtn: 'Share Backup',
+          smartMergeTitle: 'Smart Merge Preview',
+          smartMergeSub: 'Nothing has been changed yet. Review what will be merged safely from your backup file.',
+          smartMergeNote: 'Existing records are preserved. Duplicates are skipped automatically and Undo is available after apply.',
+          smartMergeApply: 'Apply Smart Merge',
+          smartMergeAlready: 'Already in sync — no new records found to merge.',
+          smartMergeStatMonths: 'Months touched',
+          smartMergeStatHabits: 'Habits / Check-ins',
+          smartMergeStatTx: 'Entries added',
+          smartMergeStatGoals: 'Goals added / updated',
+          smartMergeStatJournal: 'Journal added / merged',
+          smartMergeStatTasks: 'Tasks added / updated',
+          smartMergeStatDups: 'Duplicates skipped',
+          toastMerged: 'Smart Merge applied!',
+          toastMergeUndone: 'Smart Merge undone',
+          toastBackupShared: 'Backup ready to share',
           toastThemeChanged: 'Theme updated',
           toastInstalled: 'SAMORA installed!',
           toastAllExist: 'All habits already exist in this month',
@@ -1338,14 +1355,31 @@
           guideAiAskText: 'Tanglish, English, Tamil-la interactive Q&A + 6 suggested chips. Active profile local data read-only; chat session-only.',
           guideAiRepText: 'Financial, habit, goal, task & journal summary — Print / Save PDF click pannina clean white-paper report ready.',
           guideBackupExportTitle: 'Backup & Data Safety',
-          guideBackupExportText: 'Settings → Export JSON panni full profile backup eduthukkalam (old Monthly Tracker JSON-um support!). Excel/Sheets-ku CSV export ready.',
-          guideOfflineTitle: 'Offline & Service Worker (v13)',
+          guideBackupExportText: 'Settings → Export JSON / Backup Share panni innoru device-ku anuppi, Smart Merge Sync use pannu — preview & Undo-voda 2 device data-vum duplicate illama merge aagum! CSV export-um ready.',
+          guideOfflineTitle: 'Offline & Service Worker (v14)',
           guideOfflineText: '10 core assets (Tailwind + samora-ai.js) local cache-la irukku. manifest.webmanifest network-first — updates clean-aa varum.',
           guideOldIconTitle: 'Innum Old "Monthly" Icon Kaattudhaa?',
           guideOldIconText: '1) First Export JSON pannu. 2) Phone Settings → Apps → Monthly → Uninstall. 3) Chrome-la indha site data clear pannu. 4) Refresh panni SAMORA install pannitu Import JSON panniko.',
           guideFaqTitle: 'Quick FAQ',
           guideFaq1: 'Data engayavadhu veliya pogudhaa? — Illa. Ellaam un browser localStorage-laye private-aa irukku.',
           guideFaq2: 'Internet illama work aagumaa? — Aama! Oru thadava open pannina full app & AI engine offline-layum run aagum.',
+          smartMergeBtn: 'Smart Merge Sync',
+          shareBackupBtn: 'Backup Share',
+          smartMergeTitle: 'Smart Merge Preview',
+          smartMergeSub: 'Innum data change aagala. Backup file-la irundhu enna merge aagum-nu first check pannu.',
+          smartMergeNote: 'Old data safe-aa irukkum. Duplicates auto-skip aagum; apply pannina udane Undo option-um irukkum.',
+          smartMergeApply: 'Merge Apply Pannu',
+          smartMergeAlready: 'Already full sync-la irukku — pudhu records edhuvum illa!',
+          smartMergeStatMonths: 'Months',
+          smartMergeStatHabits: 'Habits / Check-ins',
+          smartMergeStatTx: 'New Entries',
+          smartMergeStatGoals: 'Goals (new / upd)',
+          smartMergeStatJournal: 'Journal (new / mrg)',
+          smartMergeStatTasks: 'Tasks (new / upd)',
+          smartMergeStatDups: 'Duplicates skip',
+          toastMerged: 'Smart Merge mudinjiduchu!',
+          toastMergeUndone: 'Smart Merge Undo aagiduchu',
+          toastBackupShared: 'Backup share ready',
           toastThemeChanged: 'Theme maariyiduchu',
           toastInstalled: 'SAMORA install aagiduchu!',
           toastAllExist: 'Indha maathathula ella habits-um already irukku',
@@ -1737,13 +1771,30 @@
           guideAiRepText: 'நிதி, பழக்கம், இலக்கு, பணி & நாட்குறிப்பு சுருக்கம் — அச்சிடு / PDF சேமி மூலம் தெளிவான அறிக்கை.',
           guideBackupExportTitle: 'காப்பு & தரவு பாதுகாப்பு',
           guideBackupExportText: 'அமைப்புகள் → Export JSON மூலம் முழு காப்பு எடுக்கலாம் (பழைய JSON கோப்புகளும் ஏற்கப்படும்). CSV ஏற்றுமதியும் உள்ளது.',
-          guideOfflineTitle: 'ஆஃப்லைன் & Service Worker (v13)',
+          guideOfflineTitle: 'ஆஃப்லைன் & Service Worker (v14)',
           guideOfflineText: '10 முக்கிய கோப்புகளும் உள்ளூரில் சேமிக்கப்பட்டுள்ளன. manifest.webmanifest network-first முறையில் புதுப்பிக்கப்படும்.',
           guideOldIconTitle: 'பழைய "Monthly" ஐகான் இன்னும் உள்ளதா?',
           guideOldIconText: '1) முதலில் Export JSON எடுக்கவும். 2) Settings → Apps → Monthly → Uninstall. 3) Chrome site data அழித்து மீண்டும் புதுப்பித்து SAMORA நிறுவவும்.',
           guideFaqTitle: 'அடிக்கடி கேட்கப்படும் கேள்விகள்',
           guideFaq1: 'தரவு வெளியே செல்லுமா? — இல்லை. அனைத்தும் உங்கள் உலாவியிலேயே தனிப்பட்டதாக இருக்கும்.',
           guideFaq2: 'இணையம் இல்லாமல் இயங்குமா? — ஆம்! ஒருமுறை திறந்த பிறகு முழுவதும் ஆஃப்லைனில் இயங்கும்.',
+          smartMergeBtn: 'Smart Merge ஒத்திசைவு',
+          shareBackupBtn: 'காப்பு பகிர்',
+          smartMergeTitle: 'Smart Merge முன்னோட்டம்',
+          smartMergeSub: 'இன்னும் தரவு மாற்றப்படவில்லை. கோப்பிலிருந்து சேர்க்கப்படும் விவரங்களைச் சரிபார்க்கவும்.',
+          smartMergeNote: 'பழைய பதிவுகள் பாதுகாக்கப்படும். நகல்கள் தானாகத் தவிர்க்கப்படும்; பிறகு Undo செய்யலாம்.',
+          smartMergeApply: 'Merge செயல்படுத்து',
+          smartMergeAlready: 'ஏற்கனவே ஒத்திசைவில் உள்ளது — புதிய பதிவுகள் இல்லை.',
+          smartMergeStatMonths: 'மாதங்கள்',
+          smartMergeStatHabits: 'பழக்கங்கள் / பதிவுகள்',
+          smartMergeStatTx: 'புதிய பதிவுகள்',
+          smartMergeStatGoals: 'இலக்குகள் (புதிய / மேம்பாடு)',
+          smartMergeStatJournal: 'நாட்குறிப்பு (புதிய / இணைப்பு)',
+          smartMergeStatTasks: 'பணிகள் (புதிய / மேம்பாடு)',
+          smartMergeStatDups: 'தவிர்த்த நகல்கள்',
+          toastMerged: 'Smart Merge நிறைவடைந்தது!',
+          toastMergeUndone: 'Smart Merge மீட்டமைக்கப்பட்டது',
+          toastBackupShared: 'காப்பு பகிரத் தயார்',
           toastThemeChanged: 'தோற்றம் மாற்றப்பட்டது',
           toastInstalled: 'SAMORA நிறுவப்பட்டது!',
           toastAllExist: 'அனைத்து பழக்கங்களும் இந்த மாதத்தில் ஏற்கனவே உள்ளன',
@@ -5156,6 +5207,82 @@
         });
       }
 
+      function openSmartMergePreviewModal(fileName, merged, summary) {
+        const totalChanges = summary.habitsAdded + summary.habitChecksAdded + summary.txAdded
+          + summary.goalsAdded + summary.goalsUpdated + summary.journalAdded + summary.journalMerged
+          + summary.tasksAdded + summary.tasksUpdated;
+
+        const stats = [
+          { lbl: t('smartMergeStatMonths'), val: String(summary.monthsTouched) },
+          { lbl: t('smartMergeStatHabits'), val: `+${summary.habitsAdded} / +${summary.habitChecksAdded}` },
+          { lbl: t('smartMergeStatTx'), val: `+${summary.txAdded}` },
+          { lbl: t('smartMergeStatGoals'), val: `+${summary.goalsAdded} / ${summary.goalsUpdated}` },
+          { lbl: t('smartMergeStatJournal'), val: `+${summary.journalAdded} / ${summary.journalMerged}` },
+          { lbl: t('smartMergeStatTasks'), val: `+${summary.tasksAdded} / ${summary.tasksUpdated}` }
+        ];
+
+        openModal(`
+          <div class="p-5 sm:p-6 space-y-4">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <h2 class="text-base font-bold leading-tight">${escapeHtml(t('smartMergeTitle'))}</h2>
+                <p class="text-xs text-[var(--muted-foreground)] mt-0.5 truncate">${escapeHtml(fileName)}</p>
+              </div>
+              <button type="button" data-close-modal aria-label="Close" class="p-1.5 rounded-lg text-[var(--muted-foreground)] surface-hover cursor-pointer">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              </button>
+            </div>
+
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${escapeHtml(t('smartMergeSub'))}</p>
+
+            ${totalChanges === 0
+              ? `<div class="p-3.5 rounded-xl border border-[var(--border)] text-xs font-semibold" style="background: color-mix(in srgb, var(--primary) 12%, transparent); color: var(--primary);">${escapeHtml(t('smartMergeAlready'))}</div>`
+              : ''}
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs">
+              ${stats.map(s => `
+                <div class="p-2.5 rounded-xl surface-muted border border-[var(--card-border)]">
+                  <div class="text-[11px] text-[var(--muted-foreground)]">${escapeHtml(s.lbl)}</div>
+                  <div class="text-sm font-bold tabular-nums mt-0.5">${escapeHtml(s.val)}</div>
+                </div>`).join('')}
+            </div>
+
+            <div class="flex items-center justify-between text-xs px-3 py-2 rounded-lg surface-muted border border-[var(--card-border)]">
+              <span class="text-[var(--muted-foreground)]">${escapeHtml(t('smartMergeStatDups'))}</span>
+              <span class="font-bold tabular-nums">${summary.duplicatesSkipped}</span>
+            </div>
+
+            <p class="text-[11px] text-[var(--muted-foreground)] leading-relaxed">${escapeHtml(t('smartMergeNote'))}</p>
+
+            <div class="flex justify-end gap-2 pt-1">
+              <button type="button" data-close-modal class="px-4 py-2 rounded-xl text-xs font-medium border border-[var(--border)] surface-hover cursor-pointer">${escapeHtml(t('cancel'))}</button>
+              <button type="button" id="btn-apply-smart-merge" class="px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer hover:opacity-90"
+                      style="background-color: var(--primary); color: var(--primary-foreground);">${escapeHtml(t('smartMergeApply'))}</button>
+            </div>
+          </div>
+        `, (el) => {
+          el.querySelectorAll('[data-close-modal]').forEach(b => b.addEventListener('click', closeModal));
+          const applyBtn = el.querySelector('#btn-apply-smart-merge');
+          if (applyBtn) {
+            applyBtn.addEventListener('click', () => {
+              const prevBackup = JSON.parse(JSON.stringify(state));
+              state = merged;
+              saveState();
+              closeModal();
+              render();
+              showToast(`${t('toastMerged')} (+${totalChanges})`, {
+                undo: () => {
+                  state = prevBackup;
+                  saveState();
+                  render();
+                  showToast(t('toastMergeUndone'));
+                }
+              });
+            });
+          }
+        });
+      }
+
       function openSettingsModal() {
         const catInputs = EXPENSE_CATEGORIES.map(c => `
           <div class="flex items-center justify-between gap-2 text-xs">
@@ -5224,6 +5351,12 @@
             <div class="pt-4 border-t border-[var(--card-border)] space-y-3">
               <div class="text-xs font-medium text-[var(--muted-foreground)]">${escapeHtml(t('dataMgmt'))}</div>
               <div class="flex flex-wrap gap-2">
+                <label class="px-3 py-2 rounded-lg text-xs font-semibold cursor-pointer inline-flex items-center gap-1.5" style="background-color: var(--primary); color: var(--primary-foreground);">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M6 21V9a9 9 0 0 0 9 9"/></svg>
+                  ${escapeHtml(t('smartMergeBtn'))}
+                  <input id="input-smart-merge" type="file" accept="application/json,.json" class="hidden" />
+                </label>
+                <button type="button" id="btn-share-json" class="px-3 py-2 rounded-lg text-xs font-medium border border-[var(--border)] surface-hover cursor-pointer">${escapeHtml(t('shareBackupBtn'))}</button>
                 <button type="button" id="btn-export-json" class="px-3 py-2 rounded-lg text-xs font-medium border border-[var(--border)] surface-hover cursor-pointer">${escapeHtml(t('exportJson'))}</button>
                 <label class="px-3 py-2 rounded-lg text-xs font-medium border border-[var(--border)] surface-hover cursor-pointer">
                   ${escapeHtml(t('importJson'))}
@@ -5267,6 +5400,51 @@
 
           const setAboutBtn = el.querySelector('#btn-settings-about');
           if (setAboutBtn) setAboutBtn.addEventListener('click', () => openAboutModal('about'));
+
+          const buildBackupFileMeta = () => {
+            const name = `samora-backup-${getActiveProfile().name.toLowerCase().replace(/[^a-z0-9]+/g, '-') || 'profile'}-${ui.currentMonth}.json`;
+            const text = JSON.stringify(state, null, 2);
+            return { name, text };
+          };
+
+          const shareBtn = el.querySelector('#btn-share-json');
+          if (shareBtn) {
+            shareBtn.addEventListener('click', async () => {
+              const { name, text } = buildBackupFileMeta();
+              try {
+                const file = new File([text], name, { type: 'application/json' });
+                if (navigator.share && (!navigator.canShare || navigator.canShare({ files: [file] }))) {
+                  await navigator.share({ title: 'SAMORA Backup', text: `${getActiveProfile().name} — ${ui.currentMonth}`, files: [file] });
+                  showToast(t('toastBackupShared'));
+                  return;
+                }
+              } catch (err) {
+                if (err && err.name === 'AbortError') return;
+              }
+              downloadFile(name, text, 'application/json');
+              showToast(t('toastJsonDownloaded'));
+            });
+          }
+
+          const mergeInput = el.querySelector('#input-smart-merge');
+          if (mergeInput) {
+            mergeInput.addEventListener('change', (e) => {
+              const file = e.target.files?.[0];
+              if (!file) return;
+              const reader = new FileReader();
+              reader.onload = () => {
+                try {
+                  const parsed = JSON.parse(String(reader.result));
+                  if (!parsed || !parsed.months || !window.SamoraAI?.smartMergeStates) throw new Error('Invalid structure');
+                  const { merged, summary } = window.SamoraAI.smartMergeStates(state, parsed);
+                  openSmartMergePreviewModal(file.name, merged, summary);
+                } catch (err) {
+                  showToast(t('toastInvalidJson'), { tone: 'error' });
+                }
+              };
+              reader.readAsText(file);
+            });
+          }
 
           el.querySelector('#btn-export-json').addEventListener('click', () => {
             downloadFile(
@@ -5625,7 +5803,7 @@
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                 <div class="p-3 rounded-xl border border-[var(--card-border)]">
                   <div class="text-[var(--muted-foreground)]">Release</div>
-                  <div class="font-semibold mt-0.5">PWA v13</div>
+                  <div class="font-semibold mt-0.5">PWA v14</div>
                 </div>
                 <div class="p-3 rounded-xl border border-[var(--card-border)]">
                   <div class="text-[var(--muted-foreground)]">AI Engine</div>
@@ -5672,7 +5850,7 @@
               <div class="max-h-[54vh] overflow-y-auto thin-scroll pr-1">${renderBody(curTab)}</div>
 
               <div class="flex items-center justify-between gap-2 pt-2 border-t border-[var(--card-border)]">
-                <span class="text-[11px] text-[var(--muted-foreground)]">SAMORA · v13 · ${escapeHtml(t('aboutCreatedBy'))}</span>
+                <span class="text-[11px] text-[var(--muted-foreground)]">SAMORA · v14 · ${escapeHtml(t('aboutCreatedBy'))}</span>
                 <button type="button" data-close-modal class="px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer" style="background-color: var(--primary); color: var(--primary-foreground);">${escapeHtml(t('aboutClose'))}</button>
               </div>
             </div>`;

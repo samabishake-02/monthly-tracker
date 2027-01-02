@@ -1255,14 +1255,259 @@
     };
   }
 
+  // ============================================================
+  // Smart Merge Sync (Pure, Immutable, Zero-Loss Backup Merge)
+  // ============================================================
+  function normKey(str) {
+    return String(str || '').trim().toLowerCase().replace(/\s+/g, ' ');
+  }
+
+  function txSig(tx) {
+    return [
+      tx && tx.type === 'income' ? 'income' : 'expense',
+      String((tx && tx.date) || '').trim(),
+      String(Number((tx && tx.amount) || 0)),
+      normKey(tx && tx.category),
+      normKey(tx && tx.description)
+    ].join('|');
+  }
+
+  function smartMergeStates(localState, incomingState) {
+    const merged = clone(localState || { version: 1, settings: {}, months: {} });
+    const incoming = clone(incomingState || {});
+    if (!merged.settings || typeof merged.settings !== 'object') merged.settings = {};
+    if (!merged.months || typeof merged.months !== 'object') merged.months = {};
+    if (!incoming.months || typeof incoming.months !== 'object') {
+      throw new Error('Invalid backup structure: missing months');
+    }
+
+    const summary = {
+      monthsTouched: 0,
+      habitsAdded: 0,
+      habitChecksAdded: 0,
+      txAdded: 0,
+      goalsAdded: 0,
+      goalsUpdated: 0,
+      journalAdded: 0,
+      journalMerged: 0,
+      tasksAdded: 0,
+      tasksUpdated: 0,
+      duplicatesSkipped: 0
+    };
+
+    // Merge missing settings conservatively (preserve local user prefs)
+    const incSet = incoming.settings && typeof incoming.settings === 'object' ? incoming.settings : {};
+    if (!merged.settings.currency && incSet.currency) merged.settings.currency = incSet.currency;
+    if (!merged.settings.language && incSet.language) merged.settings.language = incSet.language;
+    if (!merged.settings.theme && incSet.theme) merged.settings.theme = incSet.theme;
+    if (!(Number(merged.settings.monthlyBudget) > 0) && Number(incSet.monthlyBudget) > 0) {
+      merged.settings.monthlyBudget = Number(incSet.monthlyBudget);
+    }
+    if (!merged.settings.categoryBudgets || typeof merged.settings.categoryBudgets !== 'object') {
+      merged.settings.categoryBudgets = {};
+    }
+    if (incSet.categoryBudgets && typeof incSet.categoryBudgets === 'object') {
+      Object.keys(incSet.categoryBudgets).forEach((cat) => {
+        if (!(Number(merged.settings.categoryBudgets[cat]) > 0) && Number(incSet.categoryBudgets[cat]) > 0) {
+          merged.settings.categoryBudgets[cat] = Number(incSet.categoryBudgets[cat]);
+        }
+      });
+    }
+
+    Object.keys(incoming.months).forEach((monthKey) => {
+      const incM = incoming.months[monthKey];
+      if (!incM || typeof incM !== 'object') return;
+      if (!merged.months[monthKey] || typeof merged.months[monthKey] !== 'object') {
+        merged.months[monthKey] = { habits: [], transactions: [], goals: [], dailyUpdates: {}, dailyTasks: {} };
+      }
+      const locM = merged.months[monthKey];
+      if (!Array.isArray(locM.habits)) locM.habits = [];
+      if (!Array.isArray(locM.transactions)) locM.transactions = [];
+      if (!Array.isArray(locM.goals)) locM.goals = [];
+      if (!locM.dailyUpdates || typeof locM.dailyUpdates !== 'object') locM.dailyUpdates = {};
+      if (!locM.dailyTasks || typeof locM.dailyTasks !== 'object') locM.dailyTasks = {};
+
+      let monthChanged = false;
+
+      // 1. Habits (match by id or normalized name; OR-merge daily check-ins)
+      (Array.isArray(incM.habits) ? incM.habits : []).forEach((ih) => {
+        if (!ih || typeof ih !== 'object' || !ih.name) return;
+        const ihName = normKey(ih.name);
+        const match = locM.habits.find((lh) => (ih.id && lh.id === ih.id) || normKey(lh.name) === ihName);
+        if (match) {
+          if (!match.days || typeof match.days !== 'object') match.days = {};
+          const incDays = ih.days && typeof ih.days === 'object' ? ih.days : {};
+          let addedCheck = false;
+          Object.keys(incDays).forEach((d) => {
+            if (incDays[d] && !match.days[d]) {
+              match.days[d] = true;
+              summary.habitChecksAdded += 1;
+              addedCheck = true;
+              monthChanged = true;
+            }
+          });
+          if (!addedCheck) summary.duplicatesSkipped += 1;
+        } else {
+          locM.habits.push(clone(ih));
+          summary.habitsAdded += 1;
+          monthChanged = true;
+        }
+      });
+
+      // 2. Transactions (dedup by id OR exact composite signature)
+      const existingIds = new Set(locM.transactions.map((t) => t && t.id).filter(Boolean));
+      const existingSigs = new Set(locM.transactions.map(txSig));
+      (Array.isArray(incM.transactions) ? incM.transactions : []).forEach((itx) => {
+        if (!itx || typeof itx !== 'object') return;
+        const sig = txSig(itx);
+        if ((itx.id && existingIds.has(itx.id)) || existingSigs.has(sig)) {
+          summary.duplicatesSkipped += 1;
+          return;
+        }
+        locM.transactions.push(clone(itx));
+        if (itx.id) existingIds.add(itx.id);
+        existingSigs.add(sig);
+        summary.txAdded += 1;
+        monthChanged = true;
+      });
+
+      // 3. Goals (match by id or normalized title; higher progress + union milestones)
+      (Array.isArray(incM.goals) ? incM.goals : []).forEach((ig) => {
+        if (!ig || typeof ig !== 'object' || !ig.title) return;
+        const igTitle = normKey(ig.title);
+        const match = locM.goals.find((lg) => (ig.id && lg.id === ig.id) || normKey(lg.title) === igTitle);
+        if (match) {
+          let changed = false;
+          const incProg = clamp(Number(ig.progress) || 0, 0, 100);
+          const locProg = clamp(Number(match.progress) || 0, 0, 100);
+          if (incProg > locProg) {
+            match.progress = incProg;
+            changed = true;
+          }
+          if (Array.isArray(ig.milestones) && ig.milestones.length > 0) {
+            if (!Array.isArray(match.milestones)) match.milestones = [];
+            ig.milestones.forEach((im) => {
+              if (!im || typeof im !== 'object' || !im.text) return;
+              const imTxt = normKey(im.text);
+              const lm = match.milestones.find((m) => (im.id && m.id === im.id) || normKey(m.text) === imTxt);
+              if (lm) {
+                if (im.done && !lm.done) {
+                  lm.done = true;
+                  changed = true;
+                }
+              } else {
+                match.milestones.push(clone(im));
+                changed = true;
+              }
+            });
+          }
+          if (changed) {
+            summary.goalsUpdated += 1;
+            monthChanged = true;
+          } else {
+            summary.duplicatesSkipped += 1;
+          }
+        } else {
+          locM.goals.push(clone(ig));
+          summary.goalsAdded += 1;
+          monthChanged = true;
+        }
+      });
+
+      // 4. Daily Updates (Journal: newer updatedAt / longer notes wins; union wins[])
+      const incUpd = incM.dailyUpdates && typeof incM.dailyUpdates === 'object' ? incM.dailyUpdates : {};
+      Object.keys(incUpd).forEach((dayKey) => {
+        const iu = incUpd[dayKey];
+        if (!iu || typeof iu !== 'object') return;
+        const lu = locM.dailyUpdates[dayKey];
+        if (!lu) {
+          locM.dailyUpdates[dayKey] = clone(iu);
+          summary.journalAdded += 1;
+          monthChanged = true;
+          return;
+        }
+        let changed = false;
+        const incWins = Array.isArray(iu.wins) ? iu.wins : [];
+        const locWins = Array.isArray(lu.wins) ? lu.wins : [];
+        const winSet = new Set(locWins.map(normKey));
+        incWins.forEach((w) => {
+          const wk = normKey(w);
+          if (wk && !winSet.has(wk)) {
+            locWins.push(w);
+            winSet.add(wk);
+            changed = true;
+          }
+        });
+        lu.wins = locWins;
+
+        const incTs = String(iu.updatedAt || '');
+        const locTs = String(lu.updatedAt || '');
+        const incLen = String(iu.notes || '').length + String(iu.headline || '').length;
+        const locLen = String(lu.notes || '').length + String(lu.headline || '').length;
+        if (incTs > locTs || (incTs === locTs && incLen > locLen)) {
+          if (iu.mood) lu.mood = iu.mood;
+          if (iu.energy) lu.energy = iu.energy;
+          if (iu.headline) lu.headline = iu.headline;
+          if (iu.notes) lu.notes = iu.notes;
+          if (iu.tomorrow) lu.tomorrow = iu.tomorrow;
+          if (iu.updatedAt) lu.updatedAt = iu.updatedAt;
+          changed = true;
+        } else {
+          if (!lu.headline && iu.headline) { lu.headline = iu.headline; changed = true; }
+          if (!lu.notes && iu.notes) { lu.notes = iu.notes; changed = true; }
+          if (!lu.tomorrow && iu.tomorrow) { lu.tomorrow = iu.tomorrow; changed = true; }
+        }
+        if (changed) {
+          summary.journalMerged += 1;
+          monthChanged = true;
+        } else {
+          summary.duplicatesSkipped += 1;
+        }
+      });
+
+      // 5. Daily Tasks (match by id or normalized text; OR-merge done)
+      const incTasks = incM.dailyTasks && typeof incM.dailyTasks === 'object' ? incM.dailyTasks : {};
+      Object.keys(incTasks).forEach((dayKey) => {
+        const list = Array.isArray(incTasks[dayKey]) ? incTasks[dayKey] : [];
+        if (!Array.isArray(locM.dailyTasks[dayKey])) locM.dailyTasks[dayKey] = [];
+        const locList = locM.dailyTasks[dayKey];
+        list.forEach((itk) => {
+          if (!itk || typeof itk !== 'object' || !itk.text) return;
+          const tKey = normKey(itk.text);
+          const match = locList.find((ltk) => (itk.id && ltk.id === itk.id) || normKey(ltk.text) === tKey);
+          if (match) {
+            let changed = false;
+            if (itk.done && !match.done) { match.done = true; changed = true; }
+            if (!match.time && itk.time) { match.time = itk.time; changed = true; }
+            if (changed) {
+              summary.tasksUpdated += 1;
+              monthChanged = true;
+            } else {
+              summary.duplicatesSkipped += 1;
+            }
+          } else {
+            locList.push(clone(itk));
+            summary.tasksAdded += 1;
+            monthChanged = true;
+          }
+        });
+      });
+
+      if (monthChanged) summary.monthsTouched += 1;
+    });
+
+    return { merged, summary };
+  }
+
   return {
-    version: '1.0.0',
+    version: '1.1.0',
     engine: 'local-rule-driven',
     analyzeExpenses,
     analyzeHabits,
     analyzeCoach,
     buildMonthlyReport,
     askSamora,
-    getSuggestedQuestions
+    getSuggestedQuestions,
+    smartMergeStates
   };
 });
